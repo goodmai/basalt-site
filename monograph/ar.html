@@ -5361,18 +5361,29 @@ href="https://github.com/ml-explore/mlx-swift/blob/0.33.0/Source/MLXOptimizers/O
 <tr>
 <td>Muon وMuonClip (Newton–Schulz وQK-Clip)</td>
 <td>2024–2025; B.4</td>
-<td>جزئي</td>
+<td>مدعوم</td>
 <td>يشغّل <code>--optimizer muon</code> مُحسِّن Muon بجذر متوسط مربعات مطابَق
 وتكرارات Newton–Schulz (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/MatchedRMSMuonOptimizer.swift"><code>MatchedRMSMuonOptimizer.swift</code></a>،
 <a href="https://github.com/goodmai/basalt/pull/840">#840</a>، <a
 href="https://github.com/goodmai/basalt/pull/853">#853</a>) في مدرّبات
-المحوّلات، وقد شُغِّل على Gemma 4 12B (انخفض NLL على المجموعة المحجوزة من
-5.954 إلى 3.530 في 20 خطوة). أما QK-Clip في MuonClip (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/QKClipController.swift"><code>QKClipController.swift</code></a>)
-فلا يُختبر إلا على تجهيزة صغيرة: مدرّبات المحوّلات، وهي مسار التدريب
-الوحيد، ترفض <code>--optimizer muonclip</code> لأنها تجمّد
-<code>W_q</code> و<code>W_k</code>.</td>
+المحوّلات (Gemma 4 12B: انخفض NLL من 5.954 إلى 3.530 في 20 خطوة). يفكّ
+<code>--optimizer muonclip</code> تجميد معايير QK (أو
+<code>q_proj</code>/<code>k_proj</code> الكثيفة في النماذج بلا QK-Norm)
+ويطبّق QK-Clip في كل خطوة (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/QKClipController.swift"><code>QKClipController.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/QKClipController+AdapterSupport.swift"><code>QKClipController+AdapterSupport.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/issues/998">#998</a>) مع حفظ
+منحنى <code>maxLogit</code> قبل القصّ في
+<code>adapter_provenance.json</code>؛ على
+<code>mlx-community/gemma-4-e2b-it-4bit</code> (16 خطوة،
+<code>lr=1e-3</code>) خفّض
+<code>--optimizer muonclip --qk-clip-tau 11.3</code> قيمة NLL من 5.799
+إلى 1.973 (مع فكّ تجميد معايير QK، مقابل 1.719 بلا قصّ و2.326 لـMuon على
+LoRA فقط) مع قصّ اللوجيتات إلى τ في كل خطوة (<code>maxLogit</code> قبل
+القصّ: الخطوة 0 <code>20.25</code> → الخطوات 3–15
+<code>11.47–12.24</code> مقابل ذروة <code>22.63</code> دون قصّ).</td>
 </tr>
 <tr>
 <td>LoRA</td>
@@ -5597,28 +5608,8 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/BatchK
 <tr>
 <td>Ring Attention عبر الأجهزة</td>
 <td>2023</td>
-<td>جزئي</td>
-<td>دمج online-softmax دقيق (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/KV/RingAttentionCore.swift"><code>RingAttentionCore.swift</code></a>،
-<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/KV/ShardedKVCache.swift"><code>ShardedKVCache.swift</code></a>،
-<a href="https://github.com/goodmai/basalt/pull/1004">#1004</a>) وحلقة
-استرجاع محلية بعمليتين عبر MLX <code>ring</code>
-(<code>--experimental-ring-attention</code>،
-<code>--experimental-ring-hostfile</code>، <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/KV/DistributedRingSession.swift"><code>DistributedRingSession.swift</code></a>،
-<a href="https://github.com/goodmai/basalt/pull/1007">#1007</a>): تطابق
-تام مع مخرجات الجشع لعملية واحدة وتقسيم 50/50 لذاكرة KV الشاملة على
-Gemma 4 12B PV-MACaQ حتى 35.5K رمزًا (280.6 MiB لكل رتبة، 23.3 رمز/ث)
-والنموذج الهجين Qwen3.8-27B (20.1–21.0 رمز/ث داخل عملية واحدة). يقسّم
-طبقات الانتباه الكامل <code>KVCacheSimple</code> في النماذج الكثيفة
-والهجينة (Qwen3.5/3.6/3.8 وNemotron وLFM2/3 وGemma 3 وAliceAI) وGemma 4
-دون طبقات KV مشتركة (12B/26B-A4B/31B، <code>num_kv_shared_layers ==
-0</code>)؛ ويرفض Gemma 4 بطبقات KV مشتركة (E2B/E4B) وMLA الكامن
-(DeepSeek V3 وGigaChat وBailingHybrid) والنماذج التكرارية/SSM البحتة
-والنماذج الحلقية. المرحلة الثالثة عبر Thunderbolt
-<code>ring</code>/<code>jaccl</code> على جهازي Mac فأكثر ما تزال
-مفتوحة.</td>
+<td>غير مدعوم بعد</td>
+<td>لم يُعثر على أي دليل.</td>
 </tr>
 <tr>
 <td>حساسية الطور في ضغط KV المقسَّم إلى مقاطع (ورقة مقدَّمة إلى ICLR
@@ -6119,7 +6110,7 @@ CSA/HCA. أما KDA وAttnRes فموجودان منفصلين (bailing_hybrid و
 </tr>
 </tbody>
 </table>
-<p><strong>الإجمالي: 120 صفًا — مدعوم 56، جزئي 43، غير مدعوم بعد 17، خارج
+<p><strong>الإجمالي: 120 صفًا — مدعوم 57، جزئي 41، غير مدعوم بعد 18، خارج
 النطاق 4.</strong></p>
 <h2 id="المراجع"><strong>المراجع</strong></h2>
 <p>تضم الفهرس الببليوغرافي <strong>445 مصدرًا أوليًا مرقَّمًا فرديًا</strong>

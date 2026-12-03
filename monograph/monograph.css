@@ -16,4 +16,7 @@ nav#TOC { font-size: .92rem; border: 1px solid var(--line); border-radius: 10px;
 nav#TOC ul { padding: 0; margin: .4rem 0; list-style: none; }
 nav#TOC li { display: inline-block; margin: 0 .9rem .25rem 0; }
 header#title-block-header { margin-bottom: 1rem; }
-.monograph-langs { font-size: .95rem; color: var(--muted); }
+.monograph-langs { font-size: .95rem; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .monograph-langs { text-align: right; }
+math { direction: ltr; unicode-bidi: isolate; }
+math[display="block"] { display: block; margin: .85rem auto; text-align: center; overflow-x: auto; }

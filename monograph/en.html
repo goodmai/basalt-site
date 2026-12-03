@@ -5713,18 +5713,29 @@ Shampoo or 8-bit states.</td>
 <tr>
 <td>Muon and MuonClip (Newton–Schulz, QK-Clip)</td>
 <td>2024–2025; B.4</td>
-<td>partial</td>
+<td>supported</td>
 <td><code>--optimizer muon</code> runs Matched-RMS Muon with
 Newton–Schulz (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/MatchedRMSMuonOptimizer.swift"><code>MatchedRMSMuonOptimizer.swift</code></a>,
 <a href="https://github.com/goodmai/basalt/pull/840">#840</a>, <a
 href="https://github.com/goodmai/basalt/pull/853">#853</a>) in the
-adapter trainers and was run on Gemma 4 12B (held-out NLL 5.954 → 3.530
-in 20 steps). MuonClip's QK-Clip (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/QKClipController.swift"><code>QKClipController.swift</code></a>)
-is tested only on a tiny fixture: the adapter trainers, the only
-training path, refuse <code>--optimizer muonclip</code> because they
-freeze <code>W_q</code> and <code>W_k</code>.</td>
+adapter trainers (Gemma 4 12B held-out NLL 5.954 → 3.530 in 20 steps).
+<code>--optimizer muonclip</code> unfreezes QK-norms (or dense
+<code>q_proj</code>/<code>k_proj</code> on non-QK-norm models) and
+applies per-step QK-Clip (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/QKClipController.swift"><code>QKClipController.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/QKClipController+AdapterSupport.swift"><code>QKClipController+AdapterSupport.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/998">#998</a>),
+logging per-step pre-clip <code>maxLogit</code> curves into
+<code>adapter_provenance.json</code>; on
+<code>mlx-community/gemma-4-e2b-it-4bit</code> (16 steps,
+<code>lr=1e-3</code>),
+<code>--optimizer muonclip --qk-clip-tau 11.3</code> lowered held-out
+NLL 5.799 → 1.973 (with unfrozen QK-norms, vs 1.719 unclipped and 2.326
+for LoRA-only Muon) while clipping logits back to τ each step (pre-clip
+<code>maxLogit</code>: step 0 <code>20.25</code> → steps 3–15
+<code>11.47–12.24</code>, vs unclipped peak <code>22.63</code>).</td>
 </tr>
 <tr>
 <td>LoRA</td>
@@ -5951,27 +5962,8 @@ There is no block-paged allocator.</td>
 <tr>
 <td>Ring Attention across devices</td>
 <td>2023</td>
-<td>partial</td>
-<td>Exact online-softmax merge (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/KV/RingAttentionCore.swift"><code>RingAttentionCore.swift</code></a>,
-<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/KV/ShardedKVCache.swift"><code>ShardedKVCache.swift</code></a>,
-<a href="https://github.com/goodmai/basalt/pull/1004">#1004</a>) and
-two-process MLX <code>ring</code> loopback
-(<code>--experimental-ring-attention</code>,
-<code>--experimental-ring-hostfile</code>, <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/KV/DistributedRingSession.swift"><code>DistributedRingSession.swift</code></a>,
-<a href="https://github.com/goodmai/basalt/pull/1007">#1007</a>):
-matches single-process greedy output and splits global KV 50/50 on Gemma
-4 12B PV-MACaQ up to 35.5K tokens (280.6 MiB/rank, 23.3 tok/s) and
-hybrid Qwen3.8-27B (20.1–21.0 tok/s in-process). Shards
-<code>KVCacheSimple</code> full-attention layers on dense models,
-hybrids (Qwen3.5/3.6/3.8, Nemotron, LFM2/3, Gemma 3, AliceAI) and
-non-KV-shared Gemma 4 (12B/26B-A4B/31B,
-<code>num_kv_shared_layers == 0</code>); refuses KV-shared Gemma 4
-(E2B/E4B), latent MLA (DeepSeek V3, GigaChat, BailingHybrid), pure
-recurrent/SSM and looped models. Multi-Mac Thunderbolt
-<code>ring</code>/<code>jaccl</code> (Phase 3) is still open.</td>
+<td>not yet</td>
+<td>No evidence found.</td>
 </tr>
 <tr>
 <td>Phase sensitivity of chunked KV compression (ICLR 2027
@@ -6477,7 +6469,7 @@ is absent. KDA and AttnRes exist separately (bailing_hybrid, Inkling
 </tr>
 </tbody>
 </table>
-<p><strong>Total: 120 rows — supported 56, partial 43, not yet 17, out
+<p><strong>Total: 120 rows — supported 57, partial 41, not yet 18, out
 of scope 4.</strong></p>
 <h2 id="bibliography"><strong>Bibliography</strong></h2>
 <p>The bibliography includes <strong>445 individually numbered primary
