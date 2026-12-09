@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh" xml:lang="zh" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>分析综述：基于特征交互与加性模型的机器学习可解释性（2006–2027）</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../monograph.css" />
+</head>
+<body>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<header id="title-block-header">
+<h1 class="title">分析综述：基于特征交互与加性模型的机器学习可解释性（2006–2027）</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#1-可解释性版图与加性支柱的地位"
+id="toc-1-可解释性版图与加性支柱的地位"><strong>1.
+可解释性版图与加性支柱的地位</strong></a></li>
+<li><a href="#2-加性可解释性与特征交互的演化20062026"
+id="toc-2-加性可解释性与特征交互的演化20062026"><strong>2.
+加性可解释性与特征交互的演化（2006–2026）</strong></a></li>
+<li><a href="#3-加性模型的演化从稀疏样条到神经网络与基础模型20062026"
+id="toc-3-加性模型的演化从稀疏样条到神经网络与基础模型20062026"><strong>3.
+加性模型的演化：从稀疏样条到神经网络与基础模型（2006–2026）</strong></a></li>
+<li><a href="#4-理论趋同与朴素可解释性的危机20232026"
+id="toc-4-理论趋同与朴素可解释性的危机20232026"><strong>4.
+理论趋同与朴素可解释性的危机（2023–2026）</strong></a></li>
+<li><a href="#5-应用领域超越表格数据20182026"
+id="toc-5-应用领域超越表格数据20182026"><strong>5.
+应用领域：超越表格数据（2018–2026）</strong></a></li>
+<li><a href="#6-20262027-年展望可组合性生成式可解释性与-ai-对齐"
+id="toc-6-20262027-年展望可组合性生成式可解释性与-ai-对齐"><strong>6.
+2026–2027 年展望：可组合性、生成式可解释性与 AI 对齐</strong></a></li>
+<li><a href="#7-面向研究者与工程师的实践综合与启示"
+id="toc-7-面向研究者与工程师的实践综合与启示"><strong>7.
+面向研究者与工程师的实践综合与启示</strong></a></li>
+<li><a href="#附录-cbasalt-可解释性特征交互与加性模型方法支持矩阵"
+id="toc-附录-cbasalt-可解释性特征交互与加性模型方法支持矩阵"><strong>附录
+C：<code>basalt</code>
+可解释性、特征交互与加性模型方法支持矩阵</strong></a></li>
+<li><a href="#参考文献"
+id="toc-参考文献"><strong>参考文献</strong></a></li>
+</ul>
+</nav>
+<p><strong>作者：</strong> Aleksei Boklag · <strong>许可：</strong> 正文
+<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY
+4.0</a> · 发布于 <a
+href="https://github.com/goodmai/basalt">basalt</a>，2026 年 12 月 7 日
+· 第三部分（与<a
+href="https://github.com/goodmai/basalt/blob/main/docs/zh.html">专著
+1</a>及<a
+href="https://github.com/goodmai/basalt/blob/main/docs/finetune/zh.html">专著
+2</a>同系列）· 习题集：issue <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> ·
+由俄文原版借助 AI 翻译，以<a href="ru.html">俄文版</a>为准。 · 语言：<a
+href="ru.html">Русский</a> · <a href="en.html">English</a> · <a
+href="fr.html">Français</a> · <a href="es.html">Español</a> ·
+<strong>中文</strong> · <a href="ar.html">العربية</a></p>
+<p>2006 至 2027
+年间，可解释机器学习走过了一条从零散启发式方法迈向统一数学理论的道路，将此前各自独立发展的两大传统融为一体：一条是源自合作博弈论与灵敏度分析的<em>事后可解释性</em>（<em>post-hoc</em>
+XAI），另一条是溯源于非参数统计与广义加性模型（GAM）的<em>内在可解释建模</em>（<em>glass-box</em>
+IML）。2006–2015
+年间，这两大方向平行演进——分别依托稀疏样条、成对交互提升树以及早期非可加性检测算法；2017–2022
+年间，围绕 SHAP 框架与神经加性模型（NAM）迎来爆发式增长；到 2023–2026
+年间，它们最终在广义函数方差分析（fANOVA）的框架下收敛为严格的对偶关系（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SHAP</mtext><mo>↔</mo><mtext mathvariant="normal">GAM</mtext></mrow><annotation encoding="application/x-tex">\text{SHAP} \leftrightarrow \text{GAM}</annotation></semantics></math>）。<br />
+近年来（2025–2026
+年）最重要的分析转向，在于摒弃了将事后解释乃至加性模型本身视为“无条件透明”的朴素观念。现代理论为这两类方法划定了刚性边界：富有信息量的局部事后解释在数学上仅存在于结构足够简单的函数类中；特征间的非线性相关性（<em>共曲性，concurvity</em>）与<em>抑制变量</em>（<em>suppressors</em>）会扭曲
+GAM
+形状曲线的语义；而即便仅仅引入常数阶的特征交互，也会使寻找基数最小的可证明充分解释瞬间跃升为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-难问题。为突破上述局限，2025–2026
+年间涌现出新一轮解决方案——涵盖面向 GAM
+的表格基础模型（GAMformer）、条件加性架构（CALM）、代理与谱交互估计器（ProxySHAP、OddSHAP、TN-SHAP），以及它们向生成式人工智能的迁移。<br />
+截至 2026 年 12 月，本综述全面覆盖了 2006–2026
+年间经过同行评审的学术论文与预印本（包括 2026 年 11 月发表于
+<em>JMLR</em> 的综合综述，以及 ICLR、ICML 和 NeurIPS 2026
+会议论文集）；而 2027 年的前瞻图景则由处于审稿阶段的早期工作（特别是面向
+ICLR 2027 的投稿）及核心开放研究计划加以呈现。</p>
+<h2 id="1-可解释性版图与加性支柱的地位"><strong>1.
+可解释性版图与加性支柱的地位</strong></h2>
+<p>在当代科学术语体系中，“可解释性”（interpretability）既指代整个伞形学科领域，也特指与黑盒模型<em>事后解释</em>（<em>explainability</em>
+/ <em>post-hoc</em>
+XAI）相对的<em>内在透明</em>（<em>glass-box</em>）模型类别。这一区分具有根本性的实践意义：正如
+C.
+Rudin（2019）在其纲领性批判中所强调的，近似的事后解释不可避免地会与原始模型发生偏离——即便是
+10%
+的失效情况，也往往恰好出现在最需要理解算法逻辑的关键决策点上。此外，还必须依据研究问题的性质，将传统可解释性与相邻学科明确区分开来：<strong>深度学习理论</strong>研究模型<em>如何学习</em>（从梯度下降到泛化）；<strong>机械可解释性</strong>揭示训练好的神经网络<em>如何</em>通过内部电路与稀疏自编码器实现计算；<strong>传统可解释性</strong>回答模型<em>为何</em>依据输入特征给出特定预测；最后，<strong>因果可解释性</strong>则检验模型行为是否刻画了真实的数据生成过程（即
+<em>忠于模型 true-to-the-model</em> 与 <em>忠于数据
+true-to-the-data</em> 之争）。<br />
+与早期的分类体系（例如 C. Molnar 在 2019–2025
+年间提出的局部、全局与模型特定方法之分）不同，J. Enouen 与 Y. Liu
+的综合综述（<em>JMLR</em>，2026）围绕<strong>三大支柱</strong>来组织经典可解释性，每一支柱的基石皆为一类典范的内在透明模型。<br />
+每一支柱都确立了独特的模型推理范式。<strong>加性支柱</strong>将预测结果分解为单个特征及其交互项的贡献之和（从一维
+GAM 延伸至
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-加性模型），而在事后分析一侧则涵盖部分依赖图（PDP、ICE、ALE）以及基于特征移除的归因方法（SHAP
+与交互指数）。<strong>逻辑支柱</strong>通过规则列表、决策树和布尔决策电路对逐步推导过程建模，其在
+XAI
+中对应于充分输入子集（SIS）、必要原因及局部规则（Anchors、LIME）。<strong>概念支柱</strong>则立足于基于相似性的归纳与特征抽象——从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+近邻（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-NN）到原型网络（ProtoPNet）以及概念瓶颈模型（CBM、TCAV）。<br />
+二十年的研究经验表明，无论是在结构化（表格）数据的预测精度方面，还是在数学工具的严谨性方面，加性支柱都达到了最高的成熟度。与此同时，试图将加性支柱与逻辑支柱进行机械杂交的尝试（例如将数百棵决策树组合成随机森林）几乎会立刻摧毁模型的透明性。</p>
+<h2 id="2-加性可解释性与特征交互的演化20062026"><strong>2.
+加性可解释性与特征交互的演化（2006–2026）</strong></h2>
+<h3 id="21-从非参数交互检测到-shap-统一框架20062020"><strong>2.1.
+从非参数交互检测到 SHAP 统一框架（2006–2020）</strong></h3>
+<p>机器学习中特征交互检测的现代阶段始于 2000
+年代后半叶，彼时研究者突破了经典方差分析（Fisher 与 Tukey 的
+ANOVA）的边界，转向非参数模型。在通过混合偏导数从浅层神经网络中提取双边交互的早期探索（Gevrey
+et al., 2006）之后，两项几乎同步发表的工作实现了关键转折：Friedman 与
+Popescu（2008，规则集成 <em>RuleFit</em> 与交互统计量）以及 Sorokina
+等（2008，<em>Additive
+Groves</em>）展示了如何在不受严格参数限制的情况下度量树集成模型中二阶及高阶特征交互的强度。在高维统计领域，这一脉络由分层
+LASSO 中的<em>强遗传性</em>（<em>strong heredity</em>）原则（Bien et
+al., 2013）以及面向超高维场景的成对交互筛选算法（iFOR — Hao &amp; Zhang,
+2014；Lim &amp; Hastie, 2015；SIRI — Kong et al.,
+2017）加以形式化。<br />
+与此同时，源自合作博弈论的 Shapley 值（Shapley,
+1953）逐步渗入机器学习——最初见于方差灵敏度分析（<em>Shapley
+effects</em>，Owen, 2014；Owen &amp; Prieur,
+2017）及早期的个体预测归因算法（Štrumbelj &amp; Kononenko,
+2009–2014；Datta et al., 2016）。Lundberg 与
+Lee（2017）完成了该领域的决定性整合，提出了 <strong>SHAP</strong>
+作为由局部准确性、缺失性与一致性公理唯一确定的统一加性解释类，并提出了
+<strong>KernelSHAP</strong> 算法——该算法基于 Charnes
+等（1988）的变分形式，即以 Shapley 核
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mtext mathvariant="normal">Sh</mtext></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>d</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">m^{\text{Sh}}(s) = \bigl[\binom{d}{s}\,s(d-s)\bigr]^{-1}</annotation></semantics></math>
+为权重的加权最小二乘回归。<br />
+SHAP 在 2020–2021
+年间的大规模普及迅速暴露出深刻的方法论分歧，Sundararajan 与
+Najmi（2020，<em>《The Many Shapley Values》</em>）以及 Covert
+等（2021，<em>《Explaining by
+Removing》</em>）对此进行了系统梳理。Shapley 值极其依赖于移除联盟
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+之外的特征时如何定义特征函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(S)</annotation></semantics></math>：采用基准值替换（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><annotation encoding="application/x-tex">v^{\text{base}}</annotation></semantics></math>）、按边缘分布求平均（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><annotation encoding="application/x-tex">v^{\text{marg}}</annotation></semantics></math>），抑或按条件分布求平均（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup><annotation encoding="application/x-tex">v^{\text{cond}}</annotation></semantics></math>）。将边缘
+SHAP 称为“干预式（interventional）”的尝试（Janzing et al.,
+2020）遭到了尖锐批评：当特征存在相关性时，边缘平均会在<em>数据流形之外</em>（<em>off-manifold</em>）查询模型，从而诱发外推伪影（Hooker
+&amp; Mentch, 2019；Frye et al., 2021）。不仅如此，广受欢迎的
+<strong>TreeSHAP</strong> 算法（Lundberg et al.,
+2018）也被证实在不假设特征独立时所计算的是一种模型特定的量，一般既不等同于边缘
+SHAP，也不等同于条件 SHAP（Amoukou et al., 2022；Filom et al.,
+2024）。<br />
+在同一时期，Shapley
+理论体系还拓展至<strong>全局特征重要性</strong>——通过基于方差、损失函数与评估指标的博弈论构造（LOCO
+— Lei et al., 2018；SAGE — Covert et al., 2020；SPVIM — Williamson &amp;
+Feng, 2020）——以及<strong>训练数据价值评估</strong>（<em>Data SHAP</em>
+— Ghorbani &amp; Zou, 2019；Jia et al., 2019），后者进一步发展为分布式
+SHAP（2020）、Beta Shapley（2022）与 Data
+Banzhaf（2023）等半值（semivalues），直至实现在单次模型训练周期内完成
+Data Shapley 估计（Wang et al., ICLR 2025）。</p>
+<h3 id="22-从个体归因到高阶交互指数20182025"><strong>2.2.
+从个体归因到高阶交互指数（2018–2025）</strong></h3>
+<p>到 2010
+年代末，一阶归因（SHAP、LIME）无法捕捉特征协同与抑制作用这一事实已然明晰——例如文本中的否定结构或计算机视觉中的部件组合。在早期依赖特定架构的方法（NID
+— Tsang et al., 2018a；Contextual Decomposition — Murdoch et al.,
+2018）之后，研究重心转向对 Shapley 交互指数（SII，Grabisch &amp;
+Roubens, 1999）的模型无关扩展。<strong>莫比乌斯变换（Möbius
+transform）</strong>（即 Harsanyi
+股息）<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>T</mi><mo>⊆</mo><mi>S</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{v}(S) = \sum_{T \subseteq S} (-1)^{|S|-|T|} v(T)</annotation></semantics></math>
+为其奠定了统一的数学语言；在此表述下，经典 Shapley
+值将每一项协同效应在参与者之间均等分配：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>i</mi><mtext mathvariant="normal">Sh</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi_i^{\text{Sh}}(v) = \sum_{S \ni i} \tilde{v}(S)/|S|</annotation></semantics></math>。<br />
+2020–2023 年间，研究者提出了三种满足广义效率公理
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>k</mi></mrow></msub><msub><mi>ϕ</mi><mi>S</mi></msub><mo>=</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>∅</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{|S|\le k} \phi_S = v([d]) - v(\emptyset)</annotation></semantics></math>
+的核心
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+阶公理化交互指数。<strong>Shapley–Taylor
+交互指数（STII）</strong>（Sundararajan et al., 2020）类比 Taylor
+展开，保留所有阶数小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+的子集的精确莫比乌斯贡献
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{v}(S)</annotation></semantics></math>，并将高阶余项分配至恰好为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+阶的交互项中。<strong>忠实 Shapley 交互指数（Faith-SHAP /
+FSII）</strong>（Tsai, Yeh &amp; Ravikumar, <em>JMLR</em>
+2023）则直接推广 KernelSHAP 的变分优化问题，在 Shapley 核度量下求取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(S)</annotation></semantics></math>
+的最优
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-加性逼近。最后，<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-Shapley
+交互指数（k-SII）</strong>（Bordt &amp; von Luxburg, AISTATS
+2023）在最高阶
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+上与经典 SII 一致，并通过 Bernoulli 数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mrow><mi>k</mi><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow></msub><annotation encoding="application/x-tex">B_{k-|S|}</annotation></semantics></math>
+对较低阶项进行递归修正，以满足效率公理。<br />
+与此同时，模型无关的 <strong>Archipelago</strong>（Tsang et al.,
+2020b）结合了离散的包含与排除导数，而不要求效率公理的指数也同步演进——其中尤以
+<strong>Banzhaf 交互指数（BII / Faith-Banzhaf）</strong>
+为代表，该指数按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1/2^{|S|-1}</annotation></semantics></math>
+对贡献加权，因而在掩码操作引发分布偏移时具备更高的灵活性与鲁棒性（Baniecki
+et al., NeurIPS 2025）。2024 年，开源库
+<strong>shapiq</strong>（Muschalik et al., NeurIPS 2024 Datasets &amp;
+Benchmarks）将这些方法整合为统一基准，囊括 20 种博弈论指数、11
+个领域博弈任务及 2,042 个预计算配置。</p>
+<h3 id="23-shapley-值与交互估计的算法革命20242026"><strong>2.3. Shapley
+值与交互估计的算法革命（2024–2026）</strong></h3>
+<p>精确计算 Shapley 值与交互指数需要对模型进行
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+次查询，这使得在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">d &gt; 25</annotation></semantics></math>
+时便已无法实现。2024–2026
+年间，该领域从朴素的蒙特卡洛抽样方案（PermSHAP、SVARM）跃迁至<strong>结构回归、代理建模与谱分解</strong>。<br />
+引领这一浪潮的是 <strong>KernelSHAP-IQ</strong>（Fumagalli et al., ICML
+2024）和 <strong>InstaSHAP</strong>（Enouen &amp; Liu, ICLR
+2025）：前者为 SII 构建了加权最小二乘（WLS）公式，后者则通过采用 Shapley
+核掩码训练加性模型，重新诠释了 FastSHAP（Jethani et al.,
+2022）的摊销（amortization）机制。InstaSHAP 不仅能够在单次前向传播中算出
+SHAP 值，还引入了具有实用价值的诊断检验 <em>GAM accuracy
+check</em>：若黑盒模型与其加性投影之间的精度差距显著，则警示一阶 SHAP
+解释过度简化了模型。<br />
+2026
+年，回归路线实现了三重突破。首先，<strong>PolySHAP</strong>（Fumagalli,
+Witter &amp; Musco, ICLR 2026）将 KernelSHAP 推广至具有任意交互前沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>
+的多项式回归，证明了估计量对任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>
+的相合性，并首次严格阐明了广为使用的<em>成对（对偶）采样</em>（<em>paired
+/ antithetic sampling</em>）启发式策略的有效性——证明其在数学上等价于二阶
+PolySHAP。然而，多项式基在维度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+增大时会遭遇计算代价的平方级膨胀。两项后续工作突破了这一壁垒：<strong>An
+Odd Estimator / OddSHAP</strong>（Fumagalli et al., ICML
+2026）利用博弈函数向偶分量（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>S</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(S)=f(S^c)</annotation></semantics></math>）与奇分量（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>S</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(S)=-f(S^c)</annotation></semantics></math>）的分解，证明
+Shapley 值<em>完全且仅取决于奇分量</em>，从而转向仅在奇子集上基于
+Fourier 基进行回归（同时证明了在成对采样下奇数阶
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math>
+阶前沿的不变性）。而 <strong>ProxySHAP</strong>（Thies, Baniecki,
+Witter, Hüllermeier, Muschalik &amp; Fumagalli, NeurIPS
+2026）则将树代理模型的样本高效性与精确计算树干预交互的多项式算法（消除了对树深的指数依赖）相结合，并借助
+<em>Maximum Sample Reuse</em>（MSR）实施情境残差修正。在 54
+个数据集上，ProxySHAP 在相对 MSE 上超越了 ProxySPEX 与
+KernelSHAP-IQ（往往达数个数量级），并可扩展至数千个特征；同时作者也指出，MSR
+修正本身在中小型博弈的 1 阶和 2
+阶交互上最为有效，但在高维与更高阶场景下优势会逐渐消退。<br />
+与回归估计器并行，还涌现出两条替代路径。<strong>TN-SHAP</strong>（Heidari,
+Li &amp; Rabusseau,
+2025–2026）采用基于张量网络的代理模型，结合多线性扩展与对角选择器，将全部
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个 Shapley 值的计算归约为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2n^2</annotation></semantics></math>
+次前向传播，在误差界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msubsup><mi>ϕ</mi><mi>i</mi><mi>g</mi></msubsup><mo>−</mo><msubsup><mi>ϕ</mi><mi>i</mi><mi>f</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>2</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">|\phi_i^g - \phi_i^f| \le 2\varepsilon</annotation></semantics></math>
+可控的前提下，于 UCI 任务上实现了相对 KernelSHAP-IQ 高达 25–1000×
+的加速。在概念上截然不同的维度上，<strong>元归因（The Metagame /
+Meta-Attributions）</strong>（Baniecki, Biecek &amp; Fumagalli, NeurIPS
+2026）将二阶交互分析推广至<em>任意</em>一阶归因方法（包括梯度方法与注意力机制）：将归因
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\phi_i</annotation></semantics></math>
+本身视为其余特征的合作博弈，从而导出具有方向性且满足层次效率的分解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>φ</mi><mrow><mi>i</mi><mo>→</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msub><mi>φ</mi><mrow><mi>j</mi><mo>→</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_i(f, x) = \varphi_{i \to i} + \sum_{j \ne i} \varphi_{j \to i}</annotation></semantics></math>。</p>
+<h2
+id="3-加性模型的演化从稀疏样条到神经网络与基础模型20062026"><strong>3.
+加性模型的演化：从稀疏样条到神经网络与基础模型（2006–2026）</strong></h2>
+<p>如果说在 20 世纪末，广义加性模型
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>f</mi><mi>∅</mi></msub><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></msubsup><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(\mathbb{E}[Y \mid X]) = f_\emptyset + \sum_{j=1}^d f_j(x_j)</annotation></semantics></math>（Hastie
+&amp; Tibshirani, 1986, 1990）与 SS-ANOVA（Gu &amp; Wahba,
+1991–2002）主要作为规避维度灾难的手段而受到重视，那么自 2000
+年代中期以来，推动其演进的核心张力则在于精度与透明度之间的权衡博弈。</p>
+<h3 id="31-高维稀疏统计与-ebm-的胜利20062015"><strong>3.1.
+高维稀疏统计与 EBM 的胜利（2006–2015）</strong></h3>
+<p>2006 年，S. Wood 的专著及 <code>mgcv</code>
+软件包问世，将多维平滑样条转化为便捷的实用工具；同年，Lin 与
+Zhang（2006）提出 <strong>COSSO</strong>，将
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>-稀疏性思想推广至
+Sobolev 函数范数。随后 <strong>SpAM</strong>（Ravikumar et al.,
+2009）、<strong>HDAM</strong>（Meier et al.,
+2009）以及极小极大核估计（Raskutti et al., 2012）相继出现，解决了
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>
+条件下的非线性特征选择问题。<br />
+然而，真正推动 GAM 在机器学习领域迎来复兴的，是 R. Caruana、Y. Lou、J.
+Gehrke 与 G.
+Hooker（2012–2015）的系列工作。他们证明，通过浅层决策树的循环提升（<em>round-robin</em>）并结合贪心
+FAST 算法筛选的成对交互（<strong>GA2M</strong> 及其实现
+<strong>Explainable Boosting Machine,
+EBM</strong>），其预测精度可与随机森林和梯度提升树相媲美，同时完整保留一维曲线与二维曲面的透明性。EBM
+在医疗健康任务中的应用（如肺炎风险及 30 天再入院率预测 — Caruana et al.,
+2015）奠定了 GAM 作为高风险容错率极低领域标杆“玻璃盒”的地位。</p>
+<h3 id="32-神经网络浪潮高阶交互以及与分解机的融合20162024"><strong>3.2.
+神经网络浪潮、高阶交互以及与分解机的融合（2016–2024）</strong></h3>
+<p>2016 年之后，核心挑战转向将 GAM
+扩展至大规模样本，并在<strong>中维统计</strong>（<em>medium-dimensional
+statistics</em>）情景下筛选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k \ge 3</annotation></semantics></math>
+阶交互——此时特征数量适中（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≈</mo><mn>20</mn><mtext mathvariant="normal">–</mtext><mn>30</mn></mrow><annotation encoding="application/x-tex">d \approx 20\text{–}30</annotation></semantics></math>），但子集总数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+已远超样本量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+数个数量级。<br />
+早期的探索——包括核方法 <strong>SALSA</strong>（Kandasamy &amp; Yu,
+2016，能在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(k^2 d)</annotation></semantics></math>
+内计算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-加性核，但受限于样本数的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^3)</annotation></semantics></math>
+复杂度）和 <strong>NIT</strong>（Tsang et al.,
+2018b，通过神经网络第一层结构约束交互阶数）——为
+<strong>神经加性模型（NAM）</strong>（Agarwal et al.,
+2021）奠定了基础。NAM
+用每个特征各自的神经子网络取代了决策树；尽管原作者为再现剧烈跃变（“锯齿状”函数）而引入了指数激活
+ExU，但 ExU 极易导致训练失稳，往往需要约 100
+个网络的集成，后续研究表明标准 ReLU 在实践中更加可靠（Bouchiat et al.,
+2024）。<br />
+继 NAM
+之后，涌现出一批不断提升表达能力与计算速度的架构：<strong>GAMI-Net</strong>（Yang
+et al., 2021 — 基于强遗传性的分阶段成对交互筛选）、<strong>NODE-GAM /
+NODE-GA2M</strong>（Chang et al., 2022 — 带特征门控的可微 NODE
+树）、<strong>NBM</strong>（Radenovic et al., 2022 —
+共享的可学习神经基库）、<strong>ScalPol-AM</strong>（Dubey et al.,
+2022）以及 <strong>HONAM</strong>（Kim et al., 2022/2025 —
+低秩张量与高阶对称多项式）、<strong>SIAN</strong>（Enouen &amp; Liu,
+2022 — 借助 Hessian
+与高阶导数的割线近似进行两阶段高阶交互筛选）、<strong>G-SLAMIN</strong>（Ibrahim
+et al., 2023）与 <strong>AHOFM</strong>（Ruegamer, 2024）。与此同时，GAM
+中的不确定性量化也通过加性高斯过程（<strong>Additive GP</strong> —
+Duvenaud et al., 2011；<strong>OAK</strong> — Lu et al.,
+2022；<strong>SKIM-FA</strong> — Agrawal &amp; Broderick,
+2023）以及分布型模型（<strong>gamboostLSS</strong> — Mayr et al.,
+2012；<strong>NAM-LSS</strong> — Thielmann et al.,
+2024；<strong>LA-NAM</strong> — Bouchiat et al., 2024）同步发展。<br />
+另一个重要的结构桥梁是 GAM 与<strong>分解机（Factorization Machines,
+FM）</strong>（Rendle, 2010；HOFM — Blondel et al.,
+2016）的统一：<strong>OptFeature</strong>（Lyu et al.,
+2023）表明，加性模型负责域（特征）层面的<em>粗粒度</em>交互筛选，而 FM
+则对高维类别特征取值层面的<em>细粒度</em>交互进行建模。</p>
+<h3 id="33-20252026-年代直接优化表格基础模型与条件可加性"><strong>3.3.
+2025–2026 年代：直接优化、表格基础模型与条件可加性</strong></h3>
+<p>2025–2026
+年间，加性架构的发展聚焦于攻克上一代模型的长期痼疾——形状曲线的不稳定性、重复训练的计算开销，以及引入交互项后直观可读性的下降。<strong>ORSF</strong>（<em>Optimized
+Regularized Stump Forests</em>，Gabidolla &amp; Carreira-Perpiñán，ICML
+2025）首次实现在<em>无需装袋（bagging）与提升（boosting）<em>的情况下训练决策树桩森林——通过对阈值与全体叶子节点进行精确交替优化（可归约为线性回归），并在全局施加针对形状函数间断点的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+惩罚，从而以更少的参数在 1D-GAM 中取得了极具竞争力乃至领先的精度。在
+<strong>ANOVA-TPNN</strong>（Park et al., ICML
+2025）中，神经基函数与样条型张量积相结合，并严格满足 Hooker
+正交净化条件（Hooker,
+2007），显著提升了训练数据变动及权重初始化改变时所估计分量的稳定性。<br />
+<strong>GAMformer</strong>（Mueller et al., 2024；2026 年 2
+月修订版）则开辟了一种截然不同的范式，将表格基础模型 TabPFN（Hollmann et
+al., 2023）的思路引入 GAM 类别。其 12 层 Transformer
+采用顺序双重注意力机制（先跨特征、再跨样本，从而确保置换等变性以及对列数的无关性），<em>完全在合成表格上训练</em>，并在<strong>单次前向传播</strong>（<em>in-context
+learning</em>）中即可对新数据集估计出分箱形状函数，无需迭代优化与超参数调优。据作者报告，GAMformer
+达到了主流 GAM（如 EBM）的精度，在加入事后成对效应后甚至可比肩
+XGBoost；预训练开销在约 770 万次前向传播后即可相对于重新训练 EBM
+实现成本回本。不过独立审稿人也指出了关键局限：合成先验倾向于产生过度平滑（例如在线性与陡峭阈值依赖关系上），且真实数据上的实证对比主要局限于
+EBM。<br />
+最后，混合式条件加性模型为交互难题提供了新的解法。一项针对表格任务上 GAM
+与神经网络实证对比的系统综述（2025 年 10
+月）显示，按一手研究的作者评估，神经网络在 27% 的数据集上胜出，GAM 在
+19% 上胜出，另有 9%
+表现相当——可见表格数据上的精度差距总体温和，但在强交互场景下会扩大。然而，经典
+GA2M
+会将单个特征的影响分散到主曲线与一系列二维热力图中，削弱了直观性。在区域加性模型（RAM
+— Gkolemis et al., 2023）的基础上，<strong>CALM</strong>（NeurIPS
+2026）通过为同一特征构造</em>多条一维曲线</em>来表示交互，依据交互变量的阈值条件进行切换（例如针对工作日与周末分别给出单车租赁的日内曲线）。<strong>Conditional
+GAM Trees</strong>（ICLR 2026）与
+<strong>FlagGAM</strong>（2026）也沿循了类似的混合逻辑。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型 / 家族</th>
+<th style="text-align: left;">年份</th>
+<th style="text-align: left;">阶数</th>
+<th style="text-align: left;">基础机制</th>
+<th style="text-align: left;">稀疏性 / 净化</th>
+<th style="text-align: left;">核心优势与权衡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>COSSO / SpAM</strong></td>
+<td style="text-align: left;">2006–2009</td>
+<td style="text-align: left;">1D</td>
+<td style="text-align: left;">RKHS / 核平滑</td>
+<td style="text-align: left;">函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>
+/ Sobolev 范数</td>
+<td style="text-align: left;">支持
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>
+下的特征选择；无法建模交互</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EBM / GA2M</strong></td>
+<td style="text-align: left;">2012–2015</td>
+<td style="text-align: left;">1D–2D</td>
+<td style="text-align: left;">决策树循环提升</td>
+<td style="text-align: left;">FAST 分阶段成对筛选</td>
+<td
+style="text-align: left;">表格领域行业标杆，“锯齿状”曲线；易受共曲性影响</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SALSA</strong></td>
+<td style="text-align: left;">2016</td>
+<td style="text-align: left;">kD</td>
+<td style="text-align: left;">核方法</td>
+<td style="text-align: left;">阶数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+选择</td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(k^2 d)</annotation></semantics></math>
+核计算；随样本量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+不可扩展（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^3)</annotation></semantics></math>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NAM / GAMI-Net</strong></td>
+<td style="text-align: left;">2021</td>
+<td style="text-align: left;">1D / 2D</td>
+<td style="text-align: left;">神经子网络（MLP/ExU）</td>
+<td style="text-align: left;">无（NAM）/ 强遗传性（GAMI-Net）</td>
+<td style="text-align: left;">可微且适配 GPU；ExU 不稳定，ReLU
+过度平滑</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NODE-GA2M / NBM</strong></td>
+<td style="text-align: left;">2022</td>
+<td style="text-align: left;">1D–2D / kD</td>
+<td style="text-align: left;">可微树 / 基函数库</td>
+<td style="text-align: left;">在线门控（NODE）</td>
+<td style="text-align: left;">大规模表格上的高吞吐量与高精度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SIAN / HONAM</strong></td>
+<td style="text-align: left;">2022 (2025)</td>
+<td style="text-align: left;">3D+</td>
+<td style="text-align: left;">神经网络 / 神经基 + 多项式</td>
+<td style="text-align: left;">两阶段筛选（SIAN）/ FM 风格（HONAM）</td>
+<td style="text-align: left;">捕捉高阶交互；当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k \ge 3</annotation></semantics></math>
+时直观性下降</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LA-NAM / NAM-LSS</strong></td>
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">1D–2D</td>
+<td style="text-align: left;">贝叶斯 NN / LSS 分布</td>
+<td style="text-align: left;">基于互信息的成对筛选（LA-NAM）</td>
+<td style="text-align: left;">校准的不确定性估计与异方差建模</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ORSF</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">1D</td>
+<td style="text-align: left;">树桩森林（直接优化）</td>
+<td style="text-align: left;">曲线间断点的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+惩罚</td>
+<td style="text-align: left;">无需提升即比经典 1D-GAM 更准更紧凑；仅限
+1D 效应</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ANOVA-TPNN</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">2D–3D+</td>
+<td style="text-align: left;">张量神经基</td>
+<td style="text-align: left;">内置 Hooker 净化</td>
+<td
+style="text-align: left;">样本变动与初始化变化下形状函数高度稳定</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PatternGAM /
+InstaSHAP</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">1D–kD</td>
+<td style="text-align: left;">经修正的 GAM / NAM</td>
+<td style="text-align: left;">生成式代理 / Shapley 核掩码</td>
+<td style="text-align: left;">识别抑制变量（PatternGAM）并与 SHAP
+对齐（InstaSHAP）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAMformer</strong></td>
+<td style="text-align: left;">2024–2026</td>
+<td style="text-align: left;">1D (+2D)</td>
+<td style="text-align: left;">12 层 Transformer（ICL）</td>
+<td style="text-align: left;">非参数分箱</td>
+<td style="text-align: left;">无需训练单次前向估计
+GAM；存在合成先验导致的平滑风险</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CALM</strong></td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">条件 kD</td>
+<td style="text-align: left;">带阈值的条件 1D 曲线</td>
+<td style="text-align: left;">按交互设定阈值条件</td>
+<td style="text-align: left;">缩小与 GA2M 差距的 83% 并在 3D
+切换任务上反超，同时保留 1D 审计</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-理论趋同与朴素可解释性的危机20232026"><strong>4.
+理论趋同与朴素可解释性的危机（2023–2026）</strong></h2>
+<p>2023–2026
+年间最重要的科学成果，是从不断发明新的启发式方法转向对可解释性这一概念本身进行严格的数学重审。这一重审沿着四条相互关联的脉络展开：函数方差分析（fANOVA）的推广、相关性不可辨识性诊断、事后解释的极限定理，以及计算复杂度的形式化分析。</p>
+<h3 id="41-shapgam-对偶性amari-anova-与相关性解纠缠dip"><strong>4.1.
+SHAP–GAM 对偶性、Amari-ANOVA 与相关性解纠缠（DIP）</strong></h3>
+<p>当输入变量相互独立时，经典的 <strong>Sobol–Hoeffding 分解</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><msub><mover><mi>f</mi><mo accent="true">̃</mo></mover><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = \sum_{S \subseteq [d]} \tilde{f}_S(x_S)</annotation></semantics></math>
+同时给出局部归因（通过直接恒等式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>i</mi><mtext mathvariant="normal">SHAP</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msub><mover><mi>f</mi><mo accent="true">̃</mo></mover><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi_i^{\text{SHAP}}(x) = \sum_{S \ni i} \tilde{f}_S(x_S)/|S|</annotation></semantics></math>，Herren
+&amp; Hahn, 2022；Bordt &amp; von Luxburg, 2023）与全局方差分解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝕍</mi><mtext mathvariant="normal">ar</mtext><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mo>∑</mo><mi>S</mi></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathbb{V}\text{ar}[f] = \sum_S \sigma_S^2</annotation></semantics></math>。在此须严格区分<em>方差的
+Shapley 值</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sum_{S \ni i} \sigma_S^2 / |S|</annotation></semantics></math>（Owen,
+2014）与<em>Shapley 值的方差</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{S \ni i} \sigma_S^2 / |S|^2</annotation></semantics></math>——即便在特征独立的条件下，两者也并不相等。<br />
+然而在存在相关性的数据上，Sobol 方差分解公式随即失效。为此形成了广义
+fANOVA 的三个层级。第一层是**条件 Sobol–Hoeffding（c-fANOVA）**及博弈与
+fANOVA 的统一分类体系（Fumagalli et al., AISTATS
+2025），该体系依据特征移除算子与博弈论指数的选择对归因方法分类，并显式刻画了协方差交叉项
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>L</mi><mo>∪</mo><msup><mi>L</mi><mo>′</mo></msup><mo>=</mo><mi>S</mi><mo>,</mo><mi>L</mi><mo>≠</mo><msup><mi>L</mi><mo>′</mo></msup></mrow></msub><mtext mathvariant="normal">Cov</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>L</mi></msub><mo>,</mo><msub><mi>f</mi><msup><mi>L</mi><mo>′</mo></msup></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{L \cup L&#39; = S, L \ne L&#39;} \text{Cov}(f_L, f_{L&#39;})</annotation></semantics></math>
+造成的方差畸变。第二层为 <strong>Stone–Hooker 分解</strong>（Stone,
+1994；Hooker, 2007；Chastaing et al., 2012–2015），对所有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">s \in S</annotation></semantics></math>
+施加最大层次正交性
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi mathvariant="script">ℳ</mi><mrow><mi>S</mi><mo>−</mo><mi>s</mi></mrow></msub><mo>∘</mo><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Hooker</mtext></msubsup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>S</mi><mo>−</mo><mi>s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[\mathcal{M}_{S-s} \circ f_S^{\text{Hooker}}](x_{S-s}) = 0</annotation></semantics></math>，并引入
+Hooker 协方差指数。第三层则形成了 <strong>Amari-ANOVA</strong>
+变分分解（类比 S. Amari 2001 年的信息几何；König, Günther &amp; von
+Luxburg, AISTATS 2025；Enouen &amp; Liu, ICLR 2025），由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>
+空间中的最优
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-加性投影直接定义分解分量：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Amari</mtext></msubsup><msub><mo stretchy="false" form="postfix">}</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow></munder><msub><mi mathvariant="double-struck">𝔼</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>k</mi></mrow></munder><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Amari</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi></mrow></munder><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\{f_S^{\text{Amari}}\}_{|S|=k} = \arg\min_{\{g_S\}} \mathbb{E}_X \left[ \left( f(X) - \sum_{|S|&lt;k} f_S^{\text{Amari}}(X_S) - \sum_{|S|=k} g_S(X_S) \right)^2 \right].</annotation></semantics></math></p>
+<p>在此基础上，König、Günther 与 von Luxburg（AISTATS 2025）提出了独特的
+<strong>DIP</strong>（<em>Disentangling Interactions and
+Dependencies</em>）分解。作者通过一个简洁的反例证明，标准特征函数无法可靠地揭示特征协同：交互项的正向贡献与相关冗余项的负向贡献可能恰好相互抵消（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Psi(1, 2) = 0</annotation></semantics></math>）。DIP
+将合作效应唯一地拆分为非负的<strong>交互盈余</strong>（<em>interaction
+surplus</em>，纯非加性分量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mo>*</mo></msup><annotation encoding="application/x-tex">h^*</annotation></semantics></math>
+的方差）、<strong>主效应互预测性</strong>（<em>cross-predictability</em>）以及<strong>主效应协方差</strong>——并且估算
+DIP 仅需额外训练一个广义加性模型，计算代价与问题维度无关。</p>
+<h3 id="42-魔鬼般的相关性不可辨识性抑制变量与罗生门集"><strong>4.2.
+“魔鬼般的相关性”：不可辨识性、抑制变量与罗生门集</strong></h3>
+<p>正如 Rich Caruana
+的名言所述：<em>“当初涉足加性模型研究时，我以为最棘手的部分会是交互项，后来才发现，相关性才是魔鬼。”</em>
+到 2025 年，学术界已积累了大量批判性成果，对 GAM
+在关键应用中宣称的“自动可信度”施加了严格限制。<br />
+首先，形状曲线对估计方法极为敏感：在同一份数据上，不同的非参数逼近器（样条、提升树、神经网络）会给出显著分歧的形状函数，甚至会逆转敏感属性的影响符号（Chang
+et al., 2021）；而梯度提升 GAM
+沿着隐式正则化轨迹演化，相对于样条系统性地压缩效应估计值（Schulte &amp;
+Rügamer, AISTATS 2025）。在批判性剖析中，Zhang、Martinelli 与
+John（2025）系统梳理了加性模型的不可辨识性根源（从仅能观测到和式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_1(x_1) + f_2(x_2)</annotation></semantics></math>
+到非线性<em>共曲性</em>），并呼吁在宣称 GAM
+适用于高安全等级系统时保持审慎。当特征相关时，<strong>鲁棒性</strong>（将权重均匀分摊给冗余特征）与<strong>稀疏性</strong>（将全部权重赋予单个特征以降低认知负荷，如
+COGAM — Abdul et al.,
+2020）之间存在根本冲突。对此的部分缓解方案包括<em>净化</em>算法（Lengerich
+et al., 2020；pureGAM — Sun et al.,
+2022）、对形状函数相关性直接施加惩罚（Siems et al., NeurIPS
+2023）以及基于 Shapley 核的掩码（InstaSHAP, 2025）。<br />
+另一重独特威胁来自<strong>抑制变量（<em>suppressor
+variables</em>）</strong>：<strong>PatternGAM</strong>（Clark, Wilming,
+Haufe et al., NeurIPS 2025）指出，经典 GAM
+会为某些特征赋予显著的形状函数，尽管这些特征本身并不携带关于目标变量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+的独立信息，而仅仅被模型利用来通过与噪声的相关性降低预测误差。依托生成式修正（Haufe
+et al., 2014），PatternGAM 在真实数据集 COMPAS 与 MIMIC-IV
+上成功将真实目标信号与抑制效应剥离开来。<br />
+针对等效高精度模型多解性的另一种系统性回应是**罗生门集（<em>Rashomon
+sets</em>）**研究。Zhong 等（NeurIPS 2023）提出用椭球近似全部近最优稀疏
+GAM 的集合，以供专家交互式筛选模型。2026 年，这一方向进一步拓展至为稀疏
+GAM 构造<em>多样化代表性</em>罗生门集（Babbar, Li, Zhong &amp; Rudin,
+NeurIPS 2026），以及剖析模型多解性对可信 AI 的<em>双刃剑</em>效应（Hsu,
+Chen, Zhong &amp; Semenova, ICML 2026 Spotlight）。</p>
+<h3 id="43-不可能性定理与解释的计算复杂度20252026"><strong>4.3.
+不可能性定理与解释的计算复杂度（2025–2026）</strong></h3>
+<p>可解释性最严苛的边界是由统计学习理论与计算复杂性理论在 2025–2026
+年间确立的。<br />
+在 Günther、Szabados、Bhattacharjee、Bordt 与 von Luxburg 的论文（2025
+年 8 月，<em>《Informative Post-Hoc Explanations Only Exist for Simple
+Functions》</em>）中，研究者引入了严格的<em>信息量</em>（informativeness）判据：事后解释唯有能够缩减容许决策函数空间的
+Rademacher
+复杂度（从而区分假设类中的不同模型），才是富有信息量的。数学分析表明，富有信息量的局部事后解释仅存在于结构简单的函数中——对于复杂黑盒，它们无法剔除不相容的替代模型，从而限制了其在高风险
+AI 审计与监管中的作用。<br />
+与此同时，S. Bassan、G. Katz 等人的一系列论文（2025–2026）将
+GAM、集成模型与交互项的透明性问题纳入<strong>计算可解释性</strong>（computational
+interpretability）框架——即形式化解释查询（充分原因 CSR/MSR、对比解释
+MCR、原因计数 CC 以及
+SHAP）的多项式时间可解性。他们的结论彻底打破了“加性模型总是容易解释，而集成模型总是难以解释”的二元迷思。具体而言，GAM
+解释的复杂度高度依赖于输入域的类型（连续域与离散域截然不同）；仅由<em>两个</em>线性模型构成的集成便在所有主要解释类型上成为计算难解问题（而小型决策树集成仍保持多项式时间可解）；而在
+NAM
+中即便只引入<em>常数阶</em>交互，也会立刻使寻找基数最小的可证明充分解释的复杂度从向验证器发起对数次查询跃升至
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-难级别，与任意深度神经网络无异。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型类别与问题设定</th>
+<th style="text-align: left;">解释 / 查询类型</th>
+<th style="text-align: left;">计算复杂度</th>
+<th style="text-align: left;">来源（年份）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>平滑 GAM（连续域）</strong></td>
+<td style="text-align: left;">全局特征冗余性</td>
+<td style="text-align: left;">多项式时间</td>
+<td style="text-align: left;">Bassan et al. (NeurIPS 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>平滑 GAM（离散域）</strong></td>
+<td style="text-align: left;">全局特征冗余性</td>
+<td style="text-align: left;"><strong>coNP-完全</strong></td>
+<td style="text-align: left;">Bassan et al. (NeurIPS 2025)</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+个线性模型的集成（早在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = 2</annotation></semantics></math>
+时）</strong></td>
+<td style="text-align: left;">CSR / MCR / MSR / CC / SHAP</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">para-coNP</mtext><annotation encoding="application/x-tex">\text{para-coNP}</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">para-NP</mtext><annotation encoding="application/x-tex">\text{para-NP}</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">para-</mtext><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup></mrow><annotation encoding="application/x-tex">\text{para-}\Sigma_2^P</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">para-</mtext><mi>#</mi><mtext mathvariant="normal">P</mtext></mrow><annotation encoding="application/x-tex">\text{para-}\#\text{P}</annotation></semantics></math>-完全（或难）</strong></td>
+<td style="text-align: left;">Bassan et al. (ICML 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>小型决策树集成</strong></td>
+<td style="text-align: left;">主要可解释性查询</td>
+<td style="text-align: left;">当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+较小时多项式可解</td>
+<td style="text-align: left;">Bassan et al. (ICML 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>纯加性 NAM（1 阶）</strong></td>
+<td style="text-align: left;">基数最小的可证明充分解释</td>
+<td style="text-align: left;">对分量预处理后向验证器发起
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(\log n)</annotation></semantics></math>
+次查询</strong></td>
+<td style="text-align: left;">Bassan et al. (ICLR 2026)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>任意阶 NAM（常数阶交互
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k = O(1)</annotation></semantics></math>）</strong></td>
+<td style="text-align: left;">基数最小的可证明充分解释</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-难</strong>（与一般神经网络同级）</td>
+<td style="text-align: left;">Refaeli, Bassan et al. (NeurIPS 2026)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-因果性与精确-do-shapley"><strong>4.4. 因果性与精确
+do-Shapley</strong></h3>
+<p>由于实践者往往倾向于将 GAM 曲线和 SHAP 归因解读为因果论断，而预测模型
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{Y} = f_\theta(X)</annotation></semantics></math>
+本身并不编码世界的因果图（Caruana, 2017；Enouen &amp; Liu, 2026），自
+2020 年以来，基于 Pearl 的 do-算子的因果 SHAP 分支持续发展（Heskes et
+al., 2020；Jung et al., 2022；Biparva &amp; Materassi, 2024；Parafita et
+al., NeurIPS 2025）。其主要瓶颈一直在于结构因果模型（SCM）中评估全部
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+种干预的指数级代价。<strong>Exactly Computing do-Shapley
+Values</strong>（Witter, Parafita, Muschalik, Fumagalli et al., ICML
+2026）从根本上缓解了这一限制：利用 SCM 图中干预的拓扑冗余性，作者将精确
+do-Shapley 计算归约为以时间
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>e</mi><mo>+</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(r(d + e + T))</annotation></semantics></math>
+枚举闭<em>不可约集合</em>（随其数量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+线性增长，而在实际稀疏图中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+远小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>），并证明对于非参数可辨识性而言，仅需识别
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+个单元素联盟的干预效应，而无需识别所有子集。</p>
+<h2 id="5-应用领域超越表格数据20182026"><strong>5.
+应用领域：超越表格数据（2018–2026）</strong></h2>
+<p>将加性模型与特征交互迁移至非结构化及结构关联模态时，会面临“原始”输入（像素、词元、时间采样点）极端相关性的挑战。尽管如此，到
+2025–2026
+年间，机器学习的各个主流领域均已形成兼顾数据几何与局部结构的专门方案。</p>
+<h3 id="51-计算机视觉cv与多模态模型vlm"><strong>5.1.
+计算机视觉（CV）与多模态模型（VLM）</strong></h3>
+<p>在计算机视觉领域，自 Adebayo 等（2018）的合理性检验（<em>sanity
+checks</em>）以及 Zhang 等（ACML
+2025）的大规模实证审计之后——后者证实显著性图倾向于制造理解模型的虚假错觉——基于梯度的显著性图（GradCAM、Integrated
+Gradients）在很大程度上失去了作为可靠解释工具的地位。主流研究转向<strong>概念与原型架构</strong>（ProtoPNet
+— 2019；CBM — 2020；PIP-Net — 2023；CRAFT — 2023；QPM 及层次化 CHiQPM —
+Norrenbrock et al., ICLR/NeurIPS
+2025）以及<strong>自归因分组网络</strong>。其中，<strong>Sum-of-Parts
+(SOP)</strong>（You et al., ICML
+2025）可将任意可微模型转化为基于无标注可学习特征组的区域加性网络（每组固定预算为
+20% 特征，最多 20 组）。在 ImageNet-S 基准（采用 ViT）上，SOP
+将分类错误率降至 0.267（最优基线 SHAP-F 为 0.306），并将定位 IoU 提升至
+0.630（FG-F 为 0.511）；在宇宙学数据集 CosmoGrid（采用 CNN）上，将 MSE
+改善至 0.025（对比 0.028）、纯度提升至 0.647（对比
+0.529），且有效阻断了分组中的标签泄漏（探针准确率仅为 0.10%，而 FG-F
+高达 13.40%）；不过在文本任务 MultiRC（采用 BERT）上，SOP
+的优势则喜忧参半（错误率 0.366，与 RISE-F 持平；IoU 0.176，略低于 LIME-F
+的 0.177）。<br />
+在计算图文相似度的多模态编码器（CLIP、SigLIP-2）中，预测函数本身即由图像块与文本词元之间的<em>跨模态交互</em>所决定。<strong>FIxLIP</strong>
+框架（Baniecki, Muschalik, Fumagalli, Hammer, Hüllermeier &amp; Biecek,
+NeurIPS 2025）借助二阶加权 Banzhaf 交互对该问题形式化，并采用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-加权掩码以缓解分布外（<em>OOD</em>）偏移问题。在
+MS COCO 与 ImageNet-1k
+上的实验揭示了一阶归因在多物体场景中的系统性失效，并成功定位到隐蔽缺陷（例如
+CLIP 将文本词元 “doll” 与写有 “dollar”
+字样的图像区域关联——典型的“因错误原因给出正确答案”案例）。2026
+年，<strong>ProxySHAP</strong>（NeurIPS 2026）实现了仅需 2,048
+次模型调用即可构建 SigLIP-2 的解释，而
+<strong>Meta-Attributions</strong>（NeurIPS
+2026）则将交互分析扩展至跨模态及多模态 Transformer。</p>
+<h3 id="52-自然语言处理nlp与大语言模型llm"><strong>5.2.
+自然语言处理（NLP）与大语言模型（LLM）</strong></h3>
+<p>在自然语言处理中，单个词元本身即具有语义，因此特征归因与层次交互方法（L2X
+— 2018；CD — 2018；ACD — 2019；HEDGE — 2020；SCD/SOC —
+2020）比视觉中的像素图保留了更高的实用价值。然而，拥有数万乃至数十万词表规模的自回归解码器
+LLM 占据主导地位后，迫使研究转向<strong>对比解释</strong>（为何选择词元
+A 而非 B — Jacovi et al., 2021；Yin &amp; Neubig, 2022；CELL — Luss et
+al., 2025），并将归因扩展至整段生成序列与 RAG 文档（Inseq — Sarti et
+al., 2023；<strong>TextGenSHAP</strong> — Enouen et al., ACL
+2024）。与此同时，自然语言解释与思维链（<em>Chain-of-Thought,
+CoT</em>）的广泛使用激化了**忠实度（<em>faithfulness</em>）**问题：正如
+NeurIPS 2026 立场论文（<em>Chain-of-Thought Oversight Requires Separate
+Evidence for Faithfulness and Monitorability</em>）所强调的，CoT
+中推理过程的可观测性与因果忠实度是两种截然不同的性质，需要独立的实证检验。</p>
+<h3 id="53-时间序列与生存分析"><strong>5.3.
+时间序列与生存分析</strong></h3>
+<p>在纵向数据与事件发生时间任务（<em>survival
+analysis</em>）中，经典的加性 Cox
+模型（1972）获得了现代神经化与稀疏化扩展（SurvNAM — 2021；CoxNAM —
+2022；Van Ness &amp; Udell, KDD
+2025），并得到面向多维序列的加性架构（NATM — 2023；GATSM —
+2024）的补充。在事后解释一侧，继 TimeSHAP（2021）、SurvSHAP(t)（2023）与
+FDTempExplainer（2024）之后，2025–2026 年间发生了两项质的跃升。<br />
+首先，<strong>OrdShap</strong>（Hill et al., NeurIPS 2025）基于
+Sánchez–Bergantiños
+博弈论值，首次将特征<em>取值</em>的贡献（<strong>OrdShap-VI</strong>）与其在序列中<em>位置</em>的贡献（<strong>OrdShap-PI</strong>）分离开来，从而在临床轨迹分析中能够区分检验指标数值本身的重要性与记录时刻的重要性。不过审稿人也指出了其精确形式巨大的组合复杂度（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>!</mi><mo>⋅</mo><msup><mn>2</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">d! \cdot 2^d</annotation></semantics></math>，限制了长序列应用）以及
+OrdShap-PI 将位置依赖简化为单一线性斜率系数的局限。其次，<strong>SurvFD
+与 SurvSHAP-IQ</strong>（Langbein, Baniecki, Fumagalli, Koenen, Wright
+&amp; Herbinger, ICML
+2026）揭示了风险函数与生存函数的内在非可加性从根本上限制了标准加性解释，进而构建了将高阶交互函数分解为<em>时变</em>与<em>非时变</em>成分的方法，并在乳腺癌多模态生存预测（组织病理学图像与临床特征）中验证了其适用性。</p>
+<h3 id="54-图神经网络与自然科学"><strong>5.4.
+图神经网络与自然科学</strong></h3>
+<p>面向图结构数据（分子、社交及传感网络），加性原则体现于
+<strong>GNAN</strong> 架构（Bechler-Speicher et al., NeurIPS
+2024）及地统计克里金加性模型中。在合作博弈一侧，继
+GNNExplainer（2019）、GStarX（2022，Hamiache–Navarro
+值）、SAME（2023）以及 MAGE（2024，Myerson–Taylor
+值）之后，<strong>GraphSHAP-IQ</strong>（Muschalik, Fumagalli et al.,
+ICLR 2025）实现了决定性的计算突破。利用 GNN
+消息传递层中感受野的有限性，作者证明浅层图网络中的绝大多数莫比乌斯交互恒等于零，非零交互的数量受限于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">n \cdot 2^{|N(\ell)|}</annotation></semantics></math>。因此，对于一个包含
+30 个原子的分子，精确计算任意阶交互仅需 <strong>7,693</strong>
+次模型查询，而非
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>30</mn></msup><mo>≈</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">2^{30} \approx 10^9</annotation></semantics></math>
+次。除 XAI
+之外，高阶交互的数学语言（超图与单纯复形）也已牢固扎根于复杂系统物理、动态网络、流行病学、遗传学与神经科学之中。</p>
+<h2 id="6-20262027-年展望可组合性生成式可解释性与-ai-对齐"><strong>6.
+2026–2027 年展望：可组合性、生成式可解释性与 AI 对齐</strong></h2>
+<p>2026–2027
+年间该领域的进一步演进，取决于超越经典监督学习范畴的两大系统性挑战：可解释模块的可组合性难题，以及可解释性向生成式系统与强化学习的迁移。</p>
+<h3 id="61-三大支柱的可组合性难题"><strong>6.1.
+三大支柱的可组合性难题</strong></h3>
+<p>无法稳健地组合不同可解释性范式，依然是制约透明模型覆盖范围扩大的首要障碍。正如
+2025–2026
+年的复杂度定理所证实的，逻辑树的加性组合会破坏直观性，两个线性模型的集成即导致计算不可解，而在
+NAM 中加入哪怕常数阶交互也会把形式化解释推入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-难问题类。概念支柱在此扮演着某种“组合黏合剂”的特殊角色：“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">概念</mtext><mo>→</mo><mtext mathvariant="normal">逻辑</mtext></mrow><annotation encoding="application/x-tex">\text{概念} \to \text{逻辑}</annotation></semantics></math>”的顺序构造（神经符号模型）与“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">概念</mtext><mo>→</mo><mtext mathvariant="normal">可加性</mtext></mrow><annotation encoding="application/x-tex">\text{概念} \to \text{可加性}</annotation></semantics></math>”的顺序构造（CBM，以及
+RAM 和 CALM 等区域与条件
+GAM）只要能对中间概念的质量实施严格控制，便可维持可控的透明性。依托信息论与算法可压缩性建立形式化的概念理论，仍然是面向
+2027 年的核心开放问题之一。</p>
+<h3 id="62-地图的背面生成式可解释性与-rlhf"><strong>6.2.
+“地图的背面”：生成式可解释性与 RLHF</strong></h3>
+<p>如果说 2006–2024 年间的传统可解释性主要围绕判别式任务
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math>
+构建，那么生成式 AI
+与推理模型的扩张则迫使研究者开拓**“地图的背面”<strong>——将三大支柱对称地迁移至生成式建模与强化学习领域。<br />
+2025–2027
+年间，这一方向已凝结出三大稳固的研究集群。在</strong>加性能量模型与概率电路模型<strong>一侧，加性结构被引入概率密度建模
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x) \propto \exp(-E(x))</annotation></semantics></math>：Enouen
+与 Sugiyama（<em>TMLR</em>，2026 年 4 月）的工作给出了带有模态交互筛选的
+KL
+散度误差完整分解，从而得以剖析分布自身的相关结构。生成模式下的逻辑电路则推广为具有可易处理推理（tractable
+inference）的</strong>概率电路（<em>Probabilistic Circuits</em>,
+PC）<strong>（基于 Monarch 矩阵的扩展 — ICML 2025；几何 PC
+与面向不规则时间序列的 PC — ICML/NeurIPS 2026），而在面向 <strong>ICLR
+2027</strong> 的早期投稿中，<em>因果概率电路（CPC）</em>
+正在兴起，使得针对概念的干预能够沿因果图准确传播。<br />
+在</strong>生成式概念模型**一侧，涌现出高效的事后方法：<strong>CB-LLM</strong>（Sun
+et al., ICLR
+2025）在预训练语言模型中嵌入可解释概念层（在分类精度与生成可控性上表现优异，尽管审稿人指出其导致语言模型困惑度明显恶化）；而
+<strong>CB-AE 与 Concept Controller</strong>（Kulkarni et al., CVPR
+2025；并于 CVPR 2026 发展为 <em>Concept Bottleneck Sparse
+Autoencoders</em>）则无需对真实图像进行人工标注，即可将<em>冻结的</em>
+GAN 与扩散模型转化为可解释模型，相较此前 CBGM 方法将概念可控性平均提升
++31%（GAN）和 +28%（扩散模型），同时训练速度加快 4–15×。<br />
+最后，<strong>RLHF、DPO 与 GRPO 中的可解释奖励模型</strong>成为
+2025–2026
+年至关重要的试验场。由于封闭的标量奖励模型极易对代理指标过拟合且潜藏偏见，其透明化分解方案蓬勃发展：<strong>SARM</strong>
+架构（Zhang, Shi et al., AAAI
+2026）通过预训练稀疏自编码器（SAE）将奖励模型的隐藏激活投影至带有加性标量头的单义空间，实现直接的奖励归因与对偏好漂移的适应；<strong>SHAP-RM</strong>（2026
+年 4 月）将 SHAP
+框架迁移至对话奖励模型的评估；而评分准则系统（<em>Auto-Rubric</em>、<em>Rubrics-as-Rewards</em>，2025–2026）则围绕可验证的行为准则构建显式加权加性奖励——尽管预先设定的准则在偏好漂移面前的静态性仍是一个开放限制。</p>
+<h2 id="7-面向研究者与工程师的实践综合与启示"><strong>7.
+面向研究者与工程师的实践综合与启示</strong></h2>
+<p>2006–2026 年二十年的研究积淀与 2027
+年的研究议程，为机器学习系统的开发与审计凝练出五条实践准则：</p>
+<blockquote>
+<ol type="1">
+<li><strong>将 SHAP 与 GAM 的对偶性用作内置诊断测试。</strong> <em>GAM
+accuracy check</em>（InstaSHAP,
+2025）能够直接评估加性近似是否充分：若黑盒模型与其加性投影之间存在较大的精度落差，标准一阶
+SHAP
+必然掩盖了模型的核心逻辑，此时必须转向交互指数（k-SII、Faith-SHAP、ProxySHAP）。</li>
+<li><strong>切勿将 GAM 曲线及边缘 SHAP 等同于因果结论。</strong>
+当特征相关时，“原始” EBM/NAM
+曲线易受共曲性与抑制变量的扭曲；稳健的审计宜结合经过净化的架构（ANOVA-TPNN、PatternGAM）、用以分离协同与冗余的
+DIP 分解，以及对罗生门集的探索。</li>
+<li><strong>重视引入交互项时的复杂度相变。</strong> 在表格任务中，条件
+1D 曲线（CALM, 2026）与预训练模型（GAMformer, 2026）相比繁冗的 GA2M
+热力图提供了更佳的精度–可读性平衡；但在需要<em>可证明形式化保证</em>的任务中，务必谨记即便引入常数阶交互也会摧毁最小解释验证的多项式可解性（NeurIPS
+2026）。</li>
+<li><strong>在表格数据之外采用结构感知的交互估计器。</strong>
+在多模态、图结构与序列任务中，一阶归因会系统性丧失精度（FIxLIP 与
+OrdShap
+的测试直观地证实了这一点）；工程上的可扩展性源自对模型几何的利用——感受野局部性（GraphSHAP-IQ）、树代理（ProxySHAP）、奇
+Fourier 基（OddSHAP）或张量代理（TN-SHAP）。</li>
+<li><strong>将生成式自我解释的合理性与忠实度剥离开来。</strong> 在 LLM
+与 RLHF
+时代，可靠的审计正从非正式地阅读思维链（CoT）转向结构可验证的层次——加性评分准则与基于
+SAE 的奖励模型（SARM）、因果概率电路以及事后概念控制器。</li>
+</ol>
+</blockquote>
+<h2
+id="附录-cbasalt-可解释性特征交互与加性模型方法支持矩阵"><strong>附录
+C：<code>basalt</code>
+可解释性、特征交互与加性模型方法支持矩阵</strong></h2>
+<p>本附录将本综述涵盖的可解释性、特征交互评估与加性模型机制（2006–2027）与
+<code>basalt</code>（<code>main</code>、<code>v0.16.0+</code>）截至 2026
+年 12 月 7 日的实际支持状态一一对应。仅当机制可通过已注册的 CLI
+命令、参数标志、REST 路由、<code>QuantizationTarget</code> 目标或 MCP
+工具配合真实权重实际运行时，才标注为“<strong>已支持</strong>”；内部原语或部分覆盖则标注为“<strong>部分支持</strong>”。</p>
+<p>第三部专著对应各行的习题集检查清单维护于 issue <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>（作为 <a
+href="https://github.com/goodmai/basalt/issues/816">#816</a> 中<a
+href="https://github.com/goodmai/basalt/blob/main/docs/zh.html">专著
+1</a>与 <a
+href="https://github.com/goodmai/basalt/issues/1075">#1075</a> 中<a
+href="https://github.com/goodmai/basalt/blob/main/docs/finetune/zh.html">专著
+2</a>习题集的补充）。</p>
+<h3 id="1-加性可解释性shap-与高阶交互20062026">1. 加性可解释性、SHAP
+与高阶交互（2006–2026）</h3>
+<table>
+<thead>
+<tr>
+<th>方法 / 机制</th>
+<th>章节（年份）</th>
+<th><code>basalt</code> 中的状态</th>
+<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>非参数交互检测与筛选（<code>RuleFit</code>、<code>Additive Groves</code>、Hierarchical
+LASSO、<code>iFOR</code>、<code>SIRI</code>）</td>
+<td>2.1 (2008–2017)</td>
+<td>暂未支持</td>
+<td>树集成交互统计量与高维筛选暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td><code>SHAP</code>、<code>KernelSHAP</code>
+与移除语义（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup></mrow><annotation encoding="application/x-tex">v^{\text{base}} / v^{\text{marg}} / v^{\text{cond}}</annotation></semantics></math>、<code>TreeSHAP</code>）</td>
+<td>2.1 (2017–2024)</td>
+<td>暂未支持</td>
+<td>面向表格与树模型的加权 WLS Shapley
+归因及条件/边缘特征移除暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>全局特征重要性与数据评估（<code>LOCO</code>、<code>SAGE</code>、<code>SPVIM</code>、<code>Data SHAP</code>、<code>Beta Shapley</code>、<code>Data Banzhaf</code>）</td>
+<td>2.1 (2018–2025)</td>
+<td>暂未支持</td>
+<td>全局方差重要性指数与训练样本价值评估暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>Shapley 与 Banzhaf
+交互指数（Möbius、<code>SII</code>、<code>STII</code>、<code>Faith-SHAP</code>、<code>k-SII</code>、<code>Archipelago</code>、<code>BII</code>、<code>shapiq</code>）</td>
+<td>2.2 (2020–2025)</td>
+<td>暂未支持</td>
+<td>模型无关的高阶
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-加性交互指数暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>摊销与诊断估计器（<code>FastSHAP</code>、<code>KernelSHAP-IQ</code>、<code>InstaSHAP</code>
++ GAM check）</td>
+<td>2.3 (2022–2025)</td>
+<td>暂未支持</td>
+<td>单次前向摊销 SHAP 解释器及黑盒与 GAM 差距校验暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>结构回归与谱估计器（<code>PolySHAP</code>、<code>OddSHAP</code>、<code>ProxySHAP</code>
++ MSR）</td>
+<td>2.3 (2026)</td>
+<td>暂未支持</td>
+<td>多项式、奇 Fourier Shapley 估计器及带 <code>MSR</code>
+的树代理暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>张量网络与元归因（<code>TN-SHAP</code>、<code>The Metagame</code> /
+Meta-Attributions）</td>
+<td>2.3 (2025–2026)</td>
+<td>暂未支持</td>
+<td>张量网络代理模型与二阶方向性归因分解暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-加性模型的演化样条提升树神经-gam-与表格基础模型20062026">2.
+加性模型的演化：样条、提升树、神经 GAM 与表格基础模型（2006–2026）</h3>
+<table>
+<thead>
+<tr>
+<th>方法 / 机制</th>
+<th>章节（年份）</th>
+<th><code>basalt</code> 中的状态</th>
+<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>稀疏样条与核
+GAM（<code>mgcv</code>、<code>COSSO</code>、<code>SpAM</code>、<code>HDAM</code>）</td>
+<td>3.1 (2006–2012)</td>
+<td>暂未支持</td>
+<td>多维平滑样条与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>
+下 RKHS 中的非线性特征选择暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>提升树 GAM（<code>GA2M</code> / <code>EBM</code> +
+<code>FAST</code>）</td>
+<td>3.1 (2012–2015)</td>
+<td>暂未支持</td>
+<td>按特征循环提升树与 <code>FAST</code> 贪心成对筛选暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>神经与高阶
+GAM（<code>SALSA</code>、<code>NIT</code>、<code>NAM</code>、<code>GAMI-Net</code>、<code>NODE-GA2M</code>、<code>NBM</code>、<code>HONAM</code>、<code>SIAN</code>、<code>OptFeature</code>）</td>
+<td>3.2 (2016–2024)</td>
+<td>暂未支持</td>
+<td>表格神经 GAM（ExU/ReLU、基函数库、可微树、低秩
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-交互）暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>不确定性量化与分布型
+GAM（<code>Additive GP</code>、<code>OAK</code>、<code>SKIM-FA</code>、<code>gamboostLSS</code>、<code>NAM-LSS</code>、<code>LA-NAM</code>）</td>
+<td>3.2 (2011–2024)</td>
+<td>暂未支持</td>
+<td>面向异方差的贝叶斯神经 GAM 与加性高斯过程暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>直接优化与正交净化（<code>ORSF</code>、<code>ANOVA-TPNN</code>）</td>
+<td>3.3 (2025)</td>
+<td>暂未支持</td>
+<td>无提升树桩森林与带 Hooker 净化的张量神经基暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>面向 GAM 的表格基础模型（<code>GAMformer</code> / ICL GAM）</td>
+<td>3.3 (2024–2026)</td>
+<td>暂未支持</td>
+<td>单次前向传播即可估计分箱形状曲线的双重注意力 Transformer
+暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>条件加性与区域模型（<code>RAM</code>、<code>CALM</code>、<code>Conditional GAM Trees</code>、<code>FlagGAM</code>）</td>
+<td>3.3 (2023–2026)</td>
+<td>暂未支持</td>
+<td>带交互阈值切换开关的条件 1D 曲线暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-fanova-理论相关性计算复杂度与因果性20232026">3. fANOVA
+理论、相关性、计算复杂度与因果性（2023–2026）</h3>
+<table>
+<thead>
+<tr>
+<th>方法 / 机制</th>
+<th>章节（年份）</th>
+<th><code>basalt</code> 中的状态</th>
+<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>广义 fANOVA
+与相关性解纠缠（Sobol–Hoeffding、<code>c-fANOVA</code>、Stone–Hooker、<code>Amari-ANOVA</code>、<code>DIP</code>）</td>
+<td>4.1 (2022–2025)</td>
+<td>暂未支持</td>
+<td>Amari-ANOVA 变分投影及 <em>interaction surplus</em> /
+<em>cross-predictability</em> 拆分暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>抑制变量修正与罗生门集（<code>pureGAM</code>、<code>PatternGAM</code>、Diverse
+Representative Rashomon Sets）</td>
+<td>4.2 (2022–2026)</td>
+<td>暂未支持</td>
+<td>抑制变量的生成式修正及 GAM 罗生门椭球近似暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>形式化计算可解释性（面向 GAM、集成与 NAM 的 <code>CSR</code> /
+<code>MSR</code> / <code>MCR</code> / <code>CC</code>）</td>
+<td>4.3 (2025–2026)</td>
+<td>暂未支持</td>
+<td>基数最小充分解释与对比解释的形式化证明暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>因果 SHAP 与精确 <code>do-Shapley</code>（SCM、不可约干预集合）</td>
+<td>4.4 (2020–2026)</td>
+<td>暂未支持</td>
+<td>面向 <code>do-Shapley</code> 的结构因果图不可约集合枚举暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-超越表格数据的应用领域20182026">4.
+超越表格数据的应用领域（2018–2026）</h3>
+<table>
+<thead>
+<tr>
+<th>方法 / 机制</th>
+<th>章节（年份）</th>
+<th><code>basalt</code> 中的状态</th>
+<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>视觉：概念、原型与自归因网络（<code>ProtoPNet</code>、<code>CBM</code>、<code>PIP-Net</code>、<code>CRAFT</code>、<code>QPM</code>/<code>CHiQPM</code>、<code>Sum-of-Parts</code>
+<code>SOP</code>）</td>
+<td>5.1 (2019–2025)</td>
+<td>暂未支持</td>
+<td>图像块上的区域加性分组及 ViT/CNN 概念/原型头暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>多模态编码器：跨模态交互（<code>FIxLIP</code> 二阶
+Banzhaf、<code>SigLIP-2</code> 上的 <code>ProxySHAP</code>）</td>
+<td>5.1 (2025–2026)</td>
+<td>暂未支持</td>
+<td>原生 SigLIP / SigLIP-2 编码器已可用（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2VisionEncoder.swift"><code>SigLIP2VisionEncoder.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/issues/827">#827</a>），但图像块–词元跨模态交互归因暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>LLM 与 NLP：词元/序列归因、对比解释与 CoT
+忠实度（<code>Inseq</code>、<code>TextGenSHAP</code>、<code>CELL</code>）</td>
+<td>5.2 (2018–2026)</td>
+<td>部分支持</td>
+<td>对比直接 logit
+归因（DLA）与逐层残差因果修补已可用：<code>basalt xray causal</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>）、MCP
+<code>causal_sweep</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+CausalSweep.swift"><code>MCPToolCatalog+CausalSweep.swift</code></a>）、<code>trace_tokens</code>
+与 <code>activation_contrast</code>；面向整段序列的
+<code>TextGenSHAP</code> 与形式化 CoT 忠实度审计暂未实现。</td>
+</tr>
+<tr>
+<td>时间序列与生存分析（<code>SurvNAM</code>、<code>CoxNAM</code>、<code>NATM</code>、<code>GATSM</code>、<code>OrdShap</code>、<code>SurvFD</code>、<code>SurvSHAP-IQ</code>）</td>
+<td>5.3 (2021–2026)</td>
+<td>暂未支持</td>
+<td>位置–取值分解（<code>OrdShap-VI</code>/<code>PI</code>）与时间–函数分解暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>图神经网络与自然科学（<code>GNAN</code>、<code>GraphSHAP-IQ</code>）</td>
+<td>5.4 (2024–2025)</td>
+<td>暂未支持</td>
+<td>图加性网络及 GNN 感受野内的莫比乌斯交互精确计数暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-20262027-年展望生成式可解释性与-ai-对齐rlhf--dpo--grpo">5.
+2026–2027 年展望：生成式可解释性与 AI 对齐（RLHF / DPO / GRPO）</h3>
+<table>
+<thead>
+<tr>
+<th>方法 / 机制</th>
+<th>章节（年份）</th>
+<th><code>basalt</code> 中的状态</th>
+<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加性能量模型与概率电路（<code>KL</code>
+模态分解、<code>PC</code>、<code>CPC</code>）</td>
+<td>6.2 (2025–2027)</td>
+<td>暂未支持</td>
+<td>可易处理推理的（因果）概率电路与概率密度的加性 KL 分解暂未实现（<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+</tr>
+<tr>
+<td>生成式概念层与控制器（<code>CB-LLM</code>、<code>CB-AE</code>、<code>Concept Controller</code>）</td>
+<td>6.2 (2025–2026)</td>
+<td>暂未支持</td>
+<td>激活的线性/测地线引导已支持（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>、MCP
+<code>steer_search</code>），但概念瓶颈与
+<code>CB-AE</code>/<code>CB-LLM</code> 控制器暂未实现。</td>
+</tr>
+<tr>
+<td><strong>SARM</strong> — 稀疏自编码器奖励模型（SAE +
+加性奖励头）</td>
+<td>6.2 (AAAI 2026)</td>
+<td>暂未支持</td>
+<td>基础隐藏状态提取（<code>ForwardHiddenExtractor</code>）、<code>ScalarProjectionHead</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>）与
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/PPOTrainer.swift"><code>PPOTrainer.swift</code></a>
+已可用；Top-K/JumpReLU SAE 与 <code>SARM</code>
+单义头的集成正在推进分波次落地（<code>#1175</code>）。</td>
+</tr>
+<tr>
+<td><strong>SHAP-RM</strong> — 基于 SHAP 方法评估对话奖励模型</td>
+<td>6.2 (2026)</td>
+<td>暂未支持</td>
+<td>X-ray CLI/REST 基础设施（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>）与
+<code>RewardHeadTrainer</code> 已可用；面向奖励模型的轮次/片段级联盟
+Shapley 估计器与二阶 <code>Faith-SHAP</code>
+正在推进分波次落地（<code>#1175</code>）。</td>
+</tr>
+<tr>
+<td><strong>Auto-Rubric / Rubrics-as-Rewards</strong> — RLHF/GRPO
+中的加权加性可验证准则</td>
+<td>6.2 (2025–2026)</td>
+<td>部分支持</td>
+<td><code>basalt</code> 已支持带独立 <code>GDPO</code>
+归一化的多通道奖励 <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRRewardChannel</code></a>
+及内置验证器 <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>；带加权准则的声明式
+JSON 评分准则及对抗偏好漂移的 <code>Auto-Rubric</code>
+自适应重校准正在推进分波次落地（<code>#1175</code>）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>总计：28 行 — 已支持 0，部分支持 2，暂未支持
+26。</strong></p>
+<h2 id="参考文献"><strong>参考文献</strong></h2>
+<p>参考文献索引收录了本综述正文所依据的 <strong>74
+篇一手文献</strong>（2006–2027
+年间的学术论文、系统综述、专著与预印本）：</p>
+<blockquote>
+<ol type="1">
+<li>InstaSHAP: Interpretable Additive Models Explain Shapley Values — <a
+href="https://www.alphaxiv.org/abs/2502.14177"><span>https://www.alphaxiv.org/abs/2502.14177</span></a></li>
+<li>Unifying Feature-Based Explanations with Functional ANOVA and — <a
+href="https://raw.githubusercontent.com/mlresearch/v258/main/assets/fumagalli25a/fumagalli25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v258/main/assets/fumagalli25a/fumagalli25a.pdf</span></a></li>
+<li>[2504.10169] Challenges in interpretability of additive models -
+arXiv — <a
+href="https://arxiv.org/abs/2504.10169"><span>https://arxiv.org/abs/2504.10169</span></a></li>
+<li>Informative Post-Hoc Explanations Only Exist for Simple Functions —
+<a
+href="https://arxiv.org/abs/2508.11441"><span>https://arxiv.org/abs/2508.11441</span></a></li>
+<li>Additive Models Explained: A Computational Complexity Approach — <a
+href="https://www.alphaxiv.org/abs/2510.21292"><span>https://www.alphaxiv.org/abs/2510.21292</span></a></li>
+<li>Post-hoc Explanation Methods - Emergent Mind — <a
+href="https://www.emergentmind.com/topics/post-hoc-explanation-methods-83c711c4-cc2f-42a1-b8b7-98bea0dee8de"><span>https://www.emergentmind.com/topics/post-hoc-explanation-methods-83c711c4-cc2f-42a1-b8b7-98bea0dee8de</span></a></li>
+<li>Correcting misinterpretations of additive models — <a
+href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/31888563b194f9bb33ce1aebc7e1551c-Abstract-Conference.html"><span>https://proceedings.neurips.cc/paper_files/paper/2025/hash/31888563b194f9bb33ce1aebc7e1551c-Abstract-Conference.html</span></a></li>
+<li>Do Feature Interactions Break Explainability? Provable Explanations
+— <a
+href="https://openreview.net/pdf/623304d6e7ada261405229e9539d63d144884495.pdf"><span>https://openreview.net/pdf/623304d6e7ada261405229e9539d63d144884495.pdf</span></a></li>
+<li>GAMformer: Bridging Tabular Foundation Models and Interpretable — <a
+href="https://arxiv.org/html/2410.04560v2"><span>https://arxiv.org/html/2410.04560v2</span></a></li>
+<li>Interpretability-by-Design with Accurate Locally Additive Models and
+— <a
+href="https://arxiv.org/html/2602.16503v2"><span>https://arxiv.org/html/2602.16503v2</span></a></li>
+<li>An Odd Estimator for Shapley Values - GitHub — <a
+href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/fumagalli26a/fumagalli26a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v306/main/assets/fumagalli26a/fumagalli26a.pdf</span></a></li>
+<li>publications - Hubert Baniecki — <a
+href="https://hbaniecki.com/publications/"><span>https://hbaniecki.com/publications/</span></a></li>
+<li>Tractable Shapley Values and Interactions via Tensor Networks -
+arXiv — <a
+href="https://arxiv.org/html/2510.22138v1"><span>https://arxiv.org/html/2510.22138v1</span></a></li>
+<li>CAUSAL NEURAL PROBABILISTIC CIRCUITS - OpenReview — <a
+href="https://openreview.net/pdf/3f606d55271593e1bb5df31e29413cc49d6563aa.pdf"><span>https://openreview.net/pdf/3f606d55271593e1bb5df31e29413cc49d6563aa.pdf</span></a></li>
+<li>Fabian Fumagalli — <a
+href="https://fabianfumagalli.com/"><span>https://fabianfumagalli.com/</span></a></li>
+<li>Shahaf Bassan — <a
+href="https://bassanshahaf.github.io/"><span>https://bassanshahaf.github.io/</span></a></li>
+<li>ICML Poster What makes an Ensemble (Un) Interpretable? — <a
+href="https://icml.cc/virtual/2025/poster/44253"><span>https://icml.cc/virtual/2025/poster/44253</span></a></li>
+<li>shapiq: Shapley Interactions for Machine Learning - Semantic Scholar
+— <a
+href="https://www.semanticscholar.org/paper/shapiq%3A-Shapley-Interactions-for-Machine-Learning-Muschalik-Baniecki/d465dfc032ab0683515bc3a175be094fe16c6f2c"><span>https://www.semanticscholar.org/paper/shapiq%3A-Shapley-Interactions-for-Machine-Learning-Muschalik-Baniecki/d465dfc032ab0683515bc3a175be094fe16c6f2c</span></a></li>
+<li>shapiq: Shapley Interactions for Machine Learning — <a
+href="https://proceedings.neurips.cc/paper_files/paper/2024/file/eb3a9313405e2d4175a5a3cfcd49999b-Paper-Datasets_and_Benchmarks_Track.pdf"><span>https://proceedings.neurips.cc/paper_files/paper/2024/file/eb3a9313405e2d4175a5a3cfcd49999b-Paper-Datasets_and_Benchmarks_Track.pdf</span></a></li>
+<li>Explaining Similarity in Vision-Language Encoders with Weighted — <a
+href="https://arxiv.org/abs/2508.05430"><span>https://arxiv.org/abs/2508.05430</span></a></li>
+<li>[2410.01649] shapiq: Shapley Interactions for Machine Learning — <a
+href="https://arxiv.org/abs/2410.01649"><span>https://arxiv.org/abs/2410.01649</span></a></li>
+<li>shapiq · PyPI — <a
+href="https://pypi.org/project/shapiq/"><span>https://pypi.org/project/shapiq/</span></a></li>
+<li>POLYSHAP: EXTENDING KERNELSHAP WITH INTERACTION — <a
+href="https://proceedings.iclr.cc/paper_files/paper/2026/file/dc4db30d695c08219a6b904c39dd605a-Paper-Conference.pdf"><span>https://proceedings.iclr.cc/paper_files/paper/2026/file/dc4db30d695c08219a6b904c39dd605a-Paper-Conference.pdf</span></a></li>
+<li>KernelSHAP-IQ: Weighted Least Square Optimization for Shapley — <a
+href="https://proceedings.mlr.press/v235/fumagalli24a.html"><span>https://proceedings.mlr.press/v235/fumagalli24a.html</span></a></li>
+<li>PolySHAP: Extending KernelSHAP with Interaction-Informed ... - arXiv
+— <a
+href="https://arxiv.org/abs/2601.18608"><span>https://arxiv.org/abs/2601.18608</span></a></li>
+<li>An Odd Estimator for Shapley Values - arXiv — <a
+href="https://arxiv.org/html/2602.01399v1"><span>https://arxiv.org/html/2602.01399v1</span></a></li>
+<li>Proxy-Based Approximation of Shapley and Banzhaf Interactions — <a
+href="https://openreview.net/pdf/a5c9c8790c5ff33a2bcee0248c7ee4f7b683ae8f.pdf"><span>https://openreview.net/pdf/a5c9c8790c5ff33a2bcee0248c7ee4f7b683ae8f.pdf</span></a></li>
+<li>‪Farzaneh Heidari‬ - ‪Google Scholar‬ — <a
+href="https://scholar.google.fi/citations?user=YQcX-lwAAAAJ&amp;hl=ja"><span>https://scholar.google.fi/citations?user=YQcX-lwAAAAJ&amp;hl=ja</span></a></li>
+<li>Tractable Shapley Values and Interactions via Tensor Networks — <a
+href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/heidari26a/heidari26a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v300/main/assets/heidari26a/heidari26a.pdf</span></a></li>
+<li>The Metagame of Interpretability and Meta-Attributions - arXiv — <a
+href="https://arxiv.org/html/2605.06295v2"><span>https://arxiv.org/html/2605.06295v2</span></a></li>
+<li>Comparison of generalised additive models and neural networks in —
+<a
+href="https://arxiv.org/html/2510.24601v1"><span>https://arxiv.org/html/2510.24601v1</span></a></li>
+<li>Challenges in interpretability of additive models - arXiv — <a
+href="https://arxiv.org/html/2504.10169v1"><span>https://arxiv.org/html/2504.10169v1</span></a></li>
+<li>Generalized additive models via direct optimization of regularized —
+<a
+href="https://icml.cc/virtual/2025/poster/46531"><span>https://icml.cc/virtual/2025/poster/46531</span></a></li>
+<li>Generalized Additive Models via Direct Optimization of Regularized —
+<a
+href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/gabidolla25a/gabidolla25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v267/main/assets/gabidolla25a/gabidolla25a.pdf</span></a></li>
+<li>Tensor Product Neural Networks for Functional ANOVA Model - arXiv —
+<a
+href="https://arxiv.org/abs/2502.15215"><span>https://arxiv.org/abs/2502.15215</span></a></li>
+<li>GAMformer: In-Context Learning for Generalized Additive Models — <a
+href="https://www.researchgate.net/publication/384700265_GAMformer_In-Context_Learning_for_Generalized_Additive_Models"><span>https://www.researchgate.net/publication/384700265_GAMformer_In-Context_Learning_for_Generalized_Additive_Models</span></a></li>
+<li>MAKING MODELS TO IMPROVE AI ALIGNMENT - ICLR Proceedings — <a
+href="https://proceedings.iclr.cc/paper_files/paper/2026/file/529a539dd01a5a18184a960023932c4b-Supplemental-Conference.pdf"><span>https://proceedings.iclr.cc/paper_files/paper/2026/file/529a539dd01a5a18184a960023932c4b-Supplemental-Conference.pdf</span></a></li>
+<li>GAMI-Net: An Explainable Neural Network based on Generalized — <a
+href="https://www.researchgate.net/publication/353507531_GAMI-Net_An_Explainable_Neural_Network_based_on_Generalized_Additive_Models_with_Structured_Interactions"><span>https://www.researchgate.net/publication/353507531_GAMI-Net_An_Explainable_Neural_Network_based_on_Generalized_Additive_Models_with_Structured_Interactions</span></a></li>
+<li>Disentangling Interactions and Dependencies in Feature Attributions
+— <a
+href="https://proceedings.mlr.press/v258/konig25a.html"><span>https://proceedings.mlr.press/v258/konig25a.html</span></a></li>
+<li>Disentangling Interactions and Dependencies in Feature Attribution —
+<a
+href="https://raw.githubusercontent.com/mlresearch/v258/main/assets/konig25a/konig25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v258/main/assets/konig25a/konig25a.pdf</span></a></li>
+<li>arXiv:2410.23772v1 [cs.LG] 31 Oct 2024 — <a
+href="https://arxiv.org/pdf/2410.23772?"><span>https://arxiv.org/pdf/2410.23772</span>?</a></li>
+<li>Correcting misinterpretations of additive models - NIPS — <a
+href="https://papers.nips.cc/paper_files/paper/2025/file/31888563b194f9bb33ce1aebc7e1551c-Paper-Conference.pdf"><span>https://papers.nips.cc/paper_files/paper/2025/file/31888563b194f9bb33ce1aebc7e1551c-Paper-Conference.pdf</span></a></li>
+<li>[2303.16047] Exploring and Interacting with the Set of Good Sparse —
+<a
+href="https://arxiv.org/abs/2303.16047"><span>https://arxiv.org/abs/2303.16047</span></a></li>
+<li>(PDF) From Rashomon Theory to PRAXIS: Efficient Decision Tree — <a
+href="https://www.researchgate.net/publication/405682621_From_Rashomon_Theory_to_PRAXIS_Efficient_Decision_Tree_Rashomon_Sets"><span>https://www.researchgate.net/publication/405682621_From_Rashomon_Theory_to_PRAXIS_Efficient_Decision_Tree_Rashomon_Sets</span></a></li>
+<li>Publications - Chudi Zhong — <a
+href="https://chudizhong.github.io/research.html"><span>https://chudizhong.github.io/research.html</span></a></li>
+<li>Diverse Representative Rashomon Sets for Sparse Generalized — <a
+href="https://neurips.cc/virtual/2026/poster/149888"><span>https://neurips.cc/virtual/2026/poster/149888</span></a></li>
+<li>Chudi Zhong | OpenReview — <a
+href="https://openreview.net/profile?id=~Chudi_Zhong1"><span>https://openreview.net/profile?id=~Chudi_Zhong1</span></a></li>
+<li>What makes an Ensemble (Un) Interpretable? - arXiv — <a
+href="https://arxiv.org/html/2506.08216v1"><span>https://arxiv.org/html/2506.08216v1</span></a></li>
+<li>(PDF) Provably Explaining Neural Additive Models - ResearchGate — <a
+href="https://www.researchgate.net/publication/400971241_Provably_Explaining_Neural_Additive_Models"><span>https://www.researchgate.net/publication/400971241_Provably_Explaining_Neural_Additive_Models</span></a></li>
+<li>ICML Poster Exactly Computing do-Shapley Values — <a
+href="https://icml.cc/virtual/2026/poster/64239"><span>https://icml.cc/virtual/2026/poster/64239</span></a></li>
+<li>Exactly Computing do-Shapley Values - OpenReview — [<a
+href="https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1)](https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1))">https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1)](https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1))</a></li>
+<li>(PDF) Exactly Computing do-Shapley Values - ResearchGate — <a
+href="https://www.researchgate.net/publication/400603129_Exactly_Computing_do-Shapley_Values"><span>https://www.researchgate.net/publication/400603129_Exactly_Computing_do-Shapley_Values</span></a></li>
+<li>Sum-of-Parts: Self-Attributing Neural Networks with End-to-End — <a
+href="https://atlas.scime.ai/paper/48715/sum-of-parts-self-attributing-neural-networks-with-end-to-end-learning-of"><span>https://atlas.scime.ai/paper/48715/sum-of-parts-self-attributing-neural-networks-with-end-to-end-learning-of</span></a></li>
+<li>Explaining Similarity in Vision–Language Encoders with Weighted — <a
+href="https://arxiv.org/html/2508.05430v1"><span>https://arxiv.org/html/2508.05430v1</span></a></li>
+<li>Chain-of-Thought Oversight Requires Separate Evidence for ... -
+arXiv — <a
+href="https://arxiv.org/abs/2611.01620"><span>https://arxiv.org/abs/2611.01620</span></a></li>
+<li>OrdShap: Feature Position Importance for Sequential Black-Box — <a
+href="https://neurips.cc/virtual/2025/poster/116483"><span>https://neurips.cc/virtual/2025/poster/116483</span></a></li>
+<li>Functional Decomposition and Shapley Interactions for Interpreting —
+<a
+href="https://www.researchgate.net/publication/400930363_Functional_Decomposition_and_Shapley_Interactions_for_Interpreting_Survival_Models"><span>https://www.researchgate.net/publication/400930363_Functional_Decomposition_and_Shapley_Interactions_for_Interpreting_Survival_Models</span></a></li>
+<li>Exact Computation of Any-Order Shapley Interactions for Graph — <a
+href="https://maxmuschalik.com/assets/pdf/2025_ICLR_Poster_graphshapiq.pdf"><span>https://maxmuschalik.com/assets/pdf/2025_ICLR_Poster_graphshapiq.pdf</span></a></li>
+<li>[Literature Review] Exact Computation of Any-Order Shapley — <a
+href="https://www.themoonlight.io/en/review/exact-computation-of-any-order-shapley-interactions-for-graph-neural-networks"><span>https://www.themoonlight.io/en/review/exact-computation-of-any-order-shapley-interactions-for-graph-neural-networks</span></a></li>
+<li>Accepted Papers - Transactions on Machine Learning Research — <a
+href="https://jmlr.org/tmlr/papers/"><span>https://jmlr.org/tmlr/papers/</span></a></li>
+<li>News | Sugiyama Lab, NII — <a
+href="https://mahito.nii.ac.jp/news/"><span>https://mahito.nii.ac.jp/news/</span></a></li>
+<li>ICML 2026 Papers — <a
+href="https://icml.cc/virtual/2026/papers.html"><span>https://icml.cc/virtual/2026/papers.html</span></a></li>
+<li>Research | Benjie Wang — <a
+href="https://www.benjiewang.com/research/"><span>https://www.benjiewang.com/research/</span></a></li>
+<li>NeurIPS 2026 Papers — <a
+href="https://neurips.cc/virtual/2026/papers.html"><span>https://neurips.cc/virtual/2026/papers.html</span></a></li>
+<li>(PDF) Concept Bottleneck Large Language Models - ResearchGate — <a
+href="https://www.researchgate.net/publication/398852135_Concept_Bottleneck_Large_Language_Models"><span>https://www.researchgate.net/publication/398852135_Concept_Bottleneck_Large_Language_Models</span></a></li>
+<li>Concept Bottleneck Large Language Models - OpenReview — <a
+href="https://openreview.net/forum?id=RC5FPYVQaH"><span>https://openreview.net/forum?id=RC5FPYVQaH</span></a></li>
+<li>Interpretable Generative Models through Post-hoc Concept — <a
+href="https://lilywenglab.github.io/posthoc-generative-cbm/"><span>https://lilywenglab.github.io/posthoc-generative-cbm/</span></a></li>
+<li>Trustworthy-ML-Lab/posthoc-generative-cbm: [CVPR 2025] Concept — <a
+href="https://github.com/Trustworthy-ML-Lab/posthoc-generative-cbm"><span>https://github.com/Trustworthy-ML-Lab/posthoc-generative-cbm</span></a></li>
+<li>Akshay R. Kulkarni | OpenReview — <a
+href="https://openreview.net/profile?id=~Akshay_R._Kulkarni1"><span>https://openreview.net/profile?id=~Akshay_R._Kulkarni1</span></a></li>
+<li>A Multi-Agent Framework for Interpretable and Configurable Alignment
+— <a
+href="https://openreview.net/pdf?id=zzoOdhywvk"><span>https://openreview.net/pdf?id=zzoOdhywvk</span></a></li>
+<li>Interpretable Reward Model via Sparse Autoencoder | Request PDF — <a
+href="https://www.researchgate.net/publication/402627255_Interpretable_Reward_Model_via_Sparse_Autoencoder"><span>https://www.researchgate.net/publication/402627255_Interpretable_Reward_Model_via_Sparse_Autoencoder</span></a></li>
+<li>Wei Shi | alphaXiv — <a
+href="https://www.alphaxiv.org/@wei-shi-2"><span>https://www.alphaxiv.org/@wei-shi-2</span></a></li>
+<li>SHAP-RM: Interpretable Reward Model Evaluation for Text — <a
+href="https://www.researchgate.net/publication/403357392_SHAP-RM_Interpretable_Reward_Model_Evaluation_for_Text_Generation_Quality_Assessment_in_Role-Playing_Dialogue_Systems"><span>https://www.researchgate.net/publication/403357392_SHAP-RM_Interpretable_Reward_Model_Evaluation_for_Text_Generation_Quality_Assessment_in_Role-Playing_Dialogue_Systems</span></a></li>
+<li>Interpretable Rewards for Aligning Language Models - arXiv — <a
+href="https://arxiv.org/html/2609.33086v1"><span>https://arxiv.org/html/2609.33086v1</span></a></li>
+</ol>
+</blockquote>
+</body>
+</html>

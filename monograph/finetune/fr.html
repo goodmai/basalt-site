@@ -91,7 +91,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="./">Monograph II</a> · <a href="../additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
 <header id="title-block-header">
 <h1 class="title">Évolution chronologique des méthodes d'affinage
 (fine-tuning) des grands réseaux de neurones (2018–2027) : taxonomie,
@@ -2898,6 +2898,11 @@ ne sont pas implémentés.</td>
 <td>pris en charge</td>
 <td><code>--adapter</code> (<a
 href="https://github.com/goodmai/basalt/issues/179">#179</a>),
+<code>--lora-alpha</code> et <code>--rslora</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdapterScalePolicy.swift"><code>AdapterScalePolicy.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1132">#1132</a>),
 <code>basalt models train --dataset</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsTrainCommand.swift"><code>ModelsTrainCommand.swift</code></a>),
 <code>basalt models distill</code> (<a
@@ -2913,17 +2918,23 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quanti
 <tr>
 <td>DoRA (décomposition en amplitude et direction)</td>
 <td>2024 ; B1, B2, B6</td>
-<td>partiel</td>
-<td><code>DoRALinear.from(...)</code> est connecté dans <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+LabTrain.swift"><code>MLXInferenceEngine+LabTrain.swift</code></a>,
-mais le CLI <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>
-n'expose que <code>lora | phm | oft</code>, tandis que <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>
-et <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+PEFT.swift"><code>LoRAUpdate+PEFT.swift</code></a>
-rejettent les points de sauvegarde avec
-<code>use_dora: true</code>.</td>
+<td>pris en charge</td>
+<td>Parité complète entraînement, service et fusion/conversion
+(<code>--adapter-method dora</code>, <code>DoRALinear</code> /
+<code>QDoRALinear</code> en FP32 avec plancher <code>1e-8</code>, norme
+algébrique sans déquantification, préservation de
+<code>globalScale</code> NVFP4 et <code>restorable(_:)</code> dans <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+LabGate.swift"><code>MLXInferenceEngine+LabGate.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+PEFT.swift"><code>LoRAUpdate+PEFT.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltApp/Library/ConvertModelSheet+Adapter.swift"><code>ConvertModelSheet+Adapter.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1075">#1075</a>, <a
+href="https://github.com/goodmai/basalt/issues/1132">#1132</a>).</td>
 </tr>
 <tr>
 <td>AdaLoRA (triplets SVD et budget dynamique de rangs)</td>
@@ -2976,14 +2987,19 @@ d'Hadamard HiRA et LR-LoRA non linéaire ne sont pas implémentés.</td>
 <td>LoRA+ (pas asymétrique
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>B</mi></msub><mo>=</mo><mi>λ</mi><msub><mi>η</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">\eta_B = \lambda \eta_A</annotation></semantics></math>)</td>
 <td>2024 ; B2</td>
-<td>pas encore</td>
-<td>Les entraîneurs appliquent un <code>--learning-rate</code> unique à
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
-et
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
-(<code>QuantizedLRPolicy</code> dans <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>AdaLoRAAndQuantizedLR.swift</code></a>
-ne met à l'échelle le LR que selon la largeur binaire de la base).</td>
+<td>pris en charge</td>
+<td>Pris en charge sur CLI/MCP/Compose v2
+(<code>--lora-plus-ratio</code>, <code>loraPlusRatio</code>,
+<code>lora_plus_ratio</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/SpectralVeRAConfig.swift"><code>LoRAPlusMath</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/TrainingOptimizerFactory.swift"><code>TrainingOptimizerFactory.swift</code></a>),
+avec sauvegarde et reprise complètes dans <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/AdapterCheckpoint+OptimizerState.swift"><code>AdapterCheckpoint+OptimizerState.swift</code></a>
+pour AdamW, Muon, MuonClip et SOAP et gardes <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>QuantizedLRPolicy</code></a>
+(<a
+href="https://github.com/goodmai/basalt/issues/1132">#1132</a>).</td>
 </tr>
 <tr>
 <td>GaLore et Q-GaLore (projection de gradients de faible rang)</td>
@@ -3254,14 +3270,29 @@ prompts (2023–2027)</h3>
 <tr>
 <td>DARE + TIES-Merging, LoRA Soups (CAT) et MoE-LoRA</td>
 <td>2023–2025 ; B5</td>
-<td>partiel</td>
-<td><a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SuperAdapterComposer.swift"><code>SuperAdapterComposer.swift</code></a>
-effectue une composition linéaire pondérée d'adaptateurs LoRA dans
-<code>adapters.safetensors</code> sans bruit croisé
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>i</mi></msub><msub><mi>A</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">B_i A_j</annotation></semantics></math>,
-mais ne dispose pas des étapes Trim/Elect-Sign/Disjoint-Merge de TIES,
-de l'abandon DARE ni du routage par token MoE-LoRA.</td>
+<td>pris en charge</td>
+<td><code>basalt models compose</code> (<code>block-stack</code>,
+<code>task-arithmetic</code>, <code>ties</code>,
+<code>dare-linear</code>, <code>dare-ties</code>, <code>cat</code>,
+<code>moe</code> avec
+<code>--moe-shared-a</code>/<code>--moe-dataset</code>),
+entraînement/inférence <code>--adapter-method moe-lora</code> et
+conversion <code>--moe-fuse-mean</code>, REST
+<code>POST /v1/models/compose</code>, MCP <code>adapter_compose</code>
+et <code>train_experts</code> ; <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SuperAdapterComposer.swift"><code>SuperAdapterComposer.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/AdapterMergeComposer.swift"><code>AdapterMergeComposer.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/CATAdapterTrainer.swift"><code>CATAdapterTrainer.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/MoELoRALinear.swift"><code>MoELoRALinear.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/MoELoRAAdapter.swift"><code>MoELoRAAdapter.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/UniversalAdapterComposer.swift"><code>UniversalAdapterComposer.swift</code></a>
+(<a
+href="https://github.com/goodmai/basalt/issues/1136">#1136</a>).</td>
 </tr>
 <tr>
 <td>Self-Rewriting (auto-édition des poids sans gradient)</td>

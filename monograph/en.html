@@ -92,6 +92,7 @@
   <link rel="stylesheet" href="monograph.css" />
 </head>
 <body>
+<p class="monograph-langs"><a href="../">← basalt</a> · <a href="./">Monograph I</a> · <a href="finetune/">Monograph II</a> · <a href="additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
 <header id="title-block-header">
 <h1 class="title">The Evolution of Neural-Network Architectures,
 Mathematical Mechanisms and Training Algorithms (1958–2027): A
@@ -6469,8 +6470,145 @@ is absent. KDA and AttnRes exist separately (bailing_hybrid, Inkling
 </tr>
 </tbody>
 </table>
-<p><strong>Total: 120 rows — supported 57, partial 41, not yet 18, out
-of scope 4.</strong></p>
+<h3
+id="adaptive-runtime-binary-artifacts-and-wave-1217-architectures-bsl-101402">Adaptive
+runtime, binary artifacts, and Wave 12–17 architectures
+(<code>BSL-101..402</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Mechanism / model type</th>
+<th>Chapter (year)</th>
+<th>Status in basalt</th>
+<th>Where in basalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adaptive runtime, declarative topology, and <code>.bslt</code>
+RFC-001 (<code>BSL-101..402</code>)</td>
+<td>2026–2027</td>
+<td>supported</td>
+<td><code>BSL-101</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Topology/TensorTopologyScanner.swift"><code>TensorTopologyScanner.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Topology/ArchitectureIntrospector.swift"><code>ArchitectureIntrospector.swift</code></a>,
+<code>BSL-401</code> exotic IR), <code>BSL-103</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/UMA/UMACapacityPlanner.swift"><code>UMACapacityPlanner.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/UMA/MemoryGovernor.swift"><code>MemoryGovernor.swift</code></a>),
+<code>BSL-201</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/DynamicGraph/DynamicGraphAssembler.swift"><code>DynamicGraphAssembler.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/DynamicGraph/LazyWeightStore.swift"><code>LazyWeightStore.swift</code></a>),
+<code>BSL-202</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/UMA/AdaptiveKVScheduler.swift"><code>AdaptiveKVScheduler.swift</code></a>),
+<code>BSL-301</code>/<code>BSL-302</code> (<code>basalt explain</code>,
+<code>basalt lock</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RuntimePlan/BasaltLockfile.swift"><code>BasaltLockfile.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RuntimePlan/ExecutionPlanManifest.swift"><code>ExecutionPlanManifest.swift</code></a>),
+and <code>BSL-303</code> (<code>.bslt</code> <a
+href="https://github.com/goodmai/basalt/blob/main/docs/rfc/RFC-001.md">RFC-001</a>
+16 KiB-aligned container in <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Artifact/BSLTFormat.swift"><code>BSLTFormat.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Artifact/BSLTContainerIO.swift"><code>BSLTContainerIO.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1217">#1217</a>, <a
+href="https://github.com/goodmai/basalt/pull/1235">#1235</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>Qwen4 hybrids (<code>qwen4</code>, <code>qwen4_exp</code>: GDN +
+QSA, MACaQ, MTP, PLE)</td>
+<td>2026</td>
+<td>supported</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4Model.swift"><code>Qwen4Model.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ExpModel.swift"><code>Qwen4ExpModel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4MoePLE.swift"><code>Qwen4MoePLE.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ExpMTP.swift"><code>Qwen4ExpMTP.swift</code></a>,
+and fused Metal kernels (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4Primitives+Fused.swift"><code>Qwen4Primitives+Fused.swift</code></a>)
+with MACaQ parity (<a
+href="https://github.com/goodmai/basalt/issues/1205">#1205</a>, <a
+href="https://github.com/goodmai/basalt/pull/1231">#1231</a>, <a
+href="https://github.com/goodmai/basalt/pull/1232">#1232</a>).</td>
+</tr>
+<tr>
+<td>Gemma 4 family (<code>gemma4</code>, <code>gemma4_unified</code>,
+QAT / MACaQ / PLE, MedGemma 2, CellGemma)</td>
+<td>2026</td>
+<td>supported</td>
+<td><code>Gemma4Text</code> / <code>Gemma4</code> (5:1 sliding window +
+global p-RoPE 0.25, <code>K=V</code> <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/KV/KEqVRowKVCache.swift"><code>KEqVRowKVCache.swift</code></a>,
+PLE, golden-verified <code>gemma-4-26B-A4B-it-qat-4bit</code>, PV-MACaQ
+3.2 bpw) plus <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/MedGemma/MedGemma2Profile.swift"><code>MedGemma2Profile.swift</code></a>
+and <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/CellGemma/CellGemmaProfile.swift"><code>CellGemmaProfile.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/645">#645</a>, <a
+href="https://github.com/goodmai/basalt/pull/1235">#1235</a>).</td>
+</tr>
+<tr>
+<td>Inkling 2 P1–P3 (<code>inkling2</code>, <code>inkling2_loop</code>,
+AttnRes + DSpark + loop exit)</td>
+<td>2026</td>
+<td>supported</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Inkling2/Inkling2Model.swift"><code>Inkling2Model.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Inkling2/Inkling2Checkpoint.swift"><code>Inkling2Checkpoint.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Inkling2/Inkling2DSpark.swift"><code>Inkling2DSpark.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Inkling2/Inkling2WindowKVCache.swift"><code>Inkling2WindowKVCache.swift</code></a>,
+and <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Inkling2/Inkling2LoopExit.swift"><code>Inkling2LoopExit.swift</code></a>
+completing P1–P3 parity (<a
+href="https://github.com/goodmai/basalt/issues/650">#650</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>GigaChat4 &amp; DeepSeek-V1 (<code>gigachat4</code>,
+<code>deepseek</code>)</td>
+<td>2026</td>
+<td>supported</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/GigaChat4/GigaChat4Model.swift"><code>GigaChat4Model.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Models/GigaChat4Configuration.swift"><code>GigaChat4Configuration.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/GigaChat4/GigaChat4AttentionAndMoE.swift"><code>GigaChat4AttentionAndMoE.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/894">#894</a>) and
+<code>DeepSeek-MoE v1</code> (<code>deepseek</code>, <a
+href="https://github.com/goodmai/basalt/issues/896">#896</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>Granite Docling V2 &amp; DeepSeek-VL2 + Unlimited-SVG</td>
+<td>2026</td>
+<td>supported</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/GraniteDocling/GraniteDoclingModel.swift"><code>GraniteDoclingModel.swift</code></a>
+(<code>granite_docling_v2</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/OCR/OCRRecipe.swift"><code>OCRRecipe.swift</code></a>)
+and <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/DeepseekVLV2/DeepseekVLV2Model.swift"><code>DeepseekVLV2Model.swift</code></a>
+with bounded Unlimited-SVG validation
+(<code>SVGStreamSanityHarness</code> / <code>SVGStreamValidator</code>
+in <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/DeepseekVLV2/DeepseekVLV2DeepEncoder.swift"><code>DeepseekVLV2DeepEncoder.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1235">#1235</a>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total (updated through Waves 12–17, 2026-12-09): 126 rows —
+supported 63, partial 41, not yet 18, out of scope 4.</strong></p>
 <h2 id="bibliography"><strong>Bibliography</strong></h2>
 <p>The bibliography includes <strong>445 individually numbered primary
 sources</strong> (scientific publications, fundamental monographs and

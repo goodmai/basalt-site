@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Revisión analítica: interpretabilidad del aprendizaje automático mediante interacciones de características y modelos aditivos (2006–2027)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../monograph.css" />
+</head>
+<body>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<header id="title-block-header">
+<h1 class="title">Revisión analítica: interpretabilidad del aprendizaje
+automático mediante interacciones de características y modelos aditivos
+(2006–2027)</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#1-mapa-de-la-interpretabilidad-y-lugar-del-pilar-aditivo"
+id="toc-1-mapa-de-la-interpretabilidad-y-lugar-del-pilar-aditivo"><strong>1.
+Mapa de la interpretabilidad y lugar del pilar aditivo</strong></a></li>
+<li><a
+href="#2-evolución-de-la-explicabilidad-aditiva-y-las-interacciones-de-características-20062026"
+id="toc-2-evolución-de-la-explicabilidad-aditiva-y-las-interacciones-de-características-20062026"><strong>2.
+Evolución de la explicabilidad aditiva y las interacciones de
+características (2006–2026)</strong></a></li>
+<li><a
+href="#3-evolución-de-los-modelos-aditivos-de-los-splines-dispersos-a-las-redes-neuronales-y-los-modelos-fundacionales-20062026"
+id="toc-3-evolución-de-los-modelos-aditivos-de-los-splines-dispersos-a-las-redes-neuronales-y-los-modelos-fundacionales-20062026"><strong>3.
+Evolución de los modelos aditivos: de los splines dispersos a las redes
+neuronales y los modelos fundacionales (2006–2026)</strong></a></li>
+<li><a
+href="#4-convergencia-teórica-y-crisis-de-la-interpretabilidad-ingenua-20232026"
+id="toc-4-convergencia-teórica-y-crisis-de-la-interpretabilidad-ingenua-20232026"><strong>4.
+Convergencia teórica y crisis de la interpretabilidad ingenua
+(2023–2026)</strong></a></li>
+<li><a
+href="#5-dominios-aplicados-más-allá-de-los-datos-tabulares-20182026"
+id="toc-5-dominios-aplicados-más-allá-de-los-datos-tabulares-20182026"><strong>5.
+Dominios aplicados: más allá de los datos tabulares
+(2018–2026)</strong></a></li>
+<li><a
+href="#6-horizonte-20262027-composicionalidad-interpretabilidad-generativa-y-alineamiento-de-la-ia"
+id="toc-6-horizonte-20262027-composicionalidad-interpretabilidad-generativa-y-alineamiento-de-la-ia"><strong>6.
+Horizonte 2026–2027: composicionalidad, interpretabilidad generativa y
+alineamiento de la IA</strong></a></li>
+<li><a
+href="#7-síntesis-práctica-y-conclusiones-para-investigadores-e-ingenieros"
+id="toc-7-síntesis-práctica-y-conclusiones-para-investigadores-e-ingenieros"><strong>7.
+Síntesis práctica y conclusiones para investigadores e
+ingenieros</strong></a></li>
+<li><a
+href="#apéndice-c-matriz-de-soporte-de-los-métodos-de-interpretabilidad-interacciones-de-características-y-modelos-aditivos-en-basalt"
+id="toc-apéndice-c-matriz-de-soporte-de-los-métodos-de-interpretabilidad-interacciones-de-características-y-modelos-aditivos-en-basalt"><strong>Apéndice
+C: Matriz de soporte de los métodos de interpretabilidad, interacciones
+de características y modelos aditivos en
+<code>basalt</code></strong></a></li>
+<li><a href="#bibliografía"
+id="toc-bibliografía"><strong>Bibliografía</strong></a></li>
+</ul>
+</nav>
+<p><strong>Autor:</strong> Aleksei Boklag · <strong>Licencia:</strong>
+texto <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC
+BY 4.0</a> · Publicado en <a
+href="https://github.com/goodmai/basalt">basalt</a>, 7 de diciembre de
+2026 · Parte III (serie con la <a
+href="https://github.com/goodmai/basalt/blob/main/docs/es.html">Monografía
+1</a> y la <a
+href="https://github.com/goodmai/basalt/blob/main/docs/finetune/es.html">Monografía
+2</a>) · Libro de ejercicios: issue <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> ·
+Traducido del original ruso con ayuda de IA; la <a
+href="ru.html">versión rusa</a> es la de referencia. · Idiomas: <a
+href="ru.html">Русский</a> · <a href="en.html">English</a> · <a
+href="fr.html">Français</a> · <strong>Español</strong> · <a
+href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p>Durante el período 2006–2027, el aprendizaje automático interpretable
+evolucionó desde heurísticas dispersas hasta una teoría matemática
+unificada que conectó dos tradiciones anteriormente aisladas: la
+<em>explicabilidad post-hoc</em> (<em>post-hoc</em> XAI), surgida de la
+teoría de juegos cooperativos y el análisis de sensibilidad, y el
+<em>modelado intrínsecamente interpretable</em> (<em>glass-box</em>
+IML), que se remonta a la estadística no paramétrica y a los modelos
+aditivos generalizados (GAM). Si entre 2006 y 2015 estas direcciones se
+desarrollaron en paralelo —mediante splines dispersos, boosting de
+interacciones por pares y los primeros algoritmos de detección de no
+aditividad—, y entre 2017 y 2022 experimentaron un crecimiento explosivo
+en torno al marco SHAP y los modelos aditivos neuronales (NAM), para
+2023–2026 cristalizaron en una dualidad rigurosa
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SHAP</mtext><mo>↔</mo><mtext mathvariant="normal">GAM</mtext></mrow><annotation encoding="application/x-tex">\text{SHAP} \leftrightarrow \text{GAM}</annotation></semantics></math>)
+sobre la base del análisis de varianza funcional generalizado (fANOVA).
+El principal giro analítico de los últimos años (2025–2026) consiste en
+abandonar la idea ingenua de la «transparencia incondicional» tanto de
+las explicaciones <em>post-hoc</em> como de los propios modelos
+aditivos. La teoría moderna ha establecido límites estrictos para ambos
+enfoques: las explicaciones locales <em>post-hoc</em> informativas solo
+existen matemáticamente para clases de funciones suficientemente
+simples; las correlaciones no lineales entre características
+(<em>concurvidad</em>) y las variables supresoras (<em>suppressors</em>)
+distorsionan el significado de las curvas de forma de los GAM; y admitir
+interacciones incluso de orden constante traslada la búsqueda de
+explicaciones demostrablemente suficientes de cardinalidad mínima a la
+clase de problemas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-difíciles.
+Como respuesta a estas limitaciones, en 2025–2026 surgió una nueva
+oleada de soluciones: desde modelos fundacionales tabulares para GAM
+(GAMformer) y arquitecturas condicionalmente aditivas (CALM) hasta
+estimadores espectrales y basados en proxies de interacciones
+(ProxySHAP, OddSHAP, TN-SHAP) y su transferencia hacia la IA generativa.
+A fecha de diciembre de 2026, esta revisión refleja de forma exhaustiva
+las publicaciones arbitradas y los preprints del período 2006–2026
+(incluida la revisión de síntesis en <em>JMLR</em>, noviembre de 2026,
+así como las actas de ICLR, ICML y NeurIPS 2026), mientras que el
+horizonte de 2027 queda representado por trabajos tempranos en proceso
+de revisión (en particular, hacia ICLR 2027) y programas de
+investigación abiertos fundamentales.</p>
+<h2
+id="1-mapa-de-la-interpretabilidad-y-lugar-del-pilar-aditivo"><strong>1.
+Mapa de la interpretabilidad y lugar del pilar aditivo</strong></h2>
+<p>En la terminología científica contemporánea, «interpretabilidad»
+designa simultáneamente toda la disciplina paraguas y la clase
+específica de modelos <em>intrínsecamente transparentes</em>
+(<em>glass-box</em>), contrapuestos a las <em>explicaciones
+post-hoc</em> (<em>explainability</em> / <em>post-hoc</em> XAI) para
+cajas negras. Esta distinción posee una importancia práctica
+fundamental: como subrayó C. Rudin en su crítica programática (2019),
+las explicaciones aproximadas <em>post-hoc</em> divergen inevitablemente
+del modelo original, e incluso un 10 % de fallos suele concentrarse
+precisamente en los puntos críticos de decisión donde más se necesita
+comprender la lógica del algoritmo. Además, la interpretabilidad
+tradicional debe diferenciarse de las disciplinas afines según la
+naturaleza de la pregunta de investigación: la <strong>teoría del
+aprendizaje profundo</strong> estudia <em>cómo</em> aprende un modelo
+(del descenso de gradiente a la generalización); la
+<strong>interpretabilidad mecanicista</strong> averigua <em>cómo</em>
+una red neuronal entrenada ejecuta los cálculos mediante circuitos
+internos y autocodificadores dispersos; la <strong>interpretabilidad
+tradicional</strong> responde a <em>por qué</em> un modelo emitió una
+predicción concreta en términos de las características de entrada;
+finalmente, la <strong>interpretabilidad causal</strong> verifica si el
+comportamiento del modelo describe el proceso real de generación de
+datos (el dilema <em>true-to-the-model</em> frente a
+<em>true-to-the-data</em>). A diferencia de taxonomías tempranas (por
+ejemplo, la división en métodos locales, globales y específicos de
+modelo en C. Molnar, 2019–2025), la revisión de síntesis de J. Enouen y
+Y. Liu (<em>JMLR</em>, 2026) organiza la interpretabilidad clásica en
+torno a <strong>tres pilares</strong>, en la base de cada uno de los
+cuales se sitúa un modelo canónico intrínsecamente transparente. Cada
+pilar define su propio modo de razonar sobre el modelo. El <strong>pilar
+aditivo</strong> descompone la predicción en una suma de contribuciones
+de características individuales y sus interacciones (desde los GAM
+unidimensionales hasta los modelos k-aditivos), y desde el análisis
+<em>post-hoc</em> abarca los gráficos de dependencia parcial (PDP, ICE,
+ALE) y los métodos de atribución basados en eliminación de
+características (SHAP e índices de interacción). El <strong>pilar
+lógico</strong> modela la inferencia paso a paso mediante listas,
+árboles y circuitos booleanos de decisión, a los que en XAI corresponden
+los subconjuntos suficientes de entradas (SIS), las causas necesarias y
+las reglas locales (Anchors, LIME). El <strong>pilar conceptual</strong>
+se apoya en la inducción por similitud y la abstracción de
+características: desde el método de los k vecinos más cercanos (k-NN)
+hasta las redes de prototipos (ProtoPNet) y los modelos con «cuellos de
+botella» conceptuales (CBM, TCAV). La experiencia de dos décadas ha
+demostrado que es precisamente el pilar aditivo el que ha alcanzado
+mayor madurez tanto en precisión sobre datos estructurados (tabulares)
+como en rigor de su aparato matemático. Al mismo tiempo, los intentos de
+cruzarlo mecánicamente con el pilar lógico (por ejemplo, combinando
+cientos de árboles en un bosque aleatorio) destruyen casi de inmediato
+la transparencia del modelo.</p>
+<h2
+id="2-evolución-de-la-explicabilidad-aditiva-y-las-interacciones-de-características-20062026"><strong>2.
+Evolución de la explicabilidad aditiva y las interacciones de
+características (2006–2026)</strong></h2>
+<h3
+id="21-de-la-detección-no-paramétrica-de-interacciones-a-la-unificación-de-shap-20062020"><strong>2.1.
+De la detección no paramétrica de interacciones a la unificación de SHAP
+(2006–2020)</strong></h3>
+<p>La etapa moderna de detección de interacciones de características en
+el aprendizaje automático se abrió en la segunda mitad de la década de
+2000, cuando los investigadores superaron el análisis clásico de la
+varianza (ANOVA de Fisher y Tukey) hacia modelos no paramétricos. Tras
+un trabajo temprano sobre la extracción de interacciones bilaterales en
+redes neuronales poco profundas mediante derivadas parciales mixtas
+(Gevrey et al., 2006), el punto de inflexión llegó con dos publicaciones
+casi simultáneas: Friedman y Popescu (2008, conjuntos de reglas
+<em>RuleFit</em> y estadística de interacciones) y Sorokina et al.
+(2008, <em>Additive Groves</em>), que mostraron cómo medir la fuerza de
+las interacciones de dos o más características en conjuntos de árboles
+sin restricciones paramétricas rígidas. En estadística de alta
+dimensión, esta línea fue formalizada por el principio de <em>herencia
+fuerte</em> (<em>strong heredity</em>) en el LASSO jerárquico (Bien et
+al., 2013) y por algoritmos de cribado de interacciones por pares para
+dimensiones ultraaltas (iFOR — Hao &amp; Zhang, 2014; Lim &amp; Hastie,
+2015; SIRI — Kong et al., 2017). Paralelamente, el valor de Shapley
+(Shapley, 1953) procedente de la teoría de juegos cooperativos fue
+penetrando en el aprendizaje automático: primero en el análisis de
+sensibilidad de la varianza (<em>Shapley effects</em>, Owen, 2014; Owen
+&amp; Prieur, 2017) y en los primeros algoritmos de atribución de
+predicciones individuales (Štrumbelj &amp; Kononenko, 2009–2014; Datta
+et al., 2016). La consolidación decisiva del campo la lograron Lundberg
+y Lee (2017), quienes presentaron <strong>SHAP</strong> como una clase
+unificada de explicaciones aditivas, determinada de manera unívoca por
+los axiomas de precisión local, ausencia y consistencia, junto con el
+algoritmo <strong>KernelSHAP</strong>, apoyado en la formulación
+variacional de Charnes et al. (1988): mínimos cuadrados ponderados con
+el núcleo de Shapley
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mtext mathvariant="normal">Sh</mtext></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>d</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">m^{\text{Sh}}(s) = \bigl[\binom{d}{s}\,s(d-s)\bigr]^{-1}</annotation></semantics></math>.
+La adopción masiva de SHAP hacia 2020–2021 reveló rápidamente una
+profunda fractura metodológica, sistematizada en los trabajos de
+Sundararajan y Najmi (2020, <em>«The Many Shapley Values»</em>) y Covert
+et al. (2021, <em>«Explaining by Removing»</em>). El valor de Shapley
+depende de manera crítica del modo en que se define la función
+característica
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(S)</annotation></semantics></math>
+al eliminar las características fuera de la coalición S: mediante
+sustitución por un valor de referencia
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><annotation encoding="application/x-tex">v^{\text{base}}</annotation></semantics></math>),
+promediado sobre la distribución marginal
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><annotation encoding="application/x-tex">v^{\text{marg}}</annotation></semantics></math>)
+o sobre la distribución condicional
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup><annotation encoding="application/x-tex">v^{\text{cond}}</annotation></semantics></math>).
+Los intentos de denominar «intervencionista» al SHAP marginal (Janzing
+et al., 2020) recibieron fuertes críticas: cuando existen
+características dependientes, el promediado marginal consulta al modelo
+<em>fuera de la variedad de los datos</em> (<em>off-manifold</em>),
+provocando artefactos de extrapolación (Hooker &amp; Mentch, 2019; Frye
+et al., 2021). Más aún, se comprobó que el popular algoritmo
+<strong>TreeSHAP</strong> (Lundberg et al., 2018), sin asumir
+independencia entre características, calcula una magnitud específica del
+modelo que en general no coincide ni con el SHAP marginal ni con el
+condicional (Amoukou et al., 2022; Filom et al., 2024). En esos mismos
+años, el aparato de Shapley se extendió a la <strong>importancia global
+de características</strong> —mediante formulaciones de juego sobre la
+varianza, la función de pérdida y métricas de calidad (LOCO — Lei et
+al., 2018; SAGE — Covert et al., 2020; SPVIM — Williamson &amp; Feng,
+2020)— y a la <strong>valoración de los datos de entrenamiento</strong>
+(<em>Data SHAP</em> — Ghorbani &amp; Zou, 2019; Jia et al., 2019), que
+evolucionó hacia el SHAP distribucional (2020), semivalores como Beta
+Shapley (2022) y Data Banzhaf (2023), hasta llegar a la estimación de
+Data Shapley en un único ciclo de entrenamiento del modelo (Wang et al.,
+ICLR 2025).</p>
+<h3
+id="22-de-la-atribución-individual-a-los-índices-de-interacción-de-orden-superior-20182025"><strong>2.2.
+De la atribución individual a los índices de interacción de orden
+superior (2018–2025)</strong></h3>
+<p>A finales de la década de 2010 quedó claro que las atribuciones de
+primer orden (SHAP, LIME) son incapaces de captar la sinergia y la
+supresión de características —por ejemplo, la negación en texto o la
+composición de partes en visión por computador—. Tras los primeros
+métodos dependientes de la arquitectura (NID — Tsang et al., 2018a;
+Contextual Decomposition — Murdoch et al., 2018), el desarrollo se
+concentró en extensiones agnósticas al modelo del índice de interacción
+de Shapley (SII, Grabisch &amp; Roubens, 1999). Un lenguaje matemático
+unificado para ellos lo proporciona la <strong>transformación de
+Möbius</strong> (dividendos de Harsanyi)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>T</mi><mo>⊆</mo><mi>S</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{v}(S) = \sum_{T \subseteq S} (-1)^{|S|-|T|} v(T)</annotation></semantics></math>,
+en cuyos términos el valor clásico de Shapley reparte a partes iguales
+cada sinergia entre sus participantes:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>i</mi><mtext mathvariant="normal">Sh</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi_i^{\text{Sh}}(v) = \sum_{S \ni i} \tilde{v}(S)/|S|</annotation></semantics></math>.
+Entre 2020 y 2023 se propusieron tres índices axiomáticos clave de
+interacciones de orden
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+que satisfacen la eficiencia generalizada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>k</mi></mrow></msub><msub><mi>ϕ</mi><mi>S</mi></msub><mo>=</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>∅</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{|S|\le k} \phi_S = v([d]) - v(\emptyset)</annotation></semantics></math>.
+El <strong>Shapley–Taylor Interaction Index (STII)</strong>
+(Sundararajan et al., 2020) opera por analogía con la expansión de
+Taylor, conservando las contribuciones exactas de Möbius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{v}(S)</annotation></semantics></math>
+para todos los subconjuntos de orden inferior a k y distribuyendo el
+resto de los órdenes superiores sobre las interacciones de orden
+exactamente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+El <strong>Faithful Shapley Interaction Index (Faith-SHAP /
+FSII)</strong> (Tsai, Yeh &amp; Ravikumar, <em>JMLR</em> 2023)
+generaliza directamente el problema variacional de KernelSHAP, hallando
+la mejor aproximación k-aditiva de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(S)</annotation></semantics></math>
+en la métrica del núcleo de Shapley. Por último, el <strong>k-Shapley
+Interaction Index (k-SII)</strong> (Bordt &amp; von Luxburg, AISTATS
+2023) coincide con el SII clásico en el orden máximo k y corrige
+recursivamente los órdenes inferiores mediante los números de Bernoulli
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mrow><mi>k</mi><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow></msub><annotation encoding="application/x-tex">B_{k-|S|}</annotation></semantics></math>
+para cumplir el axioma de eficiencia. Paralelamente se desarrollaron el
+método agnóstico <strong>Archipelago</strong> (Tsang et al., 2020b), que
+combina derivadas discretas de inclusión y exclusión, así como índices
+sin requisito de eficiencia —en primer lugar el <strong>índice de
+interacción de Banzhaf (BII / Faith-Banzhaf)</strong>, donde las
+contribuciones se ponderan por
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1/2^{|S|-1}</annotation></semantics></math>,
+lo que otorga mayor flexibilidad y robustez frente al desplazamiento de
+distribución durante el enmascaramiento (Baniecki et al., NeurIPS
+2025)—. En 2024, la biblioteca de código abierto <strong>shapiq</strong>
+(Muschalik et al., NeurIPS 2024 Datasets &amp; Benchmarks) unificó estos
+enfoques en un benchmark único que incluyó 20 índices de teoría de
+juegos, 11 juegos de dominio y 2 042 configuraciones precalculadas.</p>
+<h3
+id="23-revolución-algorítmica-en-la-estimación-de-shapley-e-interacciones-20242026"><strong>2.3.
+Revolución algorítmica en la estimación de Shapley e interacciones
+(2024–2026)</strong></h3>
+<p>El cálculo exacto del valor de Shapley y de los índices de
+interacción requiere
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+consultas al modelo, lo que resulta inviable ya para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">d &gt; 25</annotation></semantics></math>.
+Entre 2024 y 2026, el campo pasó de los esquemas simples de Monte Carlo
+(PermSHAP, SVARM) a la <strong>regresión estructural, el modelado
+mediante proxies y las descomposiciones espectrales</strong>. Esta
+oleada comenzó con <strong>KernelSHAP-IQ</strong> (Fumagalli et al.,
+ICML 2024), que formuló un problema de mínimos cuadrados ponderados para
+el SII, e <strong>InstaSHAP</strong> (Enouen &amp; Liu, ICLR 2025), que
+reinterpretó la amortización de FastSHAP (Jethani et al., 2022) mediante
+el entrenamiento de un modelo aditivo con enmascaramiento según el
+núcleo de Shapley. InstaSHAP no solo calcula SHAP en una única pasada
+hacia adelante, sino que introduce una prueba diagnóstica práctica,
+<em>GAM accuracy check</em>: una brecha sustancial de precisión entre la
+caja negra y su proyección aditiva advierte de que la explicación SHAP
+de primer orden simplifica en exceso el modelo. En 2026, la línea
+regresiva logró un triple avance. Primero, <strong>PolySHAP</strong>
+(Fumagalli, Witter &amp; Musco, ICLR 2026) generalizó KernelSHAP a la
+regresión polinómica con una frontera arbitraria de interacciones
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>,
+demostró la consistencia del estimador para cualquier
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>
+y explicó por primera vez con rigor la eficacia de la popular heurística
+de <em>muestreo emparejado (antitético)</em>, demostrando su
+equivalencia matemática con PolySHAP de segundo orden. Sin embargo, la
+base polinómica topa con un crecimiento cuadrático del coste
+computacional al aumentar la dimensión d. Esta barrera fue superada por
+dos métodos: <strong>An Odd Estimator / OddSHAP</strong> (Fumagalli et
+al., ICML 2026) empleó la descomposición de la función de juego en
+partes par
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>S</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(S)=f(S^c)</annotation></semantics></math>)
+e impar
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>S</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(S)=-f(S^c)</annotation></semantics></math>),
+mostrando que el valor de Shapley depende <em>exclusivamente de la
+componente impar</em>, y pasó a realizar la regresión en la base de
+Fourier únicamente sobre subconjuntos impares (demostrando a la vez la
+invariancia de la frontera para órdenes impares k y k+1 bajo muestreo
+emparejado). Por su parte, <strong>ProxySHAP</strong> (Thies, Baniecki,
+Witter, Hüllermeier, Muschalik &amp; Fumagalli, NeurIPS 2026) combinó la
+eficiencia muestral de un modelo proxy basado en árboles con un
+algoritmo polinómico para el cálculo exacto de interacciones
+intervencionistas en árboles (eliminando la dependencia exponencial
+respecto a la profundidad) y la corrección situacional de residuos
+mediante <em>Maximum Sample Reuse</em> (MSR). En 54 conjuntos de datos,
+ProxySHAP superó a ProxySPEX y KernelSHAP-IQ, con frecuencia en órdenes
+de magnitud en MSE relativo, escalando a miles de características; al
+mismo tiempo, los autores mostraron que la propia corrección MSR resulta
+más eficaz para interacciones de 1.º y 2.º orden en juegos pequeños y
+medianos, pero pierde ventaja en alta dimensión y órdenes superiores. En
+paralelo a los estimadores regresivos surgieron dos vías alternativas.
+<strong>TN-SHAP</strong> (Heidari, Li &amp; Rabusseau, 2025–2026) aplicó
+sustitutos basados en redes tensoriales con expansión multilineal y
+selectores diagonales, reduciendo el cálculo de los n valores de Shapley
+a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2n^2</annotation></semantics></math>
+pasadas hacia adelante con una cota controlada de error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msubsup><mi>ϕ</mi><mi>i</mi><mi>g</mi></msubsup><mo>−</mo><msubsup><mi>ϕ</mi><mi>i</mi><mi>f</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>2</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">|\phi_i^g - \phi_i^f| \le 2\varepsilon</annotation></semantics></math>
+y una aceleración de 25–1000× frente a KernelSHAP-IQ en tareas UCI. En
+un plano conceptualmente distinto, las <strong>Meta-atribuciones (The
+Metagame)</strong> (Baniecki, Biecek &amp; Fumagalli, NeurIPS 2026)
+permitieron extender las interacciones de segundo orden a
+<em>cualquier</em> método de atribución de primer orden (incluidos
+métodos basados en gradientes y mecanismos de atención): la propia
+atribución
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\phi_i</annotation></semantics></math>
+se trata como un juego cooperativo de las características restantes,
+generando una descomposición dirigida y jerárquicamente eficiente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>φ</mi><mrow><mi>i</mi><mo>→</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msub><mi>φ</mi><mrow><mi>j</mi><mo>→</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_i(f, x) = \varphi_{i \to i} + \sum_{j \ne i} \varphi_{j \to i}</annotation></semantics></math>.</p>
+<h2
+id="3-evolución-de-los-modelos-aditivos-de-los-splines-dispersos-a-las-redes-neuronales-y-los-modelos-fundacionales-20062026"><strong>3.
+Evolución de los modelos aditivos: de los splines dispersos a las redes
+neuronales y los modelos fundacionales (2006–2026)</strong></h2>
+<p>Si a finales del siglo XX los modelos aditivos generalizados
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>f</mi><mi>∅</mi></msub><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></msubsup><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(\mathbb{E}[Y \mid X]) = f_\emptyset + \sum_{j=1}^d f_j(x_j)</annotation></semantics></math>
+(Hastie &amp; Tibshirani, 1986, 1990) y SS-ANOVA (Gu &amp; Wahba,
+1991–2002) se valoraban ante todo como un medio para sortear la
+maldición de la dimensionalidad, desde mediados de la década de 2000 su
+desarrollo estuvo marcado por la lucha por el equilibrio entre precisión
+y transparencia.</p>
+<h3
+id="31-estadística-dispersa-de-alta-dimensión-y-el-triunfo-de-ebm-20062015"><strong>3.1.
+Estadística dispersa de alta dimensión y el triunfo de EBM
+(2006–2015)</strong></h3>
+<p>En 2006 aparecieron la monografía y el paquete <code>mgcv</code> de
+S. Wood, que convirtieron los splines suavizadores multidimensionales en
+una herramienta práctica cómoda, mientras que simultáneamente Lin y
+Zhang (2006) presentaron <strong>COSSO</strong>, extendiendo la idea de
+la dispersión
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>
+a las normas funcionales de Sóbolev. A continuación surgieron
+<strong>SpAM</strong> (Ravikumar et al., 2009), <strong>HDAM</strong>
+(Meier et al., 2009) y estimadores kernel minimax (Raskutti et al.,
+2012), que resolvieron la selección no lineal de características en el
+régimen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>.
+No obstante, el verdadero renacimiento de los GAM en el aprendizaje
+automático lo impulsaron los trabajos de R. Caruana, Y. Lou, J. Gehrke y
+J. Hooker (2012–2015). Demostraron que el boosting cíclico de árboles
+poco profundos (<em>round-robin</em>) con incorporación de interacciones
+por pares seleccionadas mediante el algoritmo voraz FAST
+(<strong>GA2M</strong> y su implementación <strong>Explainable Boosting
+Machine, EBM</strong>) alcanza una precisión comparable a la de los
+bosques aleatorios y el <em>gradient boosting</em>, preservando la
+transparencia completa de las curvas unidimensionales y las superficies
+bidimensionales. La aplicación de EBM en el ámbito sanitario (predicción
+del riesgo de neumonía y reingreso hospitalario a 30 días — Caruana et
+al., 2015) consolidó a los GAM como el modelo «caja de cristal» de
+referencia para dominios con alto coste del error.</p>
+<h3
+id="32-oleada-neuronal-interacciones-de-orden-superior-y-convergencia-con-las-fm-20162024"><strong>3.2.
+Oleada neuronal, interacciones de orden superior y convergencia con las
+FM (2016–2024)</strong></h3>
+<p>Después de 2016, el reto principal se desplazó hacia el escalado de
+los GAM a grandes muestras y la selección de interacciones de orden
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k \ge 3</annotation></semantics></math>
+en el régimen de <strong>dimensión media</strong>
+(<em>medium-dimensional statistics</em>), donde el número de
+características es moderado
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≈</mo><mn>20</mn><mtext mathvariant="normal">–</mtext><mn>30</mn></mrow><annotation encoding="application/x-tex">d \approx 20\text{–}30</annotation></semantics></math>),
+pero el número de subconjuntos
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+supera ya en órdenes de magnitud al tamaño muestral n. Los intentos
+tempranos —el método kernel <strong>SALSA</strong> (Kandasamy &amp; Yu,
+2016), que calculaba un kernel k-aditivo en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(k^2 d)</annotation></semantics></math>
+pero quedaba limitado a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^3)</annotation></semantics></math>
+en número de instancias, y <strong>NIT</strong> (Tsang et al., 2018b),
+que restringía el orden de interacción mediante la estructura de la
+primera capa de la red neuronal— prepararon el terreno para los
+<strong>Neural Additive Models (NAM)</strong> (Agarwal et al., 2021).
+Los NAM sustituyeron los árboles por subredes neuronales individuales
+para cada característica; aunque los autores introdujeron activaciones
+exponenciales ExU para reproducir saltos bruscos (funciones «dentadas»),
+las ExU desestabilizaban fuertemente el entrenamiento, exigiendo
+conjuntos de ~100 redes, y estudios posteriores mostraron que las ReLU
+estándar resultaban más fiables en la práctica (Bouchiat et al., 2024).
+Tras NAM apareció toda una pléyade de arquitecturas que incrementaron
+expresividad y velocidad: <strong>GAMI-Net</strong> (Yang et al., 2021 —
+selección por etapas de interacciones por pares con herencia fuerte),
+<strong>NODE-GAM / NODE-GA2M</strong> (Chang et al., 2022 — árboles
+diferenciables NODE con compuertas de características),
+<strong>NBM</strong> (Radenovic et al., 2022 — banco compartido de bases
+neuronales entrenables), <strong>ScalPol-AM</strong> (Dubey et al.,
+2022) y <strong>HONAM</strong> (Kim et al., 2022/2025 — tensores de bajo
+rango y polinomios simétricos de orden superior), <strong>SIAN</strong>
+(Enouen &amp; Liu, 2022 — selección en dos etapas de interacciones de
+orden superior mediante aproximación secante del hessiano y derivadas
+superiores), <strong>G-SLAMIN</strong> (Ibrahim et al., 2023) y
+<strong>AHOFM</strong> (Ruegamer, 2024). En paralelo se desarrolló la
+cuantificación de incertidumbre en GAM mediante procesos gaussianos
+aditivos (<strong>Additive GP</strong> — Duvenaud et al., 2011;
+<strong>OAK</strong> — Lu et al., 2022; <strong>SKIM-FA</strong> —
+Agrawal &amp; Broderick, 2023) y modelos distribucionales
+(<strong>gamboostLSS</strong> — Mayr et al., 2012;
+<strong>NAM-LSS</strong> — Thielmann et al., 2024;
+<strong>LA-NAM</strong> — Bouchiat et al., 2024). Un puente estructural
+relevante fue la unificación de los GAM con las <strong>máquinas de
+factorización</strong> (FM — Rendle, 2010; HOFM — Blondel et al., 2016):
+el trabajo <strong>OptFeature</strong> (Lyu et al., 2023) mostró que los
+modelos aditivos se encargan de la selección <em>de grano grueso</em> de
+interacciones a nivel de campos (características), mientras que las FM
+modelan interacciones <em>de grano fino</em> a nivel de valores de
+características categóricas de alta dimensionalidad.</p>
+<h3
+id="33-generación-20252026-optimización-directa-modelos-fundacionales-tabulares-y-aditividad-condicional"><strong>3.3.
+Generación 2025–2026: optimización directa, modelos fundacionales
+tabulares y aditividad condicional</strong></h3>
+<p>En 2025–2026, el desarrollo de las arquitecturas aditivas se centró
+en subsanar las debilidades crónicas de la generación anterior: la
+inestabilidad de las funciones de forma, los costes computacionales de
+reentrenamiento y la pérdida de legibilidad al añadir interacciones. En
+<strong>ORSF</strong> (<em>Optimized Regularized Stump Forests</em>,
+Gabidolla &amp; Carreira-Perpiñán, ICML 2025) se logró por primera vez
+entrenar bosques de tocones de decisión <em>sin bagging ni
+boosting</em>, mediante optimización alternante exacta de los umbrales y
+de todas las hojas (reducible a regresión lineal) bajo una penalización
+global
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+sobre las discontinuidades de las funciones de forma, lo que proporcionó
+una precisión competitiva o superior entre los GAM 1D con menos
+parámetros. En <strong>ANOVA-TPNN</strong> (Park et al., ICML 2025), las
+bases neuronales se combinan con un producto tensorial de tipo spline
+respetando estrictamente la condición de purificación ortogonal de
+Hooker (Hooker, 2007), lo que elevó sustancialmente la estabilidad de
+las componentes estimadas frente a variaciones de los datos de
+entrenamiento e inicialización de pesos. Un paradigma fundamentalmente
+distinto lo inauguró <strong>GAMformer</strong> (Mueller et al., 2024;
+edición revisada en febrero de 2026), que trasladó la lógica de los
+modelos fundacionales tabulares TabPFN (Hollmann et al., 2023) a la
+clase de los GAM. Su transformador de 12 capas con atención doble
+secuencial (primero sobre características y luego sobre instancias,
+garantizando equivariancia e independencia respecto al número de
+columnas) se entrena <em>exclusivamente con tablas sintéticas</em> y
+estima funciones de forma discretizadas por intervalos sobre un nuevo
+conjunto de datos en <strong>una sola pasada hacia adelante</strong>
+(<em>in-context learning</em>), sin optimización iterativa ni ajuste de
+hiperparámetros. Según los autores, GAMformer alcanza la precisión de
+los principales GAM (como EBM) y, al incorporar efectos por pares
+<em>post-hoc</em>, se sitúa al nivel de XGBoost; los costes de
+preentrenamiento se amortizan respecto al reentrenamiento de EBM tras
+aproximadamente 7,7 millones de pasadas hacia adelante. Con todo,
+revisores independientes señalan limitaciones relevantes: los priores
+sintéticos tienden a inducir un suavizado excesivo (por ejemplo, en
+dependencias lineales y de umbral abrupto), y las comparaciones
+empíricas en datos reales se limitan principalmente a EBM. Finalmente,
+una nueva respuesta al problema de las interacciones la ofrecieron los
+modelos híbridos condicionalmente aditivos. Una revisión sistemática de
+comparaciones empíricas entre GAM y redes neuronales en tareas tabulares
+(octubre de 2025) mostró que, según las evaluaciones de los autores de
+los estudios primarios, las redes neuronales superaban a los GAM en el
+27 % de los conjuntos de datos, los GAM ganaban en el 19 % y en el 9 %
+los resultados eran equivalentes; es decir, en datos tabulares la brecha
+es moderada, pero se amplía cuando existen interacciones acusadas. Sin
+embargo, los GA2M clásicos dispersan la influencia de una misma
+característica entre la curva principal y un conjunto de mapas de calor
+bidimensionales, socavando la claridad visual. Desarrollando las ideas
+de los modelos regionalmente aditivos (RAM — Gkolemis et al., 2023), el
+método <strong>CALM</strong> (NeurIPS 2026) representa las interacciones
+mediante <em>varias curvas unidimensionales</em> para una misma
+característica, seleccionadas según condiciones de umbral sobre las
+variables interactuantes (por ejemplo, curvas diarias distintas de
+alquiler de bicicletas para días laborables y fines de semana). Una
+lógica híbrida similar desarrollan <strong>Conditional GAM
+Trees</strong> (ICLR 2026) y <strong>FlagGAM</strong> (2026).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Modelo / familia</th>
+<th style="text-align: left;">Año</th>
+<th style="text-align: left;">Orden</th>
+<th style="text-align: left;">Aparato base</th>
+<th style="text-align: left;">Dispersión / purificación</th>
+<th style="text-align: left;">Ventaja clave y compromiso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>COSSO / SpAM</strong></td>
+<td style="text-align: left;">2006–2009</td>
+<td style="text-align: left;">1D</td>
+<td style="text-align: left;">RKHS / suavizado por núcleo</td>
+<td style="text-align: left;">Normas funcionales
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>/Sóbolev</td>
+<td style="text-align: left;">Selección de características cuando
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>;
+no modela interacciones</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EBM / GA2M</strong></td>
+<td style="text-align: left;">2012–2015</td>
+<td style="text-align: left;">1D–2D</td>
+<td style="text-align: left;">Boosting cíclico de árboles</td>
+<td style="text-align: left;">Selección por etapas FAST de pares</td>
+<td style="text-align: left;">Referencia industrial en tablas, curvas
+«dentadas»; vulnerable a la concurvidad</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SALSA</strong></td>
+<td style="text-align: left;">2016</td>
+<td style="text-align: left;">kD</td>
+<td style="text-align: left;">Máquinas de núcleo</td>
+<td style="text-align: left;">Selección de orden
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td style="text-align: left;">Cálculo del núcleo en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(k^2 d)</annotation></semantics></math>;
+no escala en n
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^3)</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NAM / GAMI-Net</strong></td>
+<td style="text-align: left;">2021</td>
+<td style="text-align: left;">1D / 2D</td>
+<td style="text-align: left;">Subredes neuronales (MLP/ExU)</td>
+<td style="text-align: left;">No (NAM) / herencia fuerte (GAMI-Net)</td>
+<td style="text-align: left;">Diferenciabilidad y uso de GPU; ExU
+inestable, ReLU excesivamente suave</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NODE-GA2M / NBM</strong></td>
+<td style="text-align: left;">2022</td>
+<td style="text-align: left;">1D–2D / kD</td>
+<td style="text-align: left;">Árboles diferenciables / banco de
+bases</td>
+<td style="text-align: left;">Compuertas en línea (NODE)</td>
+<td style="text-align: left;">Alto rendimiento y precisión en tablas
+grandes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SIAN / HONAM</strong></td>
+<td style="text-align: left;">2022 (2025)</td>
+<td style="text-align: left;">3D+</td>
+<td style="text-align: left;">Redes neuronales / bases neuronales +
+polinomios</td>
+<td style="text-align: left;">Selección en dos etapas (SIAN) / estilo FM
+(HONAM)</td>
+<td style="text-align: left;">Captura interacciones de orden superior;
+caída de legibilidad para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k \ge 3</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LA-NAM / NAM-LSS</strong></td>
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">1D–2D</td>
+<td style="text-align: left;">Redes neuronales bayesianas /
+distribuciones LSS</td>
+<td style="text-align: left;">Selección de pares por información mutua
+(LA-NAM)</td>
+<td style="text-align: left;">Estimación calibrada de incertidumbre y
+heterocedasticidad</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ORSF</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">1D</td>
+<td style="text-align: left;">Bosques de tocones (optimización
+directa)</td>
+<td style="text-align: left;">Penalización
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+sobre saltos de curvas</td>
+<td style="text-align: left;">Más preciso y compacto que los GAM 1D
+clásicos sin boosting; solo efectos 1D</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ANOVA-TPNN</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">2D–3D+</td>
+<td style="text-align: left;">Bases neuronales tensoriales</td>
+<td style="text-align: left;">Purificación de Hooker integrada</td>
+<td style="text-align: left;">Alta estabilidad de funciones de forma
+ante cambios de muestra e inicialización</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PatternGAM /
+InstaSHAP</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">1D–kD</td>
+<td style="text-align: left;">GAM / NAM con corrección</td>
+<td style="text-align: left;">Sustitutos generativos / enmascaramiento
+de Shapley</td>
+<td style="text-align: left;">Detección de supresores (PatternGAM) y
+alineación con SHAP (InstaSHAP)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAMformer</strong></td>
+<td style="text-align: left;">2024–2026</td>
+<td style="text-align: left;">1D (+2D)</td>
+<td style="text-align: left;">Transformador de 12 capas (ICL)</td>
+<td style="text-align: left;">Discretización por intervalos no
+paramétrica</td>
+<td style="text-align: left;">Estimación de GAM en 1 pasada sin
+entrenamiento; riesgo de suavizado por priores sintéticos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CALM</strong></td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">kD cond.</td>
+<td style="text-align: left;">Curvas 1D condicionales con umbrales</td>
+<td style="text-align: left;">Condiciones de umbral sobre
+interacciones</td>
+<td style="text-align: left;">Cierra el 83 % de la brecha con GA2M y lo
+supera en conmutaciones 3D manteniendo auditoría 1D</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="4-convergencia-teórica-y-crisis-de-la-interpretabilidad-ingenua-20232026"><strong>4.
+Convergencia teórica y crisis de la interpretabilidad ingenua
+(2023–2026)</strong></h2>
+<p>El resultado científico más importante de 2023–2026 fue la transición
+desde la invención de nuevas heurísticas hacia una revisión matemática
+rigurosa del concepto mismo de interpretabilidad. Esta revisión se
+desplegó en cuatro líneas interconectadas: generalización del ANOVA
+funcional, diagnóstico de la no identificabilidad correlacional,
+teoremas sobre los límites de las explicaciones <em>post-hoc</em> y
+análisis formal de la complejidad computacional.</p>
+<h3
+id="41-dualidad-shapgam-amari-anova-y-desenredo-de-correlaciones-dip"><strong>4.1.
+Dualidad SHAP–GAM, Amari-ANOVA y desenredo de correlaciones
+(DIP)</strong></h3>
+<p>Cuando las variables de entrada son independientes, la descomposición
+clásica de <strong>Sobol–Hoeffding</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><msub><mover><mi>f</mi><mo accent="true">̃</mo></mover><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = \sum_{S \subseteq [d]} \tilde{f}_S(x_S)</annotation></semantics></math>
+proporciona simultáneamente la atribución local (mediante la identidad
+directa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>i</mi><mtext mathvariant="normal">SHAP</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msub><mover><mi>f</mi><mo accent="true">̃</mo></mover><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi_i^{\text{SHAP}}(x) = \sum_{S \ni i} \tilde{f}_S(x_S)/|S|</annotation></semantics></math>,
+Herren &amp; Hahn, 2022; Bordt &amp; von Luxburg, 2023) y la
+descomposición global de la varianza
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝕍</mi><mtext mathvariant="normal">ar</mtext><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mo>∑</mo><mi>S</mi></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathbb{V}\text{ar}[f] = \sum_S \sigma_S^2</annotation></semantics></math>.
+Conviene distinguir estrictamente entre el <em>valor de Shapley de la
+varianza</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sum_{S \ni i} \sigma_S^2 / |S|</annotation></semantics></math>
+(Owen, 2014) y la <em>varianza del valor de Shapley</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{S \ni i} \sigma_S^2 / |S|^2</annotation></semantics></math>,
+que no coinciden ni siquiera bajo características independientes. Sin
+embargo, en datos correlacionados la fórmula de descomposición de
+varianza de Sobol se rompe. Como respuesta surgieron tres niveles de
+fANOVA generalizado. En el primer nivel se encuentran el
+<strong>Sobol–Hoeffding condicional (c-fANOVA)</strong> y la taxonomía
+unificada de juegos y fANOVA (Fumagalli et al., AISTATS 2025), que
+clasifica los métodos de atribución según la elección del operador de
+eliminación y del índice de teoría de juegos, registrando explícitamente
+la distorsión de la varianza por términos cruzados de covarianza
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>L</mi><mo>∪</mo><msup><mi>L</mi><mo>′</mo></msup><mo>=</mo><mi>S</mi><mo>,</mo><mi>L</mi><mo>≠</mo><msup><mi>L</mi><mo>′</mo></msup></mrow></msub><mtext mathvariant="normal">Cov</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>L</mi></msub><mo>,</mo><msub><mi>f</mi><msup><mi>L</mi><mo>′</mo></msup></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{L \cup L&#39; = S, L \ne L&#39;} \text{Cov}(f_L, f_{L&#39;})</annotation></semantics></math>.
+El segundo nivel es la <strong>descomposición de Stone–Hooker</strong>
+(Stone, 1994; Hooker, 2007; Chastaing et al., 2012–2015), que impone una
+ortogonalidad jerárquica maximal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi mathvariant="script">ℳ</mi><mrow><mi>S</mi><mo>−</mo><mi>s</mi></mrow></msub><mo>∘</mo><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Hooker</mtext></msubsup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>S</mi><mo>−</mo><mi>s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[\mathcal{M}_{S-s} \circ f_S^{\text{Hooker}}](x_{S-s}) = 0</annotation></semantics></math>
+para todo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">s \in S</annotation></semantics></math>
+e introduce los índices de covarianza de Hooker. Finalmente, en el
+tercer nivel se consolidó la descomposición variacional
+<strong>Amari-ANOVA</strong> (por analogía con la geometría de la
+información de S. Amari, 2001; König, Günther &amp; von Luxburg, AISTATS
+2025; Enouen &amp; Liu, ICLR 2025), donde la propia proyección k-aditiva
+óptima en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>
+define las componentes de la descomposición:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Amari</mtext></msubsup><msub><mo stretchy="false" form="postfix">}</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow></munder><msub><mi mathvariant="double-struck">𝔼</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>k</mi></mrow></munder><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Amari</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi></mrow></munder><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\{f_S^{\text{Amari}}\}_{|S|=k} = \arg\min_{\{g_S\}} \mathbb{E}_X \left[ \left( f(X) - \sum_{|S|&lt;k} f_S^{\text{Amari}}(X_S) - \sum_{|S|=k} g_S(X_S) \right)^2 \right].</annotation></semantics></math></p>
+<p>Sobre esta base, König, Günther y von Luxburg (AISTATS 2025)
+desarrollaron la descomposición única <strong>DIP</strong>
+(<em>Disentangling Interactions and Dependencies</em>). Mediante un
+sencillo contraejemplo, los autores demostraron que las funciones
+características estándar no logran revelar de forma fiable la
+cooperación entre características: la contribución positiva de una
+interacción y la contribución negativa de la redundancia correlacional
+pueden cancelarse exactamente
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Psi(1, 2) = 0</annotation></semantics></math>).
+DIP escinde de forma unívoca el efecto cooperativo en un <strong>exceso
+de interacción</strong> no negativo (<em>interaction surplus</em>,
+varianza de la componente puramente no aditiva
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mo>*</mo></msup><annotation encoding="application/x-tex">h^*</annotation></semantics></math>),
+la <strong>predictibilidad cruzada de efectos principales</strong>
+(<em>cross-predictability</em>) y la <strong>covarianza de efectos
+principales</strong>; además, estimar DIP requiere entrenar únicamente
+un modelo aditivo generalizado adicional, con independencia de la
+dimensión del problema.</p>
+<h3
+id="42-las-correlaciones-son-cosa-del-diablo-no-identificabilidad-supresores-y-conjuntos-de-rashomon"><strong>4.2.
+«Las correlaciones son cosa del diablo»: no identificabilidad,
+supresores y conjuntos de Rashomon</strong></h3>
+<p>Como formuló de manera aforística Rich Caruana, <em>«al entrar a
+investigar los modelos aditivos pensé que la parte más difícil serían
+las interacciones, pero comprendí que las correlaciones son lo que viene
+del diablo»</em>. Para 2025 se acumuló un cuerpo sustancial de críticas
+que limita las pretensiones de fiabilidad automática de los GAM en
+aplicaciones críticas. En primer lugar, las funciones de forma son
+extremadamente sensibles al método de estimación: distintos
+aproximadores no paramétricos (splines, boosting, redes neuronales)
+sobre los mismos datos producen funciones de forma notablemente
+divergentes, llegando incluso a invertir el signo de influencia de
+atributos sensibles (Chang et al., 2021), y el boosting de GAM sigue una
+trayectoria implícitamente regularizada que contrae sistemáticamente las
+estimaciones de los efectos frente a los splines (Schulte &amp; Rügamer,
+AISTATS 2025). En su análisis crítico, Zhang, Martinelli y John (2025)
+sistematizaron las fuentes de no identificabilidad de los modelos
+aditivos (empezando por la observabilidad exclusiva de la suma
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_1(x_1) + f_2(x_2)</annotation></semantics></math>
+y la <em>concurvidad</em> no lineal) y llamaron a la cautela al afirmar
+la idoneidad de los GAM para sistemas de alta seguridad. Ante
+características correlacionadas surge un conflicto fundamental entre
+<strong>robustez</strong> (que reparte el peso de forma uniforme entre
+características redundantes) y <strong>dispersión</strong> (que asigna
+todo el peso a una sola característica para reducir la carga cognitiva,
+como en COGAM — Abdul et al., 2020). Respuestas parciales fueron los
+algoritmos de <em>purificación</em> (Lengerich et al., 2020; pureGAM —
+Sun et al., 2022), la penalización directa sobre la correlación de las
+funciones de forma (Siems et al., NeurIPS 2023) y el enmascaramiento por
+el núcleo de Shapley (InstaSHAP, 2025). Una amenaza específica la
+representan las <strong>variables supresoras (<em>suppressor
+variables</em>)</strong>: el trabajo <strong>PatternGAM</strong> (Clark,
+Wilming, Haufe et al., NeurIPS 2025) mostró que un GAM clásico puede
+atribuir funciones de forma pronunciadas a características que el modelo
+utiliza para reducir el error de predicción mediante su correlación con
+el ruido, sin aportar información propia sobre la variable objetivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>.
+Apoyándose en la corrección generativa (Haufe et al., 2014), PatternGAM
+permitió separar la señal objetivo verdadera de los efectos de supresión
+en conjuntos de datos reales como COMPAS y MIMIC-IV. Otra respuesta
+sistémica ante la multiplicidad de modelos igualmente precisos es el
+estudio de los <strong>conjuntos de Rashomon (<em>Rashomon
+sets</em>)</strong>. Zhong et al. (NeurIPS 2023) propusieron aproximar
+todo el conjunto de GAM dispersos casi óptimos mediante elipsoides para
+la selección interactiva del modelo por un experto. En 2026, esta línea
+continuó con investigaciones sobre la construcción de conjuntos de
+Rashomon <em>diversos y representativos</em> para GAM dispersos (Babbar,
+Li, Zhong &amp; Rudin, NeurIPS 2026) y el análisis de la <em>naturaleza
+de doble filo</em> de la multiplicidad de modelos para una IA fiable
+(Hsu, Chen, Zhong &amp; Semenova, ICML 2026 Spotlight).</p>
+<h3
+id="43-teoremas-de-imposibilidad-y-complejidad-computacional-de-las-explicaciones-20252026"><strong>4.3.
+Teoremas de imposibilidad y complejidad computacional de las
+explicaciones (2025–2026)</strong></h3>
+<p>Los límites más estrictos de la interpretabilidad se establecieron en
+2025–2026 mediante el aparato de la teoría estadística del aprendizaje y
+la teoría de la complejidad computacional. En el trabajo de Günther,
+Szabados, Bhattacharjee, Bordt y von Luxburg (agosto de 2025,
+<em>«Informative Post-Hoc Explanations Only Exist for Simple
+Functions»</em>) se introdujo un criterio estricto de
+<em>informatividad</em>: una explicación <em>post-hoc</em> es
+informativa solo en la medida en que reduce la complejidad de Rademacher
+del espacio de funciones de decisión admisibles (permitiendo distinguir
+modelos dentro de la clase de hipótesis). El análisis matemático
+demostró que las explicaciones locales <em>post-hoc</em> informativas
+solo existen para funciones estructuralmente simples: en cajas negras
+complejas son incapaces de descartar modelos alternativos incompatibles,
+lo que limita su papel en la auditoría y regulación de la IA de alto
+riesgo. En paralelo, una serie de trabajos de S. Bassan, G. Katz y
+coautores (2025–2026) trasladó la cuestión de la transparencia de GAM,
+conjuntos e interacciones al plano de la <strong>interpretabilidad
+computacional</strong>, es decir, la resolubilidad polinómica de
+consultas formales de explicabilidad (razones suficientes CSR/MSR,
+explicaciones contrastivas MCR, conteo de causas CC y SHAP). Sus
+resultados destruyen el mito binario de que «los modelos aditivos
+siempre son fáciles de explicar y los conjuntos siempre difíciles». En
+particular, la complejidad de explicar un GAM depende drásticamente del
+tipo de dominio de entrada (continuo frente a discreto); un conjunto de
+apenas <em>dos</em> modelos lineales resulta computacionalmente
+intratable para todos los tipos principales de explicaciones (mientras
+que un conjunto pequeño de árboles de decisión sigue siendo tratable en
+tiempo polinómico); y la introducción de interacciones de orden incluso
+<em>constante</em> en un NAM eleva instantáneamente la búsqueda de una
+explicación demostrablemente suficiente de cardinalidad mínima desde un
+número logarítmico de consultas al verificador hasta el nivel de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-dificultad,
+idéntico al de redes neuronales profundas arbitrarias.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Clase de modelo y formulación del
+problema</th>
+<th style="text-align: left;">Tipo de explicación / consulta</th>
+<th style="text-align: left;">Complejidad computacional</th>
+<th style="text-align: left;">Fuente (año)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GAM suave (dominio
+continuo)</strong></td>
+<td style="text-align: left;">Redundancia global de característica</td>
+<td style="text-align: left;">Tiempo polinómico</td>
+<td style="text-align: left;">Bassan et al. (NeurIPS 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAM suave (dominio
+discreto)</strong></td>
+<td style="text-align: left;">Redundancia global de característica</td>
+<td style="text-align: left;"><strong>coNP-completa</strong></td>
+<td style="text-align: left;">Bassan et al. (NeurIPS 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Conjunto de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+modelos lineales (ya con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = 2</annotation></semantics></math>)</strong></td>
+<td style="text-align: left;">CSR / MCR / MSR / CC / SHAP</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">para-coNP</mtext><annotation encoding="application/x-tex">\text{para-coNP}</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">para-NP</mtext><annotation encoding="application/x-tex">\text{para-NP}</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">para-</mtext><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup></mrow><annotation encoding="application/x-tex">\text{para-}\Sigma_2^P</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">para-</mtext><mi>#</mi><mtext mathvariant="normal">P</mtext></mrow><annotation encoding="application/x-tex">\text{para-}\#\text{P}</annotation></semantics></math>-completa
+(o difícil)</strong></td>
+<td style="text-align: left;">Bassan et al. (ICML 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Conjunto pequeño de árboles de
+decisión</strong></td>
+<td style="text-align: left;">Consultas principales de
+explicabilidad</td>
+<td style="text-align: left;">Polinómicamente tratable para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+pequeño</td>
+<td style="text-align: left;">Bassan et al. (ICML 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NAM puramente aditivo (1.er
+orden)</strong></td>
+<td style="text-align: left;">Explicación demostrablemente suficiente de
+cardinalidad mínima</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(\log n)</annotation></semantics></math>
+consultas</strong> al verificador (tras preprocesar las
+componentes)</td>
+<td style="text-align: left;">Bassan et al. (ICLR 2026)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Any-Order NAM (interacciones de
+orden constante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k = O(1)</annotation></semantics></math>)</strong></td>
+<td style="text-align: left;">Explicación demostrablemente suficiente de
+cardinalidad mínima</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-difícil</strong>
+(nivel de redes neuronales generales)</td>
+<td style="text-align: left;">Refaeli, Bassan et al. (NeurIPS 2026)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-causalidad-y-valores-do-shapley-exactos"><strong>4.4.
+Causalidad y valores do-Shapley exactos</strong></h3>
+<p>Dado que los profesionales tienden a interpretar las curvas GAM y las
+atribuciones SHAP como afirmaciones causales —aunque el modelo
+predictivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{Y} = f_\theta(X)</annotation></semantics></math>
+no codifica el grafo causal del mundo (Caruana, 2017; Enouen &amp; Liu,
+2026)—, desde 2020 se desarrolla activamente la rama del SHAP causal
+basado en el operador <code>do</code> de Pearl (Heskes et al., 2020;
+Jung et al., 2022; Biparva &amp; Materassi, 2024; Parafita et al.,
+NeurIPS 2025). Su principal cuello de botella seguía siendo el coste
+exponencial de evaluar todas las
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+intervenciones en un modelo causal estructural (SCM). En <strong>Exactly
+Computing do-Shapley Values</strong> (Witter, Parafita, Muschalik,
+Fumagalli et al., ICML 2026), esta limitación se mitigó de manera
+sustancial: aprovechando la redundancia topológica de las intervenciones
+en el grafo SCM, los autores redujeron el cálculo exacto de
+<em>do-Shapley</em> a la enumeración de <em>conjuntos irreducibles</em>
+cerrados en tiempo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>e</mi><mo>+</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(r(d + e + T))</annotation></semantics></math>
+(lineal respecto a su número
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+que en grafos dispersos prácticos es muchas veces menor que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>),
+y demostraron además que para la identificabilidad no paramétrica de
+<em>do-Shapley</em> basta con identificar los efectos intervencionistas
+únicamente para las d coaliciones de un solo elemento, en lugar de para
+todos los subconjuntos.</p>
+<h2
+id="5-dominios-aplicados-más-allá-de-los-datos-tabulares-20182026"><strong>5.
+Dominios aplicados: más allá de los datos tabulares
+(2018–2026)</strong></h2>
+<p>La transferencia de los modelos aditivos y las interacciones de
+características a modalidades no estructuradas y relacionales se
+enfrenta a la correlación extrema de las entradas «en bruto» (píxeles,
+tokens, instantes temporales). No obstante, para 2025–2026 se formaron
+soluciones especializadas en cada uno de los principales dominios del
+aprendizaje automático, teniendo en cuenta la geometría y la estructura
+local de los datos.</p>
+<h3
+id="51-visión-por-computador-cv-y-modelos-multimodales-vlm"><strong>5.1.
+Visión por computador (CV) y modelos multimodales (VLM)</strong></h3>
+<p>En visión por computador, los mapas de saliencia basados en
+gradientes (GradCAM, Integrated Gradients) perdieron en gran medida su
+estatus de herramienta fiable de explicación tras las pruebas de cordura
+(<em>sanity checks</em>) de Adebayo et al. (2018) y la auditoría
+empírica a gran escala de Zhang et al. (ACML 2025), que confirmó que los
+mapas de saliencia tienden a crear una falsa ilusión de comprensión. El
+vector principal se desplazó hacia las <strong>arquitecturas
+conceptuales y de prototipos</strong> (ProtoPNet — 2019; CBM — 2020;
+PIP-Net — 2023; CRAFT — 2023; QPM y el jerárquico CHiQPM — Norrenbrock
+et al., ICLR/NeurIPS 2025) y hacia las <strong>redes de grupos
+autoatributivas</strong>. En particular, <strong>Sum-of-Parts
+(SOP)</strong> (You et al., ICML 2025) transforma cualquier modelo
+diferenciable en una red regionalmente aditiva sobre grupos de
+características entrenables sin etiquetas (presupuesto fijo del 20 % de
+las características por grupo, hasta 20 grupos). En el benchmark
+ImageNet-S (con ViT), SOP redujo el error de clasificación a 0,267
+frente al 0,306 del mejor método base SHAP-F y elevó el IoU de
+localización a 0,630 frente a 0,511 (FG-F); en el conjunto cosmológico
+CosmoGrid (con CNN) mejoró el MSE a 0,025 (frente a 0,028) y la pureza a
+0,647 (frente a 0,529), evitando la fuga de etiquetas en los grupos
+(precisión de sondeo del 0,10 % frente al 13,40 % en FG-F); sin embargo,
+en la tarea textual MultiRC (con BERT) la ventaja de SOP resultó ambigua
+(error 0,366 al nivel de RISE-F, IoU 0,176 frente a 0,177 en LIME-F). En
+los codificadores multimodales (CLIP, SigLIP-2) que calculan la
+similitud entre imagen y texto, la propia función predictiva viene
+determinada por <em>interacciones intermodales</em> entre parches de
+imagen y tokens de texto. El marco <strong>FIxLIP</strong> (Baniecki,
+Muschalik, Fumagalli, Hammer, Hüllermeier &amp; Biecek, NeurIPS 2025)
+formalizó el problema mediante interacciones ponderadas de Banzhaf de
+segundo orden con enmascaramiento p-ponderado para mitigar el problema
+de salida de distribución (<em>OOD</em>). Los experimentos en MS COCO e
+ImageNet-1k revelaron un fallo sistemático de las atribuciones de primer
+orden en escenas con múltiples objetos y permitieron detectar fallos
+ocultos (por ejemplo, cuando CLIP asociaba el token textual «doll» con
+un fragmento de imagen que contenía la inscripción «dollar»: un caso de
+«respuesta correcta por razones equivocadas»). En 2026,
+<strong>ProxySHAP</strong> (NeurIPS 2026) permitió construir
+explicaciones de SigLIP-2 en apenas 2 048 llamadas al modelo, mientras
+que <strong>Meta-Attributions</strong> (NeurIPS 2026) extendió el
+análisis de interacciones a transformadores intermodales y
+multimodales.</p>
+<h3
+id="52-procesamiento-del-lenguaje-natural-nlp-y-grandes-modelos-de-lenguaje-llm"><strong>5.2.
+Procesamiento del lenguaje natural (NLP) y grandes modelos de lenguaje
+(LLM)</strong></h3>
+<p>En el procesamiento del lenguaje natural, los tokens individuales
+poseen significado propio, por lo que los métodos de atribución de
+características e interacciones jerárquicas (L2X — 2018; CD — 2018; ACD
+— 2019; HEDGE — 2020; SCD/SOC — 2020) conservaron un valor práctico
+mayor que los mapas de píxeles en visión. Sin embargo, el dominio de los
+LLM decodificadores autorregresivos con vocabularios de decenas y
+cientos de miles de tokens exigió pasar a las <strong>explicaciones
+contrastivas</strong> (por qué se eligió el token A y no el B — Jacovi
+et al., 2021; Yin &amp; Neubig, 2022; CELL — Luss et al., 2025) y
+escalar la atribución a secuencias generadas completas y documentos RAG
+(Inseq — Sarti et al., 2023; <strong>TextGenSHAP</strong> — Enouen et
+al., ACL 2024). Al mismo tiempo, la amplia difusión de explicaciones en
+lenguaje natural y cadenas de razonamiento (<em>Chain-of-Thought,
+CoT</em>) agudizó el problema de la <strong>fidelidad
+(<em>faithfulness</em>)</strong>: como subraya el artículo de posición
+de NeurIPS 2026 (<em>Chain-of-Thought Oversight Requires Separate
+Evidence for Faithfulness and Monitorability</em>), la observabilidad de
+los razonamientos en CoT y su fidelidad causal son propiedades distintas
+que requieren verificación empírica separada.</p>
+<h3 id="53-series-temporales-y-análisis-de-supervivencia"><strong>5.3.
+Series temporales y análisis de supervivencia</strong></h3>
+<p>En datos longitudinales y tareas de tiempo hasta el evento
+(<em>survival analysis</em>), el modelo aditivo clásico de Cox (1972)
+recibió extensiones neuronales y dispersas modernas (SurvNAM — 2021;
+CoxNAM — 2022; Van Ness &amp; Udell, KDD 2025), complementadas con
+arquitecturas aditivas para series multidimensionales (NATM — 2023;
+GATSM — 2024). Del lado de las explicaciones <em>post-hoc</em>, tras
+TimeSHAP (2021), SurvSHAP(t) (2023) y FDTempExplainer (2024), en
+2025–2026 se produjeron dos saltos cualitativos. En primer lugar,
+<strong>OrdShap</strong> (Hill et al., NeurIPS 2025), sobre la base de
+los valores teórico-de-juegos de Sánchez–Bergantiños, separó por primera
+vez la contribución del <em>valor</em> de una característica
+(<strong>OrdShap-VI</strong>) de la de su <em>posición</em> en la
+secuencia (<strong>OrdShap-PI</strong>), permitiendo, por ejemplo, al
+analizar trayectorias clínicas distinguir la importancia de la magnitud
+de un parámetro de laboratorio de la importancia del momento de su
+registro. Al mismo tiempo, los revisores señalan la enorme complejidad
+combinatoria de la formulación exacta
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>!</mi><mo>⋅</mo><msup><mn>2</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">d! \cdot 2^d</annotation></semantics></math>,
+que restringe su uso en secuencias largas) y la simplificación de la
+dependencia posicional en OrdShap-PI a un único coeficiente lineal de
+pendiente. En segundo lugar, <strong>SurvFD y SurvSHAP-IQ</strong>
+(Langbein, Baniecki, Fumagalli, Koenen, Wright &amp; Herbinger, ICML
+2026) demostraron que la no aditividad intrínseca de las funciones de
+riesgo y supervivencia limita por principio las explicaciones aditivas
+estándar, y construyeron una descomposición funcional de las
+interacciones de orden superior en componentes <em>dependientes del
+tiempo</em> e <em>independientes del tiempo</em>, demostrando su
+aplicabilidad en la predicción multimodal de supervivencia en cáncer de
+mama (histopatología y características clínicas).</p>
+<h3 id="54-redes-sobre-grafos-y-ciencias-naturales"><strong>5.4. Redes
+sobre grafos y ciencias naturales</strong></h3>
+<p>Para datos en grafo (moléculas, redes sociales y de sensores), el
+principio aditivo se materializó en la arquitectura
+<strong>GNAN</strong> (Bechler-Speicher et al., NeurIPS 2024) y en los
+modelos geoaditivos de kriging. En la vertiente de juegos cooperativos,
+tras GNNExplainer (2019), GStarX (2022, valor de Hamiache–Navarro), SAME
+(2023) y MAGE (2024, valor de Myerson–Taylor), el avance computacional
+decisivo lo aportó <strong>GraphSHAP-IQ</strong> (Muschalik, Fumagalli
+et al., ICLR 2025). Aprovechando el carácter acotado de los campos
+receptivos en las capas de paso de mensajes de las GNN, los autores
+demostraron que la mayoría de las interacciones de Möbius en redes sobre
+grafos poco profundas son idénticamente nulas, y que el número de
+interacciones no nulas está acotado por
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">n \cdot 2^{|N(\ell)|}</annotation></semantics></math>.
+Como resultado, para una molécula de 30 átomos el cálculo exacto de
+interacciones de cualquier orden requirió únicamente <strong>7
+693</strong> evaluaciones del modelo en lugar de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>30</mn></msup><mo>≈</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">2^{30} \approx 10^9</annotation></semantics></math>.
+Con independencia de la XAI, el lenguaje de las interacciones de orden
+superior (hipergrafos y complejos simpliciales) se ha afianzado con
+solidez en la física de sistemas complejos, las redes dinámicas, la
+epidemiología, la genética y las neurociencias.</p>
+<h2
+id="6-horizonte-20262027-composicionalidad-interpretabilidad-generativa-y-alineamiento-de-la-ia"><strong>6.
+Horizonte 2026–2027: composicionalidad, interpretabilidad generativa y
+alineamiento de la IA</strong></h2>
+<p>El desarrollo posterior del campo en 2026–2027 viene marcado por dos
+desafíos sistémicos que trascienden el aprendizaje supervisado clásico:
+el problema de la composicionalidad de los módulos interpretables y la
+transferencia de la interpretabilidad a los sistemas generativos y al
+aprendizaje por refuerzo.</p>
+<h3
+id="61-el-problema-de-la-composicionalidad-de-los-tres-pilares"><strong>6.1.
+El problema de la composicionalidad de los tres pilares</strong></h3>
+<p>La incapacidad para combinar de manera estable distintos paradigmas
+de interpretabilidad sigue siendo el principal obstáculo para ampliar el
+alcance de los modelos transparentes. Como confirman los teoremas de
+complejidad de 2025–2026, la combinación aditiva de árboles lógicos
+destruye la intuición, el ensamblaje de dos modelos lineales conduce a
+la intratabilidad computacional y la inclusión en un NAM de
+interacciones de orden incluso constante traslada las explicaciones
+formales a la clase de problemas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-difíciles.
+Un lugar especial ocupa el pilar conceptual, que actúa como una suerte
+de «pegamento composicional»: las construcciones secuenciales
+«<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">conceptos</mtext><mo>→</mo><mtext mathvariant="normal">lógica</mtext></mrow><annotation encoding="application/x-tex">\text{conceptos} \to \text{lógica}</annotation></semantics></math>»
+(modelos neurosimbólicos) y
+«<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">conceptos</mtext><mo>→</mo><mtext mathvariant="normal">aditividad</mtext></mrow><annotation encoding="application/x-tex">\text{conceptos} \to \text{aditividad}</annotation></semantics></math>»
+(CBM, GAM regionales y condicionales como RAM y CALM) conservan una
+transparencia controlable a condición de ejercer un control estricto de
+calidad sobre los conceptos intermedios. La creación de una teoría
+formal de los conceptos —apoyada en la teoría de la información y la
+compresibilidad algorítmica— sigue siendo uno de los problemas abiertos
+centrales en el horizonte de 2027.</p>
+<h3
+id="62-el-reverso-del-mapa-interpretabilidad-generativa-y-rlhf"><strong>6.2.
+«El reverso del mapa»: interpretabilidad generativa y RLHF</strong></h3>
+<p>Si la interpretabilidad tradicional de 2006–2024 se construyó para
+tareas discriminativas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math>,
+la expansión de la IA generativa y de los modelos de razonamiento exigió
+dominar <strong>«el reverso del mapa»</strong>, transfiriendo
+simétricamente los tres pilares al modelado generativo y al aprendizaje
+por refuerzo. En 2025–2027 ya se han consolidado tres clústeres estables
+en esta dirección. Desde los <strong>modelos aditivos basados en energía
+y circuitos probabilísticos</strong>, la estructura aditiva se traslada
+al modelado de densidades
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x) \propto \exp(-E(x))</annotation></semantics></math>:
+el trabajo de Enouen y Sugiyama (<em>TMLR</em>, abril de 2026) ofreció
+una descomposición completa del error de la divergencia KL con selección
+de interacciones de modos, lo que permite analizar la propia estructura
+de correlación de la distribución. Los esquemas lógicos en régimen
+generativo se generalizaron en <strong>circuitos probabilísticos
+(<em>Probabilistic Circuits</em>, PC)</strong> con inferencia tratable
+(escalado mediante matrices de Monarch — ICML 2025; PC geométricos y PC
+para series temporales irregulares — ICML/NeurIPS 2026), y en envíos
+tempranos hacia <strong>ICLR 2027</strong> se desarrollan <em>circuitos
+probabilísticos causales (CPC)</em> que permiten propagar correctamente
+intervenciones sobre conceptos a lo largo de un grafo causal. Desde los
+<strong>modelos conceptuales generativos</strong> surgieron enfoques
+<em>post-hoc</em> eficaces: <strong>CB-LLM</strong> (Sun et al., ICLR
+2025) integra una capa conceptual interpretable en modelos de lenguaje
+preentrenados (ofreciendo alta precisión en clasificación y
+controlabilidad de la generación, aunque los revisores señalan un
+deterioro apreciable de la perplejidad del modelo de lenguaje), mientras
+que <strong>CB-AE y Concept Controller</strong> (Kulkarni et al., CVPR
+2025; evolución hacia CVPR 2026 en <em>Concept Bottleneck Sparse
+Autoencoders</em>) convierten GAN y modelos de difusión
+<em>congelados</em> en interpretables sin etiquetado manual de imágenes
+reales, incrementando la controlabilidad mediante conceptos en una media
+de +31 % (GAN) y +28 % (modelos de difusión) respecto al enfoque previo
+CBGM, con una aceleración del entrenamiento de 4–15×. Por último, un
+banco de pruebas crítico de 2025–2026 han sido los <strong>modelos de
+recompensa interpretables en RLHF, DPO y GRPO</strong>. Dado que los
+modelos de recompensa escalares cerrados son vulnerables al sobreajuste
+a métricas proxy y a sesgos ocultos, se desarrollan activamente sus
+descomposiciones transparentes: la arquitectura <strong>SARM</strong>
+(Zhang, Shi et al., AAAI 2026) proyecta las activaciones ocultas del
+modelo de recompensa a través de un autocodificador disperso
+preentrenado (SAE) hacia un espacio monosemántico con una cabeza escalar
+aditiva, proporcionando atribución directa de la recompensa y adaptación
+ante desplazamientos de preferencias; <strong>SHAP-RM</strong> (abril de
+2026) traslada el aparato de SHAP a la evaluación de modelos de
+recompensa conversacionales; y los sistemas de rúbricas
+(<em>Auto-Rubric</em>, <em>Rubrics-as-Rewards</em>, 2025–2026)
+construyen recompensas aditivas ponderadas explícitas según criterios
+verificables de comportamiento, aunque la estaticidad de las rúbricas
+predefinidas frente a la deriva de preferencias sigue siendo una
+limitación abierta.</p>
+<h2
+id="7-síntesis-práctica-y-conclusiones-para-investigadores-e-ingenieros"><strong>7.
+Síntesis práctica y conclusiones para investigadores e
+ingenieros</strong></h2>
+<p>El balance de los veinte años 2006–2026 y la agenda de 2027
+configuran cinco reglas prácticas para el diseño y la auditoría de
+sistemas de aprendizaje automático:</p>
+<blockquote>
+<ol type="1">
+<li><strong>Utilice la dualidad entre SHAP y GAM como prueba diagnóstica
+integrada.</strong> La comprobación <em>GAM accuracy check</em>
+(InstaSHAP, 2025) permite evaluar de inmediato si basta una aproximación
+aditiva: si la brecha de precisión entre la caja negra y su proyección
+aditiva es grande, el SHAP estándar de primer orden oculta
+inevitablemente la lógica clave del modelo y exige pasar a índices de
+interacción (k-SII, Faith-SHAP, ProxySHAP).</li>
+<li><strong>No equipare las curvas GAM ni el SHAP marginal a
+conclusiones causales.</strong> Con características correlacionadas, las
+curvas «en bruto» de EBM/NAM son vulnerables a la concurvidad y a las
+variables supresoras; para una auditoría fiable conviene combinar
+arquitecturas purificadas (ANOVA-TPNN, PatternGAM), la descomposición
+DIP para separar sinergia y redundancia, y la exploración de conjuntos
+de Rashomon.</li>
+<li><strong>Tenga en cuenta la transición de fase de la complejidad al
+introducir interacciones.</strong> En tareas tabulares, las curvas 1D
+condicionales (CALM, 2026) y los modelos preentrenados (GAMformer, 2026)
+ofrecen un equilibrio más cómodo entre precisión y legibilidad que los
+mapas de calor sobrecargados de GA2M; sin embargo, en problemas que
+exigen <em>garantías formales demostrables</em>, debe recordarse que
+interacciones de orden incluso constante destruyen la resolubilidad
+polinómica de la verificación de explicaciones mínimas (NeurIPS
+2026).</li>
+<li><strong>Más allá de las tablas, emplee estimadores de interacciones
+conscientes de la estructura.</strong> En tareas multimodales, sobre
+grafos y secuenciales, las atribuciones de primer orden pierden
+precisión sistemáticamente (como ilustran con claridad las pruebas de
+FIxLIP y OrdShap); la escalabilidad práctica se logra explotando la
+geometría del modelo: localidad de los campos receptivos (GraphSHAP-IQ),
+proxies basados en árboles (ProxySHAP), base impar de Fourier (OddSHAP)
+o sustitutos tensoriales (TN-SHAP).</li>
+<li><strong>Separe la verosimilitud de las autoexplicaciones generativas
+de su fidelidad.</strong> En la era de los LLM y el RLHF, la auditoría
+fiable se desplaza de la lectura informal de las cadenas de razonamiento
+(CoT) hacia capas estructuralmente verificables: rúbricas aditivas y
+modelos de recompensa con SAE (SARM), circuitos probabilísticos causales
+y controladores conceptuales <em>post-hoc</em>.</li>
+</ol>
+</blockquote>
+<h2
+id="apéndice-c-matriz-de-soporte-de-los-métodos-de-interpretabilidad-interacciones-de-características-y-modelos-aditivos-en-basalt"><strong>Apéndice
+C: Matriz de soporte de los métodos de interpretabilidad, interacciones
+de características y modelos aditivos en
+<code>basalt</code></strong></h2>
+<p>Este apéndice compara los mecanismos de interpretabilidad, estimación
+de interacciones de características y modelos aditivos de la presente
+monografía (2006–2027) con el estado de <code>basalt</code>
+(<code>main</code>, <code>v0.16.0+</code>) a fecha de 7 de diciembre de
+2026. El estado «<strong>soportado</strong>» se asigna únicamente si el
+mecanismo es accesible a través de un comando CLI registrado, un
+indicador, una ruta REST, un objetivo <code>QuantizationTarget</code> o
+una herramienta MCP con pesos reales; las primitivas internas o la
+cobertura parcial se marcan como «<strong>parcial</strong>».</p>
+<p>La lista de verificación de estas filas para el libro de ejercicios
+de la tercera monografía se sigue en el issue <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> (además
+de los libros de ejercicios de la <a
+href="https://github.com/goodmai/basalt/blob/main/docs/es.html">Monografía
+1</a> en <a href="https://github.com/goodmai/basalt/issues/816">#816</a>
+y la <a
+href="https://github.com/goodmai/basalt/blob/main/docs/finetune/es.html">Monografía
+2</a> en <a
+href="https://github.com/goodmai/basalt/issues/1075">#1075</a>).</p>
+<h3
+id="1-explicabilidad-aditiva-shap-e-interacciones-de-orden-superior-20062026">1.
+Explicabilidad aditiva, SHAP e interacciones de orden superior
+(2006–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Método / mecanismo</th>
+<th>Sección (año)</th>
+<th>Estado en <code>basalt</code></th>
+<th>Dónde en <code>basalt</code> (símbolos, archivos, issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detección no paramétrica de interacciones y cribado
+(<code>RuleFit</code>, <code>Additive Groves</code>, Hierarchical LASSO,
+<code>iFOR</code>, <code>SIRI</code>)</td>
+<td>2.1 (2008–2017)</td>
+<td>aún no</td>
+<td>Las estadísticas de interacciones en conjuntos de árboles y el
+cribado de alta dimensión aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td><code>SHAP</code>, <code>KernelSHAP</code> y semántica de
+eliminación
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup></mrow><annotation encoding="application/x-tex">v^{\text{base}} / v^{\text{marg}} / v^{\text{cond}}</annotation></semantics></math>,
+<code>TreeSHAP</code>)</td>
+<td>2.1 (2017–2024)</td>
+<td>aún no</td>
+<td>La atribución de Shapley por mínimos cuadrados ponderados y la
+eliminación condicional/marginal de características para tablas y
+árboles aún no están implementadas (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Importancia global de características y valoración de datos
+(<code>LOCO</code>, <code>SAGE</code>, <code>SPVIM</code>,
+<code>Data SHAP</code>, <code>Beta Shapley</code>,
+<code>Data Banzhaf</code>)</td>
+<td>2.1 (2018–2025)</td>
+<td>aún no</td>
+<td>Los índices globales de importancia por varianza y la valoración de
+muestras de entrenamiento aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Índices de interacción de Shapley y Banzhaf (Möbius,
+<code>SII</code>, <code>STII</code>, <code>Faith-SHAP</code>,
+<code>k-SII</code>, <code>Archipelago</code>, <code>BII</code>,
+<code>shapiq</code>)</td>
+<td>2.2 (2020–2025)</td>
+<td>aún no</td>
+<td>Los índices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-aditivos
+agnósticos al modelo de interacciones de orden superior aún no están
+implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Estimadores amortizados y diagnósticos (<code>FastSHAP</code>,
+<code>KernelSHAP-IQ</code>, <code>InstaSHAP</code> + GAM check)</td>
+<td>2.3 (2022–2025)</td>
+<td>aún no</td>
+<td>Los explicadores SHAP amortizados de una sola pasada y la
+verificación de brecha entre caja negra y GAM aún no están implementados
+(<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Regresión estructural y estimadores espectrales
+(<code>PolySHAP</code>, <code>OddSHAP</code>, <code>ProxySHAP</code> +
+MSR)</td>
+<td>2.3 (2026)</td>
+<td>aún no</td>
+<td>Los estimadores polinómicos, de Fourier impar para Shapley y proxies
+basados en árboles con <code>MSR</code> aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Redes tensoriales y meta-atribuciones (<code>TN-SHAP</code>,
+<code>The Metagame</code> / Meta-Attributions)</td>
+<td>2.3 (2025–2026)</td>
+<td>aún no</td>
+<td>Los sustitutos sobre redes tensoriales y la descomposición dirigida
+de atribuciones de 2.º orden aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="2-evolución-de-los-modelos-aditivos-splines-boosting-neuro-gam-y-fm-tabulares-20062026">2.
+Evolución de los modelos aditivos: splines, boosting, neuro-GAM y FM
+tabulares (2006–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Método / mecanismo</th>
+<th>Sección (año)</th>
+<th>Estado en <code>basalt</code></th>
+<th>Dónde en <code>basalt</code> (símbolos, archivos, issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAM dispersos con splines y núcleos (<code>mgcv</code>,
+<code>COSSO</code>, <code>SpAM</code>, <code>HDAM</code>)</td>
+<td>3.1 (2006–2012)</td>
+<td>aún no</td>
+<td>Los splines suavizadores multidimensionales y la selección no lineal
+de características en RKHS con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>
+aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>GAM con boosting (<code>GA2M</code> / <code>EBM</code> +
+<code>FAST</code>)</td>
+<td>3.1 (2012–2015)</td>
+<td>aún no</td>
+<td>El boosting cíclico de árboles por característica y la selección
+voraz de pares <code>FAST</code> aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>GAM neuronales y de orden superior (<code>SALSA</code>,
+<code>NIT</code>, <code>NAM</code>, <code>GAMI-Net</code>,
+<code>NODE-GA2M</code>, <code>NBM</code>, <code>HONAM</code>,
+<code>SIAN</code>, <code>OptFeature</code>)</td>
+<td>3.2 (2016–2024)</td>
+<td>aún no</td>
+<td>Los neuro-GAM tabulares (ExU/ReLU, bancos de bases, árboles
+diferenciables,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-interacciones
+de bajo rango) aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Estimación de incertidumbre y GAM distribucionales
+(<code>Additive GP</code>, <code>OAK</code>, <code>SKIM-FA</code>,
+<code>gamboostLSS</code>, <code>NAM-LSS</code>,
+<code>LA-NAM</code>)</td>
+<td>3.2 (2011–2024)</td>
+<td>aún no</td>
+<td>Los neuro-GAM bayesianos y los procesos gaussianos aditivos para
+heterocedasticidad aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Optimización directa y purificación ortogonal (<code>ORSF</code>,
+<code>ANOVA-TPNN</code>)</td>
+<td>3.3 (2025)</td>
+<td>aún no</td>
+<td>Los bosques de tocones de decisión sin boosting y las bases
+neuronales tensoriales con purificación de Hooker aún no están
+implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Modelos fundacionales tabulares para GAM (<code>GAMformer</code> /
+ICL GAM)</td>
+<td>3.3 (2024–2026)</td>
+<td>aún no</td>
+<td>El transformador de doble atención con estimación de curvas de forma
+discretizadas por intervalos en una sola pasada hacia adelante aún no
+está implementado (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Modelos condicionalmente aditivos y regionales (<code>RAM</code>,
+<code>CALM</code>, <code>Conditional GAM Trees</code>,
+<code>FlagGAM</code>)</td>
+<td>3.3 (2023–2026)</td>
+<td>aún no</td>
+<td>Las curvas 1D condicionales con conmutadores de umbral de
+interacciones aún no están implementadas (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="3-teoría-fanova-correlaciones-complejidad-computacional-y-causalidad-20232026">3.
+Teoría fANOVA, correlaciones, complejidad computacional y causalidad
+(2023–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Método / mecanismo</th>
+<th>Sección (año)</th>
+<th>Estado en <code>basalt</code></th>
+<th>Dónde en <code>basalt</code> (símbolos, archivos, issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fANOVA generalizado y desenredo de correlaciones (Sobol–Hoeffding,
+<code>c-fANOVA</code>, Stone–Hooker, <code>Amari-ANOVA</code>,
+<code>DIP</code>)</td>
+<td>4.1 (2022–2025)</td>
+<td>aún no</td>
+<td>La proyección variacional Amari-ANOVA y la escisión en
+<em>interaction surplus</em> / <em>cross-predictability</em> aún no
+están implementadas (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Corrección de supresores y conjuntos de Rashomon
+(<code>pureGAM</code>, <code>PatternGAM</code>, Diverse Representative
+Rashomon Sets)</td>
+<td>4.2 (2022–2026)</td>
+<td>aún no</td>
+<td>La corrección generativa de supresores y la aproximación de
+elipsoides de Rashomon para GAM aún no están implementadas (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Explicabilidad computacional formal (<code>CSR</code> /
+<code>MSR</code> / <code>MCR</code> / <code>CC</code> para GAM,
+conjuntos y NAM)</td>
+<td>4.3 (2025–2026)</td>
+<td>aún no</td>
+<td>Los certificados de explicaciones suficientes de cardinalidad mínima
+y contrastivas aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>SHAP causal y <code>do-Shapley</code> exacto (SCM, conjuntos
+irreducibles de intervenciones)</td>
+<td>4.4 (2020–2026)</td>
+<td>aún no</td>
+<td>La enumeración de conjuntos irreducibles en grafos causales
+estructurales para <code>do-Shapley</code> aún no está implementada (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-dominios-aplicados-más-allá-de-las-tablas-20182026">4.
+Dominios aplicados más allá de las tablas (2018–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Método / mecanismo</th>
+<th>Sección (año)</th>
+<th>Estado en <code>basalt</code></th>
+<th>Dónde en <code>basalt</code> (símbolos, archivos, issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visión: redes conceptuales, de prototipos y autoatributivas
+(<code>ProtoPNet</code>, <code>CBM</code>, <code>PIP-Net</code>,
+<code>CRAFT</code>, <code>QPM</code>/<code>CHiQPM</code>,
+<code>Sum-of-Parts</code> <code>SOP</code>)</td>
+<td>5.1 (2019–2025)</td>
+<td>aún no</td>
+<td>Los grupos regionalmente aditivos sobre parches y las cabezas
+conceptuales/de prototipos para ViT/CNN aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Codificadores multimodales: interacciones intermodales
+(<code>FIxLIP</code> 2nd-order Banzhaf, <code>ProxySHAP</code> en
+<code>SigLIP-2</code>)</td>
+<td>5.1 (2025–2026)</td>
+<td>aún no</td>
+<td>Los codificadores nativos SigLIP / SigLIP-2 funcionan (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2VisionEncoder.swift"><code>SigLIP2VisionEncoder.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/827">#827</a>), pero
+la atribución intermodal de interacciones parche–token aún no está
+implementada (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>LLM y NLP: atribución de tokens/secuencias, explicaciones
+contrastivas y fidelidad de CoT (<code>Inseq</code>,
+<code>TextGenSHAP</code>, <code>CELL</code>)</td>
+<td>5.2 (2018–2026)</td>
+<td>parcial</td>
+<td>Funciona la atribución directa contrastiva de logits (DLA) y el
+parcheo causal por capas de los residuos:
+<code>basalt xray causal</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>),
+MCP <code>causal_sweep</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+CausalSweep.swift"><code>MCPToolCatalog+CausalSweep.swift</code></a>),
+<code>trace_tokens</code> y <code>activation_contrast</code>;
+<code>TextGenSHAP</code> sobre secuencias completas y la auditoría
+formal de fidelidad de CoT aún no están implementados.</td>
+</tr>
+<tr>
+<td>Series temporales y análisis de supervivencia (<code>SurvNAM</code>,
+<code>CoxNAM</code>, <code>NATM</code>, <code>GATSM</code>,
+<code>OrdShap</code>, <code>SurvFD</code>,
+<code>SurvSHAP-IQ</code>)</td>
+<td>5.3 (2021–2026)</td>
+<td>aún no</td>
+<td>Las descomposiciones de posición-valor
+(<code>OrdShap-VI</code>/<code>PI</code>) y temporal-funcionales aún no
+están implementadas (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Redes sobre grafos y ciencias naturales (<code>GNAN</code>,
+<code>GraphSHAP-IQ</code>)</td>
+<td>5.4 (2024–2025)</td>
+<td>aún no</td>
+<td>Las redes aditivas sobre grafos y el conteo exacto de interacciones
+de Möbius en campos receptivos de GNN aún no están implementados (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="5-horizonte-20262027-interpretabilidad-generativa-y-alineamiento-de-la-ia-rlhf--dpo--grpo">5.
+Horizonte 2026–2027: interpretabilidad generativa y alineamiento de la
+IA (RLHF / DPO / GRPO)</h3>
+<table>
+<thead>
+<tr>
+<th>Método / mecanismo</th>
+<th>Sección (año)</th>
+<th>Estado en <code>basalt</code></th>
+<th>Dónde en <code>basalt</code> (símbolos, archivos, issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelos aditivos basados en energía y circuitos probabilísticos
+(<code>KL</code> mode decomposition, <code>PC</code>,
+<code>CPC</code>)</td>
+<td>6.2 (2025–2027)</td>
+<td>aún no</td>
+<td>Los circuitos probabilísticos tratables (causales) y la
+descomposición aditiva de la KL de densidades aún no están implementados
+(<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>Capas conceptuales generativas y controladores (<code>CB-LLM</code>,
+<code>CB-AE</code>, <code>Concept Controller</code>)</td>
+<td>6.2 (2025–2026)</td>
+<td>aún no</td>
+<td>El direccionamiento lineal/geodésico de activaciones está soportado
+(<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>,
+MCP <code>steer_search</code>), pero los cuellos de botella conceptuales
+y los controladores <code>CB-AE</code>/<code>CB-LLM</code> aún no están
+implementados.</td>
+</tr>
+<tr>
+<td><strong>SARM</strong> — Sparse Autoencoder Reward Models (SAE +
+cabeza aditiva de recompensa)</td>
+<td>6.2 (AAAI 2026)</td>
+<td>aún no</td>
+<td>La extracción oculta base (<code>ForwardHiddenExtractor</code>),
+<code>ScalarProjectionHead</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>)
+y <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/PPOTrainer.swift"><code>PPOTrainer.swift</code></a>
+ya funcionan; la integración de SAE Top-K/JumpReLU y de la cabeza
+monosemántica <code>SARM</code> está en estudio para próximas oleadas
+(<code>#1175</code>).</td>
+</tr>
+<tr>
+<td><strong>SHAP-RM</strong> — evaluación de modelos de recompensa
+conversacionales mediante SHAP</td>
+<td>6.2 (2026)</td>
+<td>aún no</td>
+<td>La infraestructura X-ray CLI/REST (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>)
+y <code>RewardHeadTrainer</code> funcionan; el estimador coalicional de
+Shapley y <code>Faith-SHAP</code> de 2.º orden por turnos/fragmentos
+para modelos de recompensa está en estudio para próximas oleadas
+(<code>#1175</code>).</td>
+</tr>
+<tr>
+<td><strong>Auto-Rubric / Rubrics-as-Rewards</strong> — criterios
+verificables aditivos ponderados en RLHF/GRPO</td>
+<td>6.2 (2025–2026)</td>
+<td>parcial</td>
+<td>En <code>basalt</code> ya funcionan las recompensas multicanal <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRRewardChannel</code></a>
+con normalización separada <code>GDPO</code> y verificadores integrados
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>;
+las rúbricas JSON declarativas con criterios ponderados y la
+recalibración adaptativa <code>Auto-Rubric</code> frente a la deriva de
+preferencias están en estudio para próximas oleadas
+(<code>#1175</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total: 28 filas — soportado: 0, parcial: 2, aún no:
+26.</strong></p>
+<h2 id="bibliografía"><strong>Bibliografía</strong></h2>
+<p>El índice bibliográfico incluye <strong>74 fuentes primarias</strong>
+(artículos científicos, revisiones sistemáticas, monografías y preprints
+de 2006–2027) en las que se apoya el texto de la revisión:</p>
+<blockquote>
+<ol type="1">
+<li>InstaSHAP: Interpretable Additive Models Explain Shapley Values — <a
+href="https://www.alphaxiv.org/abs/2502.14177"><span>https://www.alphaxiv.org/abs/2502.14177</span></a></li>
+<li>Unifying Feature-Based Explanations with Functional ANOVA and — <a
+href="https://raw.githubusercontent.com/mlresearch/v258/main/assets/fumagalli25a/fumagalli25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v258/main/assets/fumagalli25a/fumagalli25a.pdf</span></a></li>
+<li>[2504.10169] Challenges in interpretability of additive models -
+arXiv — <a
+href="https://arxiv.org/abs/2504.10169"><span>https://arxiv.org/abs/2504.10169</span></a></li>
+<li>Informative Post-Hoc Explanations Only Exist for Simple Functions —
+<a
+href="https://arxiv.org/abs/2508.11441"><span>https://arxiv.org/abs/2508.11441</span></a></li>
+<li>Additive Models Explained: A Computational Complexity Approach — <a
+href="https://www.alphaxiv.org/abs/2510.21292"><span>https://www.alphaxiv.org/abs/2510.21292</span></a></li>
+<li>Post-hoc Explanation Methods - Emergent Mind — <a
+href="https://www.emergentmind.com/topics/post-hoc-explanation-methods-83c711c4-cc2f-42a1-b8b7-98bea0dee8de"><span>https://www.emergentmind.com/topics/post-hoc-explanation-methods-83c711c4-cc2f-42a1-b8b7-98bea0dee8de</span></a></li>
+<li>Correcting misinterpretations of additive models — <a
+href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/31888563b194f9bb33ce1aebc7e1551c-Abstract-Conference.html"><span>https://proceedings.neurips.cc/paper_files/paper/2025/hash/31888563b194f9bb33ce1aebc7e1551c-Abstract-Conference.html</span></a></li>
+<li>Do Feature Interactions Break Explainability? Provable Explanations
+— <a
+href="https://openreview.net/pdf/623304d6e7ada261405229e9539d63d144884495.pdf"><span>https://openreview.net/pdf/623304d6e7ada261405229e9539d63d144884495.pdf</span></a></li>
+<li>GAMformer: Bridging Tabular Foundation Models and Interpretable — <a
+href="https://arxiv.org/html/2410.04560v2"><span>https://arxiv.org/html/2410.04560v2</span></a></li>
+<li>Interpretability-by-Design with Accurate Locally Additive Models and
+— <a
+href="https://arxiv.org/html/2602.16503v2"><span>https://arxiv.org/html/2602.16503v2</span></a></li>
+<li>An Odd Estimator for Shapley Values - GitHub — <a
+href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/fumagalli26a/fumagalli26a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v306/main/assets/fumagalli26a/fumagalli26a.pdf</span></a></li>
+<li>publications - Hubert Baniecki — <a
+href="https://hbaniecki.com/publications/"><span>https://hbaniecki.com/publications/</span></a></li>
+<li>Tractable Shapley Values and Interactions via Tensor Networks -
+arXiv — <a
+href="https://arxiv.org/html/2510.22138v1"><span>https://arxiv.org/html/2510.22138v1</span></a></li>
+<li>CAUSAL NEURAL PROBABILISTIC CIRCUITS - OpenReview — <a
+href="https://openreview.net/pdf/3f606d55271593e1bb5df31e29413cc49d6563aa.pdf"><span>https://openreview.net/pdf/3f606d55271593e1bb5df31e29413cc49d6563aa.pdf</span></a></li>
+<li>Fabian Fumagalli — <a
+href="https://fabianfumagalli.com/"><span>https://fabianfumagalli.com/</span></a></li>
+<li>Shahaf Bassan — <a
+href="https://bassanshahaf.github.io/"><span>https://bassanshahaf.github.io/</span></a></li>
+<li>ICML Poster What makes an Ensemble (Un) Interpretable? — <a
+href="https://icml.cc/virtual/2025/poster/44253"><span>https://icml.cc/virtual/2025/poster/44253</span></a></li>
+<li>shapiq: Shapley Interactions for Machine Learning - Semantic Scholar
+— <a
+href="https://www.semanticscholar.org/paper/shapiq%3A-Shapley-Interactions-for-Machine-Learning-Muschalik-Baniecki/d465dfc032ab0683515bc3a175be094fe16c6f2c"><span>https://www.semanticscholar.org/paper/shapiq%3A-Shapley-Interactions-for-Machine-Learning-Muschalik-Baniecki/d465dfc032ab0683515bc3a175be094fe16c6f2c</span></a></li>
+<li>shapiq: Shapley Interactions for Machine Learning — <a
+href="https://proceedings.neurips.cc/paper_files/paper/2024/file/eb3a9313405e2d4175a5a3cfcd49999b-Paper-Datasets_and_Benchmarks_Track.pdf"><span>https://proceedings.neurips.cc/paper_files/paper/2024/file/eb3a9313405e2d4175a5a3cfcd49999b-Paper-Datasets_and_Benchmarks_Track.pdf</span></a></li>
+<li>Explaining Similarity in Vision-Language Encoders with Weighted — <a
+href="https://arxiv.org/abs/2508.05430"><span>https://arxiv.org/abs/2508.05430</span></a></li>
+<li>[2410.01649] shapiq: Shapley Interactions for Machine Learning — <a
+href="https://arxiv.org/abs/2410.01649"><span>https://arxiv.org/abs/2410.01649</span></a></li>
+<li>shapiq · PyPI — <a
+href="https://pypi.org/project/shapiq/"><span>https://pypi.org/project/shapiq/</span></a></li>
+<li>POLYSHAP: EXTENDING KERNELSHAP WITH INTERACTION — <a
+href="https://proceedings.iclr.cc/paper_files/paper/2026/file/dc4db30d695c08219a6b904c39dd605a-Paper-Conference.pdf"><span>https://proceedings.iclr.cc/paper_files/paper/2026/file/dc4db30d695c08219a6b904c39dd605a-Paper-Conference.pdf</span></a></li>
+<li>KernelSHAP-IQ: Weighted Least Square Optimization for Shapley — <a
+href="https://proceedings.mlr.press/v235/fumagalli24a.html"><span>https://proceedings.mlr.press/v235/fumagalli24a.html</span></a></li>
+<li>PolySHAP: Extending KernelSHAP with Interaction-Informed ... - arXiv
+— <a
+href="https://arxiv.org/abs/2601.18608"><span>https://arxiv.org/abs/2601.18608</span></a></li>
+<li>An Odd Estimator for Shapley Values - arXiv — <a
+href="https://arxiv.org/html/2602.01399v1"><span>https://arxiv.org/html/2602.01399v1</span></a></li>
+<li>Proxy-Based Approximation of Shapley and Banzhaf Interactions — <a
+href="https://openreview.net/pdf/a5c9c8790c5ff33a2bcee0248c7ee4f7b683ae8f.pdf"><span>https://openreview.net/pdf/a5c9c8790c5ff33a2bcee0248c7ee4f7b683ae8f.pdf</span></a></li>
+<li>‪Farzaneh Heidari‬ - ‪Google Scholar‬ — <a
+href="https://scholar.google.fi/citations?user=YQcX-lwAAAAJ&amp;hl=ja"><span>https://scholar.google.fi/citations?user=YQcX-lwAAAAJ&amp;hl=ja</span></a></li>
+<li>Tractable Shapley Values and Interactions via Tensor Networks — <a
+href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/heidari26a/heidari26a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v300/main/assets/heidari26a/heidari26a.pdf</span></a></li>
+<li>The Metagame of Interpretability and Meta-Attributions - arXiv — <a
+href="https://arxiv.org/html/2605.06295v2"><span>https://arxiv.org/html/2605.06295v2</span></a></li>
+<li>Comparison of generalised additive models and neural networks in —
+<a
+href="https://arxiv.org/html/2510.24601v1"><span>https://arxiv.org/html/2510.24601v1</span></a></li>
+<li>Challenges in interpretability of additive models - arXiv — <a
+href="https://arxiv.org/html/2504.10169v1"><span>https://arxiv.org/html/2504.10169v1</span></a></li>
+<li>Generalized additive models via direct optimization of regularized —
+<a
+href="https://icml.cc/virtual/2025/poster/46531"><span>https://icml.cc/virtual/2025/poster/46531</span></a></li>
+<li>Generalized Additive Models via Direct Optimization of Regularized —
+<a
+href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/gabidolla25a/gabidolla25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v267/main/assets/gabidolla25a/gabidolla25a.pdf</span></a></li>
+<li>Tensor Product Neural Networks for Functional ANOVA Model - arXiv —
+<a
+href="https://arxiv.org/abs/2502.15215"><span>https://arxiv.org/abs/2502.15215</span></a></li>
+<li>GAMformer: In-Context Learning for Generalized Additive Models — <a
+href="https://www.researchgate.net/publication/384700265_GAMformer_In-Context_Learning_for_Generalized_Additive_Models"><span>https://www.researchgate.net/publication/384700265_GAMformer_In-Context_Learning_for_Generalized_Additive_Models</span></a></li>
+<li>MAKING MODELS TO IMPROVE AI ALIGNMENT - ICLR Proceedings — <a
+href="https://proceedings.iclr.cc/paper_files/paper/2026/file/529a539dd01a5a18184a960023932c4b-Supplemental-Conference.pdf"><span>https://proceedings.iclr.cc/paper_files/paper/2026/file/529a539dd01a5a18184a960023932c4b-Supplemental-Conference.pdf</span></a></li>
+<li>GAMI-Net: An Explainable Neural Network based on Generalized — <a
+href="https://www.researchgate.net/publication/353507531_GAMI-Net_An_Explainable_Neural_Network_based_on_Generalized_Additive_Models_with_Structured_Interactions"><span>https://www.researchgate.net/publication/353507531_GAMI-Net_An_Explainable_Neural_Network_based_on_Generalized_Additive_Models_with_Structured_Interactions</span></a></li>
+<li>Disentangling Interactions and Dependencies in Feature Attributions
+— <a
+href="https://proceedings.mlr.press/v258/konig25a.html"><span>https://proceedings.mlr.press/v258/konig25a.html</span></a></li>
+<li>Disentangling Interactions and Dependencies in Feature Attribution —
+<a
+href="https://raw.githubusercontent.com/mlresearch/v258/main/assets/konig25a/konig25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v258/main/assets/konig25a/konig25a.pdf</span></a></li>
+<li>arXiv:2410.23772v1 [cs.LG] 31 Oct 2024 — <a
+href="https://arxiv.org/pdf/2410.23772?"><span>https://arxiv.org/pdf/2410.23772</span>?</a></li>
+<li>Correcting misinterpretations of additive models - NIPS — <a
+href="https://papers.nips.cc/paper_files/paper/2025/file/31888563b194f9bb33ce1aebc7e1551c-Paper-Conference.pdf"><span>https://papers.nips.cc/paper_files/paper/2025/file/31888563b194f9bb33ce1aebc7e1551c-Paper-Conference.pdf</span></a></li>
+<li>[2303.16047] Exploring and Interacting with the Set of Good Sparse —
+<a
+href="https://arxiv.org/abs/2303.16047"><span>https://arxiv.org/abs/2303.16047</span></a></li>
+<li>(PDF) From Rashomon Theory to PRAXIS: Efficient Decision Tree — <a
+href="https://www.researchgate.net/publication/405682621_From_Rashomon_Theory_to_PRAXIS_Efficient_Decision_Tree_Rashomon_Sets"><span>https://www.researchgate.net/publication/405682621_From_Rashomon_Theory_to_PRAXIS_Efficient_Decision_Tree_Rashomon_Sets</span></a></li>
+<li>Publications - Chudi Zhong — <a
+href="https://chudizhong.github.io/research.html"><span>https://chudizhong.github.io/research.html</span></a></li>
+<li>Diverse Representative Rashomon Sets for Sparse Generalized — <a
+href="https://neurips.cc/virtual/2026/poster/149888"><span>https://neurips.cc/virtual/2026/poster/149888</span></a></li>
+<li>Chudi Zhong | OpenReview — <a
+href="https://openreview.net/profile?id=~Chudi_Zhong1"><span>https://openreview.net/profile?id=~Chudi_Zhong1</span></a></li>
+<li>What makes an Ensemble (Un) Interpretable? - arXiv — <a
+href="https://arxiv.org/html/2506.08216v1"><span>https://arxiv.org/html/2506.08216v1</span></a></li>
+<li>(PDF) Provably Explaining Neural Additive Models - ResearchGate — <a
+href="https://www.researchgate.net/publication/400971241_Provably_Explaining_Neural_Additive_Models"><span>https://www.researchgate.net/publication/400971241_Provably_Explaining_Neural_Additive_Models</span></a></li>
+<li>ICML Poster Exactly Computing do-Shapley Values — <a
+href="https://icml.cc/virtual/2026/poster/64239"><span>https://icml.cc/virtual/2026/poster/64239</span></a></li>
+<li>Exactly Computing do-Shapley Values - OpenReview — [<a
+href="https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1)](https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1))">https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1)](https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1))</a></li>
+<li>(PDF) Exactly Computing do-Shapley Values - ResearchGate — <a
+href="https://www.researchgate.net/publication/400603129_Exactly_Computing_do-Shapley_Values"><span>https://www.researchgate.net/publication/400603129_Exactly_Computing_do-Shapley_Values</span></a></li>
+<li>Sum-of-Parts: Self-Attributing Neural Networks with End-to-End — <a
+href="https://atlas.scime.ai/paper/48715/sum-of-parts-self-attributing-neural-networks-with-end-to-end-learning-of"><span>https://atlas.scime.ai/paper/48715/sum-of-parts-self-attributing-neural-networks-with-end-to-end-learning-of</span></a></li>
+<li>Explaining Similarity in Vision–Language Encoders with Weighted — <a
+href="https://arxiv.org/html/2508.05430v1"><span>https://arxiv.org/html/2508.05430v1</span></a></li>
+<li>Chain-of-Thought Oversight Requires Separate Evidence for ... -
+arXiv — <a
+href="https://arxiv.org/abs/2611.01620"><span>https://arxiv.org/abs/2611.01620</span></a></li>
+<li>OrdShap: Feature Position Importance for Sequential Black-Box — <a
+href="https://neurips.cc/virtual/2025/poster/116483"><span>https://neurips.cc/virtual/2025/poster/116483</span></a></li>
+<li>Functional Decomposition and Shapley Interactions for Interpreting —
+<a
+href="https://www.researchgate.net/publication/400930363_Functional_Decomposition_and_Shapley_Interactions_for_Interpreting_Survival_Models"><span>https://www.researchgate.net/publication/400930363_Functional_Decomposition_and_Shapley_Interactions_for_Interpreting_Survival_Models</span></a></li>
+<li>Exact Computation of Any-Order Shapley Interactions for Graph — <a
+href="https://maxmuschalik.com/assets/pdf/2025_ICLR_Poster_graphshapiq.pdf"><span>https://maxmuschalik.com/assets/pdf/2025_ICLR_Poster_graphshapiq.pdf</span></a></li>
+<li>[Literature Review] Exact Computation of Any-Order Shapley — <a
+href="https://www.themoonlight.io/en/review/exact-computation-of-any-order-shapley-interactions-for-graph-neural-networks"><span>https://www.themoonlight.io/en/review/exact-computation-of-any-order-shapley-interactions-for-graph-neural-networks</span></a></li>
+<li>Accepted Papers - Transactions on Machine Learning Research — <a
+href="https://jmlr.org/tmlr/papers/"><span>https://jmlr.org/tmlr/papers/</span></a></li>
+<li>News | Sugiyama Lab, NII — <a
+href="https://mahito.nii.ac.jp/news/"><span>https://mahito.nii.ac.jp/news/</span></a></li>
+<li>ICML 2026 Papers — <a
+href="https://icml.cc/virtual/2026/papers.html"><span>https://icml.cc/virtual/2026/papers.html</span></a></li>
+<li>Research | Benjie Wang — <a
+href="https://www.benjiewang.com/research/"><span>https://www.benjiewang.com/research/</span></a></li>
+<li>NeurIPS 2026 Papers — <a
+href="https://neurips.cc/virtual/2026/papers.html"><span>https://neurips.cc/virtual/2026/papers.html</span></a></li>
+<li>(PDF) Concept Bottleneck Large Language Models - ResearchGate — <a
+href="https://www.researchgate.net/publication/398852135_Concept_Bottleneck_Large_Language_Models"><span>https://www.researchgate.net/publication/398852135_Concept_Bottleneck_Large_Language_Models</span></a></li>
+<li>Concept Bottleneck Large Language Models - OpenReview — <a
+href="https://openreview.net/forum?id=RC5FPYVQaH"><span>https://openreview.net/forum?id=RC5FPYVQaH</span></a></li>
+<li>Interpretable Generative Models through Post-hoc Concept — <a
+href="https://lilywenglab.github.io/posthoc-generative-cbm/"><span>https://lilywenglab.github.io/posthoc-generative-cbm/</span></a></li>
+<li>Trustworthy-ML-Lab/posthoc-generative-cbm: [CVPR 2025] Concept — <a
+href="https://github.com/Trustworthy-ML-Lab/posthoc-generative-cbm"><span>https://github.com/Trustworthy-ML-Lab/posthoc-generative-cbm</span></a></li>
+<li>Akshay R. Kulkarni | OpenReview — <a
+href="https://openreview.net/profile?id=~Akshay_R._Kulkarni1"><span>https://openreview.net/profile?id=~Akshay_R._Kulkarni1</span></a></li>
+<li>A Multi-Agent Framework for Interpretable and Configurable Alignment
+— <a
+href="https://openreview.net/pdf?id=zzoOdhywvk"><span>https://openreview.net/pdf?id=zzoOdhywvk</span></a></li>
+<li>Interpretable Reward Model via Sparse Autoencoder | Request PDF — <a
+href="https://www.researchgate.net/publication/402627255_Interpretable_Reward_Model_via_Sparse_Autoencoder"><span>https://www.researchgate.net/publication/402627255_Interpretable_Reward_Model_via_Sparse_Autoencoder</span></a></li>
+<li>Wei Shi | alphaXiv — <a
+href="https://www.alphaxiv.org/@wei-shi-2"><span>https://www.alphaxiv.org/@wei-shi-2</span></a></li>
+<li>SHAP-RM: Interpretable Reward Model Evaluation for Text — <a
+href="https://www.researchgate.net/publication/403357392_SHAP-RM_Interpretable_Reward_Model_Evaluation_for_Text_Generation_Quality_Assessment_in_Role-Playing_Dialogue_Systems"><span>https://www.researchgate.net/publication/403357392_SHAP-RM_Interpretable_Reward_Model_Evaluation_for_Text_Generation_Quality_Assessment_in_Role-Playing_Dialogue_Systems</span></a></li>
+<li>Interpretable Rewards for Aligning Language Models - arXiv — <a
+href="https://arxiv.org/html/2609.33086v1"><span>https://arxiv.org/html/2609.33086v1</span></a></li>
+</ol>
+</blockquote>
+</body>
+</html>

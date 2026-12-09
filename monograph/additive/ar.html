@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ar" xml:lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>مراجعة تحليلية: القابلية للتفسير في التعلّم الآلي عبر تفاعلات السمات والنماذج الجمعية (2006–2027)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../monograph.css" />
+</head>
+<body>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<header id="title-block-header">
+<h1 class="title">مراجعة تحليلية: القابلية للتفسير في التعلّم الآلي عبر
+تفاعلات السمات والنماذج الجمعية (2006–2027)</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#1-خريطة-القابلية-للتفسير-وموقع-الركيزة-الجمعية"
+id="toc-1-خريطة-القابلية-للتفسير-وموقع-الركيزة-الجمعية"><strong>1. خريطة
+القابلية للتفسير وموقع الركيزة الجمعية</strong></a></li>
+<li><a href="#2-تطوّر-القابلية-للشرح-الجمعية-وتفاعلات-السمات-20062026"
+id="toc-2-تطوّر-القابلية-للشرح-الجمعية-وتفاعلات-السمات-20062026"><strong>2.
+تطوّر القابلية للشرح الجمعية وتفاعلات السمات
+(2006–2026)</strong></a></li>
+<li><a
+href="#3-تطوّر-النماذج-الجمعية-من-الشرائح-المتناثرة-إلى-الشبكات-العصبية-والنماذج-التأسيسية-20062026"
+id="toc-3-تطوّر-النماذج-الجمعية-من-الشرائح-المتناثرة-إلى-الشبكات-العصبية-والنماذج-التأسيسية-20062026"><strong>3.
+تطوّر النماذج الجمعية: من الشرائح المتناثرة إلى الشبكات العصبية والنماذج
+التأسيسية (2006–2026)</strong></a></li>
+<li><a href="#4-التقارب-النظري-وأزمة-القابلية-للتفسير-الساذجة-20232026"
+id="toc-4-التقارب-النظري-وأزمة-القابلية-للتفسير-الساذجة-20232026"><strong>4.
+التقارب النظري وأزمة القابلية للتفسير الساذجة
+(2023–2026)</strong></a></li>
+<li><a href="#5-المجالات-التطبيقية-ما-وراء-البيانات-الجدولية-20182026"
+id="toc-5-المجالات-التطبيقية-ما-وراء-البيانات-الجدولية-20182026"><strong>5.
+المجالات التطبيقية: ما وراء البيانات الجدولية
+(2018–2026)</strong></a></li>
+<li><a
+href="#6-أفق-20262027-التركيبية-والقابلية-للتفسير-التوليدية-ومواءمة-الذكاء-الاصطناعي"
+id="toc-6-أفق-20262027-التركيبية-والقابلية-للتفسير-التوليدية-ومواءمة-الذكاء-الاصطناعي"><strong>6.
+أفق 2026–2027: التركيبية، والقابلية للتفسير التوليدية، ومواءمة الذكاء
+الاصطناعي</strong></a></li>
+<li><a href="#7-التركيب-العملي-وخلاصات-للباحثين-والمهندسين"
+id="toc-7-التركيب-العملي-وخلاصات-للباحثين-والمهندسين"><strong>7. التركيب
+العملي وخلاصات للباحثين والمهندسين</strong></a></li>
+<li><a
+href="#الملحق-c-مصفوفة-دعم-أساليب-القابلية-للتفسير-وتفاعلات-السمات-والنماذج-الجمعية-في-basalt"
+id="toc-الملحق-c-مصفوفة-دعم-أساليب-القابلية-للتفسير-وتفاعلات-السمات-والنماذج-الجمعية-في-basalt"><strong>الملحق
+C: مصفوفة دعم أساليب القابلية للتفسير وتفاعلات السمات والنماذج الجمعية
+في <code>basalt</code></strong></a></li>
+<li><a href="#المراجع"
+id="toc-المراجع"><strong>المراجع</strong></a></li>
+</ul>
+</nav>
+<p><strong>المؤلف:</strong> Aleksei Boklag · <strong>الترخيص:</strong>
+النص <a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY
+4.0</a> · نُشر في <a href="https://github.com/goodmai/basalt">basalt</a>
+بتاريخ 7 ديسمبر 2026 · الجزء الثالث (سلسلة مع <a
+href="https://github.com/goodmai/basalt/blob/main/docs/ar.html">المونوغراف
+1</a> و<a
+href="https://github.com/goodmai/basalt/blob/main/docs/finetune/ar.html">المونوغراف
+2</a>) · كتاب التمارين: issue <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> · تُرجم من
+الأصل الروسي بمساعدة الذكاء الاصطناعي، و<a href="ru.html">النسخة
+الروسية</a> هي المرجع المعتمد. · اللغات: <a href="ru.html">Русский</a> ·
+<a href="en.html">English</a> · <a href="fr.html">Français</a> · <a
+href="es.html">Español</a> · <a href="zh.html">中文</a> ·
+<strong>العربية</strong></p>
+<p>خلال الفترة من 2006 إلى 2027، قطع مجال التعلّم الآلي القابل للتفسير
+شوطًا طويلًا من الاستدلالات الإرشادية المتفرقة إلى نظرية رياضية موحَّدة تجمع
+بين تقليدين كانا منفصلين سابقًا: <em>القابلية للشرح البعدي</em>
+(<em>post-hoc</em> XAI)، التي نشأت من نظرية الألعاب التعاونية وتحليل
+الحساسية، و<em>النمذجة القابلة للتفسير داخليًا</em> (<em>glass-box</em>
+IML)، التي تعود جذورها إلى الإحصاء اللامعلمي والنماذج الجمعية المعمَّمة
+(GAM). فإذا كان هذان المساران قد تطوّرا بالتوازي في الفترة 2006–2015 —
+عبر الشرائح الملساء المتناثرة (<em>sparse splines</em>)، وتعزيز
+التفاعلات الثنائية (<em>boosting</em>)، والخوارزميات المبكرة لاكتشاف
+اللاجمعية — ثم شهدا نموًا متفجرًا في 2017–2022 حول إطار عمل SHAP والنماذج
+الجمعية العصبية (NAM)، فإنهما تبلورا بحلول 2023–2026 في ثنائية صارمة
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SHAP</mtext><mo>↔</mo><mtext mathvariant="normal">GAM</mtext></mrow><annotation encoding="application/x-tex">\text{SHAP} \leftrightarrow \text{GAM}</annotation></semantics></math>)
+قائمة على تحليل التباين الوظيفي المعمَّم (fANOVA). ويتمثّل التحوّل التحليلي
+الرئيس في السنوات الأخيرة (2025–2026) في التخلّي عن التصوّر الساذج حول
+«الشفافية غير المشروطة» لكلٍّ من التفسيرات البعدية والنماذج الجمعية نفسها.
+فقد وضعت النظرية المعاصرة حدودًا صارمة لكلا النهجين: فالتفسيرات البعدية
+المحلية المفيدة لا توجد رياضيًا إلا لفئات بسيطة بما فيه الكفاية من
+الدوال، كما أن الارتباطات غير الخطية بين السمات (<em>concurvity</em> —
+التلازم المنحني) والمتغيرات الكابتة (<em>suppressors</em>) تشوّه دلالة
+منحنيات الشكل في GAM، في حين أن إدخال تفاعلات حتى من رتبة ثابتة ينقل
+مسألة البحث عن التفسيرات الكافية دنيا الأركان القابلة للإثبات إلى فئة
+المسائل الصعبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-hard.
+واستجابةً لهذه القيود، تشكّلت في عامي 2025–2026 موجة جديدة من الحلول —
+بدءًا من النماذج التأسيسية الجدولية لـ GAM (GAMformer) والمعماريات
+الجمعية الشرطية (CALM)، وصولًا إلى مقدِّرات التفاعلات البديلة والطيفية
+(ProxySHAP وOddSHAP وTN-SHAP) ونقلها إلى الذكاء الاصطناعي التوليدي.
+وبحلول ديسمبر 2026، يعرض هذا الاستعراض بصورة وافية المنشورات المحكَّمة
+والمسودات البحثية للفترة 2006–2026 (بما في ذلك المراجعة التركيبية في
+<em>JMLR</em>، نوفمبر 2026، وكذلك وقائع ICLR وICML وNeurIPS 2026)، بينما
+يُمثَّل أفق عام 2027 بأعمال مبكرة لا تزال قيد التحكيم (ولا سيما لمؤتمر ICLR
+2027) وبرامج بحثية مفتوحة رئيسة.</p>
+<h2 id="1-خريطة-القابلية-للتفسير-وموقع-الركيزة-الجمعية"><strong>1. خريطة
+القابلية للتفسير وموقع الركيزة الجمعية</strong></h2>
+<p>في المصطلحات العلمية المعاصرة، يدلّ مصطلح «القابلية للتفسير»
+(<em>interpretability</em>) في آنٍ واحد على التخصّص المظلّي بأسره وعلى فئة
+ضيّقة من النماذج <em>الشفافة داخليًا</em> (<em>glass-box</em>)، المقابَلة
+<em>للتفسيرات البعدية</em> (<em>explainability</em> / <em>post-hoc</em>
+XAI) الخاصة بالصناديق السوداء. ولهذا التمييز أهمية عملية جوهرية: فكما
+أكّد النقد التأسيسي لـ C. Rudin (2019)، فإن التفسيرات البعدية التقريبية
+تتباين حتمًا مع النموذج الأصلي — وغالبًا ما تقع نسبة الـ 10% من الإخفاقات
+تحديدًا عند نقاط القرار الحرجة حيث تكون الحاجة إلى فهم منطق الخوارزمية
+أشدّ ما تكون. وعلاوةً على ذلك، يجب فصل القابلية للتفسير التقليدية عن
+التخصصات المجاورة وفقًا لطبيعة السؤال البحثي: تدرس <strong>نظرية التعلّم
+العميق</strong> <em>كيف</em> يتدرّب النموذج (من الانحدار التدرّجي إلى
+التعميم)؛ وتستقصي <strong>القابلية للتفسير الميكانيكية</strong>
+<em>كيف</em> تنفّذ الشبكة العصبية المدرَّبة الحسابات عبر الدوائر الداخلية
+والمشفِّرات التلقائية المتناثرة؛ وتجيب <strong>القابلية للتفسير
+التقليدية</strong> عن سؤال <em>لماذا</em> أصدر النموذج تنبؤًا محدَّدًا
+بدلالة السمات المدخلة؛ وأخيرًا، تتحقق <strong>القابلية للتفسير
+السببية</strong> ممّا إذا كان سلوك النموذج يصف العملية الحقيقية لتوليد
+البيانات (معضلة <em>true-to-the-model</em> في مقابل
+<em>true-to-the-data</em>). وخلافًا للتصنيفات المبكرة (مثل التقسيم إلى
+طرائق محلية وعالمية ومخصَّصة للنموذج لدى C. Molnar، 2019–2025)، ينظّم
+الاستعراض التركيبي لـ J. Enouen وY. Liu (<em>JMLR</em>، 2026) القابلية
+للتفسير الكلاسيكية حول <strong>ثلاث ركائز</strong>، يقع في أساس كلٍّ منها
+نموذج نموذجي شفاف داخليًا. تحدّد كل ركيزة أسلوبها الخاص في الاستدلال حول
+النموذج. تفكّك <strong>الركيزة الجمعية</strong> التنبؤ إلى مجموع إسهامات
+السمات الفردية وتفاعلاتها (من نماذج GAM أحادية البُعد إلى النماذج
+k-الجمعية)، وتشمل من جانب التحليل البعدي مخططات الاعتماد الجزئي (PDP
+وICE وALE) وطرائق الإسناد القائمة على حذف السمات (SHAP ومؤشرات
+التفاعلات). وتنمذج <strong>الركيزة المنطقية</strong> الاستدلال الخطوة
+تلو الأخرى عبر القوائم والأشجار والدوائر المنطقية البولينية للقرارات،
+وهو ما يقابله في XAI المجموعات الجزئية الكافية من المدخلات (SIS)
+والأسباب الضرورية والقواعد المحلية (Anchors وLIME). أمّا <strong>الركيزة
+المفاهيمية</strong> فتستند إلى الاستقراء بالتشابه وتجريد السمات — من
+طريقة أقرب k جيران (k-NN) إلى شبكات النماذج الأولية (ProtoPNet) ونماذج
+عنق الزجاجة المفاهيمي (CBM وTCAV). وقد أظهرت خبرة عقدين من الزمن أن
+الركيزة الجمعية تحديدًا هي التي بلغت أعلى درجات النضج، سواء من حيث الدقة
+على البيانات المهيكلة (الجدولية) أو من حيث صرامة جهازها الرياضي. وفي
+المقابل، فإن محاولات تهجينها آليًا مع الركيزة المنطقية (مثل دمج مئات
+الأشجار في غابة عشوائية) تدمّر شفافية النموذج على الفور تقريبًا.</p>
+<h2
+id="2-تطوّر-القابلية-للشرح-الجمعية-وتفاعلات-السمات-20062026"><strong>2.
+تطوّر القابلية للشرح الجمعية وتفاعلات السمات (2006–2026)</strong></h2>
+<h3
+id="21-من-الاكتشاف-اللامعلمي-للتفاعلات-إلى-توحيد-shap-20062020"><strong>2.1.
+من الاكتشاف اللامعلمي للتفاعلات إلى توحيد SHAP (2006–2020)</strong></h3>
+<p>افتُتحت المرحلة الحديثة لاكتشاف تفاعلات السمات في التعلّم الآلي في
+النصف الثاني من العقد الأول من الألفية، عندما تجاوز الباحثون حدود تحليل
+التباين الكلاسيكي (ANOVA لـ Fisher وTukey) نحو النماذج اللامعلمية. وبعد
+عملٍ مبكر حول استخلاص التفاعلات الثنائية في الشبكات العصبية الضحلة عبر
+المشتقات الجزئية المختلطة (Gevrey et al., 2006)، أحدثت ورقتان شبه
+متزامنتين نقطة تحوّل: Friedman وPopescu (2008، تجميعات القواعد
+<em>RuleFit</em> وإحصائية التفاعلات) وSorokina et al. (2008،
+<em>Additive Groves</em>)، اللتان بيّنتا كيفية قياس قوة تفاعلات سمتين أو
+أكثر في تجميعات الأشجار دون قيود معلمية صارمة. وفي إحصاء الأبعاد
+العالية، صاغ هذا المسارَ كلٌّ من مبدأ <em>الوراثة القوية</em> (<em>strong
+heredity</em>) في LASSO الهرمي (Bien et al., 2013) وخوارزميات فرز
+التفاعلات الثنائية للأبعاد فائقة الارتفاع (iFOR — Hao &amp; Zhang, 2014؛
+Lim &amp; Hastie, 2015؛ SIRI — Kong et al., 2017). وبالتوازي مع ذلك، كان
+متجه شابلي (Shapley, 1953) يتسلل من نظرية الألعاب التعاونية إلى التعلّم
+الآلي — أولًا في تحليل حساسية التباين (<em>Shapley effects</em>، Owen,
+2014؛ Owen &amp; Prieur, 2017) وخوارزميات الإسناد المبكرة للتنبؤات
+الفردية (Štrumbelj &amp; Kononenko, 2009–2014؛ Datta et al., 2016). وحقّق
+Lundberg وLee (2017) التوحيد الحاسم للمجال بتقديم <strong>SHAP</strong>
+بوصفه فئة موحّدة من التفسيرات الجمعية المحدَّدة بصورة وحيدة عبر مسلّمات
+الدقة المحلية والعدمية والاتساق، إلى جانب خوارزمية
+<strong>KernelSHAP</strong> المعتمدة على الصياغة التغايرية لـ Charnes et
+al. (1988) — أي المربّعات الصغرى الموزونة بنواة شابلي
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mtext mathvariant="normal">Sh</mtext></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>d</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">m^{\text{Sh}}(s) = \bigl[\binom{d}{s}\,s(d-s)\bigr]^{-1}</annotation></semantics></math>.
+وسرعان ما كشف الانتشار الواسع لـ SHAP بحلول عامي 2020–2021 عن انقسام
+منهجي عميق، نُظِّم في أعمال Sundararajan وNajmi (2020، <em>«The Many
+Shapley Values»</em>) وCovert et al. (2021، <em>«Explaining by
+Removing»</em>). إذ يعتمد متجه شابلي بصورة حرجة على كيفية تعريف الدالة
+المميِّزة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(S)</annotation></semantics></math>
+عند إزالة السمات خارج التحالف
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>:
+عبر تعويض قيمة مرجعية أساسية
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><annotation encoding="application/x-tex">v^{\text{base}}</annotation></semantics></math>)،
+أو أخذ المتوسط على التوزيع الهامشي
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><annotation encoding="application/x-tex">v^{\text{marg}}</annotation></semantics></math>)،
+أو على التوزيع الشرطي
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup><annotation encoding="application/x-tex">v^{\text{cond}}</annotation></semantics></math>).
+وقد واجهت محاولات تسمية SHAP الهامشي «تدخّليًا» (Janzing et al., 2020)
+نقدًا حادًا: فعند وجود سمات مترابطة، يستجوب أخذ المتوسط الهامشي النموذجَ
+<em>خارج متعدِّد طيات البيانات</em> (<em>off-manifold</em>)، مما يسبّب
+شوائب استيفاء خارجي (Hooker &amp; Mentch, 2019؛ Frye et al., 2021).
+والأكثر من ذلك، تبيّن أن الخوارزمية الشائعة <strong>TreeSHAP</strong>
+(Lundberg et al., 2018) من دون افتراض استقلال السمات تحسب كميةً خاصة
+بالنموذج لا تتطابق عمومًا لا مع SHAP الهامشي ولا مع الشرطي (Amoukou et
+al., 2022؛ Filom et al., 2024). وفي الأعوام نفسها، امتد جهاز شابلي إلى
+<strong>الأهمية العالمية للسمات</strong> — عبر صياغات ألعابية فوق
+التباين ودالة الخسارة ومقاييس الجودة (LOCO — Lei et al., 2018؛ SAGE —
+Covert et al., 2020؛ SPVIM — Williamson &amp; Feng, 2020) — وإلى
+<strong>تقييم قيمة بيانات التدريب</strong> (<em>Data SHAP</em> —
+Ghorbani &amp; Zou, 2019؛ Jia et al., 2019)، الذي تطوّر إلى SHAP التوزيعي
+(2020)، وأنصاف القيم مثل Beta Shapley (2022) وData Banzhaf (2023)، وصولًا
+إلى تقدير Data Shapley خلال دورة تدريب واحدة للنموذج (Wang et al., ICLR
+2025).</p>
+<h3
+id="22-من-الإسناد-الفردي-إلى-مؤشرات-التفاعلات-ذات-الرتب-العليا-20182025"><strong>2.2.
+من الإسناد الفردي إلى مؤشرات التفاعلات ذات الرتب العليا
+(2018–2025)</strong></h3>
+<p>بحلول نهاية العقد الثاني من الألفية، اتضح أن إسنادات الرتبة الأولى
+(SHAP وLIME) عاجزة عن التقاط التآزر وكبت السمات — مثل النفي في النصوص أو
+تركيب الأجزاء في الرؤية الحاسوبية. وبعد الطرائق المبكرة المعتمدة على
+المعمارية (NID — Tsang et al., 2018a؛ التفكيك السياقي Contextual
+Decomposition — Murdoch et al., 2018)، تركز التطوير على التوسيعات
+المستقلة عن النموذج لمؤشر تفاعلات شابلي (SII، Grabisch &amp; Roubens,
+1999). ويوفّر اللغة الرياضية الموحَّدة لها <strong>تحويل موبيوس</strong>
+(عوائد هارساني)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>T</mi><mo>⊆</mo><mi>S</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{v}(S) = \sum_{T \subseteq S} (-1)^{|S|-|T|} v(T)</annotation></semantics></math>،
+الذي بدلالته يوزّع متجه شابلي الكلاسيكي كل تآزر بالتساوي بين المشاركين
+فيه:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>i</mi><mtext mathvariant="normal">Sh</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi_i^{\text{Sh}}(v) = \sum_{S \ni i} \tilde{v}(S)/|S|</annotation></semantics></math>.
+وفي الفترة 2020–2023، اقتُرحت ثلاثة مؤشرات أكسيوماتيكية رئيسة للتفاعلات
+من الرتبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+تحقّق الكفاءة المعمَّمة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>k</mi></mrow></msub><msub><mi>ϕ</mi><mi>S</mi></msub><mo>=</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>∅</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{|S|\le k} \phi_S = v([d]) - v(\emptyset)</annotation></semantics></math>.
+يعمل <strong>Shapley–Taylor Interaction Index (STII)</strong>
+(Sundararajan et al., 2020) على غرار مفكوك تايلور، محتفظًا بإسهامات
+موبيوس الدقيقة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{v}(S)</annotation></semantics></math>
+لجميع المجموعات الجزئية ذات الرتبة الأصغر من
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+وموزّعًا باقي الرتب العليا على التفاعلات ذات الرتبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+تمامًا. ويعمّم <strong>Faithful Shapley Interaction Index (Faith-SHAP /
+FSII)</strong> (Tsai, Yeh &amp; Ravikumar, <em>JMLR</em> 2023) مباشرةً
+المسألة التغايرية لـ KernelSHAP، بإيجاد أفضل تقريب
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-جمعي
+لـ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(S)</annotation></semantics></math>
+في مقياس نواة شابلي. وأخيرًا، يتطابق <strong>k-Shapley Interaction Index
+(k-SII)</strong> (Bordt &amp; von Luxburg, AISTATS 2023) مع SII
+الكلاسيكي عند الرتبة القصوى
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+ويصحّح الرتب الدنيا تكراريًا باستخدام أعداد برنولي
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mrow><mi>k</mi><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow></msub><annotation encoding="application/x-tex">B_{k-|S|}</annotation></semantics></math>
+استيفاءً لمسلّمة الكفاءة. وبالتوازي مع ذلك، تطوّر الأسلوب المستقل عن
+النموذج <strong>Archipelago</strong> (Tsang et al., 2020b)، الذي يجمع
+بين المشتقات المتقطعة للإدراج والاستبعاد، وكذلك المؤشرات غير المشترطة
+بالكفاءة — وعلى رأسها <strong>مؤشر تفاعلات بانتساف (BII /
+Faith-Banzhaf)</strong>، حيث تُوزَن الإسهامات وفق
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1/2^{|S|-1}</annotation></semantics></math>،
+مما يمنح مرونةً أعلى ومتانةً تجاه انزياح التوزيع عند الحجب (Baniecki et
+al., NeurIPS 2025). وفي عام 2024، وحّدت المكتبة مفتوحة المصدر
+<strong>shapiq</strong> (Muschalik et al., NeurIPS 2024 Datasets &amp;
+Benchmarks) هذه المقاربات في معيار قياس موحّد ضمّ 20 مؤشرًا من نظرية
+الألعاب، و11 لعبة مجالية، و2,042 تهيئة محسوبة مسبقًا.</p>
+<h3
+id="23-الثورة-الخوارزمية-في-تقدير-شابلي-والتفاعلات-20242026"><strong>2.3.
+الثورة الخوارزمية في تقدير شابلي والتفاعلات (2024–2026)</strong></h3>
+<p>يتطلب الحساب الدقيق لمتجه شابلي ومؤشرات التفاعلات
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+استعلامًا من النموذج، مما يجعله متعذّرًا بالفعل عند
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">d &gt; 25</annotation></semantics></math>.
+وفي الفترة 2024–2026، انتقل المجال من مخططات مونت كارلو البسيطة
+(PermSHAP وSVARM) إلى <strong>الانحدار البنيوي، والنمذجة البديلة
+(<em>proxy modeling</em>)، والتفكيكات الطيفية</strong>. وافتتح هذه
+الموجة كلٌّ من <strong>KernelSHAP-IQ</strong> (Fumagalli et al., ICML
+2024)، الذي بنى صياغة المربّعات الصغرى الموزونة لـ SII،
+و<strong>InstaSHAP</strong> (Enouen &amp; Liu, ICLR 2025)، الذي أعاد
+تأويل إطفاء كلفة FastSHAP (Jethani et al., 2022) عبر تدريب نموذج جمعي مع
+الحجب وفق نواة شابلي. لا يكتفي InstaSHAP بحساب SHAP في تمريرة أمامية
+واحدة، بل يقدّم أيضًا اختبارًا تشخيصيًا عمليًا هو <em>GAM accuracy
+check</em>: إذ ينبّه الفارق الجوهري في الدقة بين الصندوق الأسود وإسقاطه
+الجمعي إلى أن تفسير SHAP من الرتبة الأولى يبسّط النموذج بإفراط. وفي عام
+2026، حقّق المسار الانحداري اختراقًا ثلاثيًا. أولًا، عمّم
+<strong>PolySHAP</strong> (Fumagalli, Witter &amp; Musco, ICLR 2026)
+خوارزمية KernelSHAP إلى انحدار متعدد الحدود بجبهة تفاعلات اختيارية
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>،
+وأثبت اتساق المقدِّر لأي
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>،
+وقدّم للمرة الأولى تفسيرًا رياضيًا صارمًا لكفاءة الاستدلال الشائع لـ
+<em>الاعتيان الزوجي (المتعاكس)</em> (<em>paired / antithetic
+sampling</em>) بإثبات تكافئه الرياضي مع PolySHAP من الرتبة الثانية. غير
+أن الأساس متعدد الحدود يصطدم بنموٍّ تربيعي في الكلفة الحسابية مع ازدياد
+البُعد
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.
+وقد تجاوزت طريقتان هذا الحاجز: استخدم <strong>An Odd Estimator /
+OddSHAP</strong> (Fumagalli et al., ICML 2026) تفكيك دالة اللعبة إلى
+جزأين زوجي
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>S</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(S)=f(S^c)</annotation></semantics></math>)
+وفردي
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>S</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(S)=-f(S^c)</annotation></semantics></math>)،
+مبيّنًا أن متجه شابلي يعتمد <em>حصرًا على المركّبة الفردية</em>، ومنتقلًا إلى
+الانحدار في أساس فورييه على المجموعات الجزئية الفردية فقط (مع إثبات ثبات
+الجبهة للرتبتين الفردية
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+و<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math>
+عند الاعتيان الزوجي). ومن جهته، جمع <strong>ProxySHAP</strong> (Thies,
+Baniecki, Witter, Hüllermeier, Muschalik &amp; Fumagalli, NeurIPS 2026)
+بين كفاءة العينة للنموذج البديل الشجري وخوارزمية متعددة الحدود للحساب
+الدقيق للتفاعلات التدخلية للأشجار (مزيلًا الاعتماد الأُسّي على العمق)، مع
+تصحيح موضعي للبواقي عبر <em>Maximum Sample Reuse</em> (MSR). وعلى 54
+مجموعة بيانات، تفوّق ProxySHAP على ProxySPEX وKernelSHAP-IQ، غالبًا برتب
+عددية في خطأ MSE النسبي، متوسعًا إلى آلاف السمات؛ ومع ذلك أظهر المؤلفون
+أن تصحيح MSR نفسه يكون أكثر فاعلية لتفاعلات الرتبتين الأولى والثانية في
+الألعاب الصغيرة والمتوسطة، لكنه يفقد ميزته عند الأبعاد العالية والرتب
+الأعلى. وبالتوازي مع المقدِّرات الانحدارية، ظهر اتجاهان بديلان. طبّق
+<strong>TN-SHAP</strong> (Heidari, Li &amp; Rabusseau, 2025–2026) بدائل
+قائمة على الشبكات التنسورية ذات التوسيع متعدد الخطي ومنتقيات قطرية،
+مختزلًا حساب جميع قيم شابلي الـ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+إلى
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2n^2</annotation></semantics></math>
+تمريرة أمامية مع حدّ خطأ مضبوط
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msubsup><mi>ϕ</mi><mi>i</mi><mi>g</mi></msubsup><mo>−</mo><msubsup><mi>ϕ</mi><mi>i</mi><mi>f</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>2</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">|\phi_i^g - \phi_i^f| \le 2\varepsilon</annotation></semantics></math>
+وتسريع بمقدار 25–1000× مقارنةً بـ KernelSHAP-IQ في مهام UCI. وعلى صعيد
+مفاهيمي مختلف، أتاحت <strong>الإسنادات الفوقية (The Metagame /
+Meta-Attributions)</strong> (Baniecki, Biecek &amp; Fumagalli, NeurIPS
+2026) تعميم تفاعلات الرتبة الثانية على <em>أي</em> طريقة إسناد من الرتبة
+الأولى (بما في ذلك الطرائق التدرّجية وآليات الانتباه): إذ يُعامَل الإسناد
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\phi_i</annotation></semantics></math>
+نفسه بوصفه لعبة تعاونية لبقية السمات، مما يولّد تفكيكًا موجَّهًا وكفؤًا هرميًا:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>φ</mi><mrow><mi>i</mi><mo>→</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msub><mi>φ</mi><mrow><mi>j</mi><mo>→</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_i(f, x) = \varphi_{i \to i} + \sum_{j \ne i} \varphi_{j \to i}</annotation></semantics></math>.</p>
+<h2
+id="3-تطوّر-النماذج-الجمعية-من-الشرائح-المتناثرة-إلى-الشبكات-العصبية-والنماذج-التأسيسية-20062026"><strong>3.
+تطوّر النماذج الجمعية: من الشرائح المتناثرة إلى الشبكات العصبية والنماذج
+التأسيسية (2006–2026)</strong></h2>
+<p>إذا كانت النماذج الجمعية المعمَّمة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>f</mi><mi>∅</mi></msub><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></msubsup><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(\mathbb{E}[Y \mid X]) = f_\emptyset + \sum_{j=1}^d f_j(x_j)</annotation></semantics></math>
+(Hastie &amp; Tibshirani, 1986, 1990) وSS-ANOVA (Gu &amp; Wahba,
+1991–2002) قد حُظيت في أواخر القرن العشرين بالتقدير أساسًا بوصفها وسيلة
+لتجاوز لعنة الأبعاد، فإن تطوّرها منذ منتصف العقد الأول من الألفية حَدّده
+الصراع من أجل الموازنة بين الدقة والشفافية.</p>
+<h3
+id="31-الإحصاء-المتناثر-عالي-الأبعاد-وانتصار-ebm-20062015"><strong>3.1.
+الإحصاء المتناثر عالي الأبعاد وانتصار EBM (2006–2015)</strong></h3>
+<p>في عام 2006، صدرت دراسة وحزمة <code>mgcv</code> لـ S. Wood، التي حوّلت
+شرائح التنعيم متعددة الأبعاد إلى أداة عملية مريحة، وبالتزامن معها قدّم
+Lin وZhang (2006) أسلوب <strong>COSSO</strong>، موسِّعَين فكرة التناثر
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>
+إلى نظم سوبوليف الوظيفية. وتلتها طرائق <strong>SpAM</strong> (Ravikumar
+et al., 2009) و<strong>HDAM</strong> (Meier et al., 2009) والمقدِّرات
+النواتية الدنيا-العظمى (Raskutti et al., 2012)، التي حلّت مسألة الانتقاء
+غير الخطي للسمات في نظام
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>.
+غير أن النهضة الحقيقية لنماذج GAM في التعلّم الآلي حقّقتها أعمال R.
+Caruana وY. Lou وJ. Gehrke وG. Hooker (2012–2015). فقد بيّنوا أن التعزيز
+الدوري للأشجار الضحلة (<em>round-robin</em>) مع إضافة التفاعلات الثنائية
+المنتقاة بواسطة الخوارزمية الشرهة FAST (<strong>GA2M</strong> وتنفيذها
+<strong>Explainable Boosting Machine, EBM</strong>) يضاهي في دقته
+الغابات العشوائية وتعزيز التدرّج، مع الحفاظ على الشفافية الكاملة
+للمنحنيات أحادية البُعد والسطوح ثنائية البُعد. وقد رسّخ تطبيق EBM في مهام
+الرعاية الصحية (التنبؤ بخطر الالتهاب الرئوي وإعادة الإدخال للمستشفى خلال
+30 يومًا — Caruana et al., 2015) مكانة GAM بوصفها المعيار المرجعي
+«للصندوق الزجاجي» في المجالات ذات الكلفة العالية للخطأ.</p>
+<h3
+id="32-الموجة-العصبية-وتفاعلات-الرتب-العليا-والتقارب-مع-fm-20162024"><strong>3.2.
+الموجة العصبية، وتفاعلات الرتب العليا، والتقارب مع FM
+(2016–2024)</strong></h3>
+<p>بعد عام 2016، انتقل التحدي الرئيس إلى توسيع نطاق GAM على العينات
+الضخمة وانتقاء تفاعلات الرتبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k \ge 3</annotation></semantics></math>
+— أي إلى نظام <strong>الأبعاد المتوسطة</strong> (<em>medium-dimensional
+statistics</em>)، حيث يكون عدد السمات معتدلًا
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≈</mo><mn>20</mn><mtext mathvariant="normal">–</mtext><mn>30</mn></mrow><annotation encoding="application/x-tex">d \approx 20\text{–}30</annotation></semantics></math>)،
+لكن عدد المجموعات الجزئية
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+يتجاوز حجم العينة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+برتب عددية. ومحاولات مبكرة — مثل <strong>SALSA</strong> النواتي
+(Kandasamy &amp; Yu, 2016)، الذي حسب النواة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-الجمعية
+خلال
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(k^2 d)</annotation></semantics></math>
+لكنه ظلّ مقيدًا بـ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^3)</annotation></semantics></math>
+في عدد الكائنات، و<strong>NIT</strong> (Tsang et al., 2018b)، الذي قيّد
+رتبة التفاعلات ببنية الطبقة الأولى للشبكة العصبية — مهّدت الطريق أمام
+<strong>Neural Additive Models (NAM)</strong> (Agarwal et al., 2021).
+استبدلت NAM الأشجار بشبكات عصبية فرعية فردية لكل سمة؛ ورغم أن المؤلفين
+أدخلوا تفعيلات أسّية ExU لمحاكاة القفزات الحادة (الدوال «المسنّنة»)، فإن
+ExU زعزعت استقرار التدريب بشدة، ما تطلّب تجميعات من ~100 شبكة، وأظهرت
+الدراسات اللاحقة أن ReLU القياسية أكثر موثوقيةً في الممارسة العملية
+(Bouchiat et al., 2024). وتلت NAM كوكبة كاملة من المعماريات التي رفعت
+القدرة التعبيرية والسرعة: <strong>GAMI-Net</strong> (Yang et al., 2021 —
+الانتقاء المرحلي للتفاعلات الثنائية مع الوراثة القوية)،
+و<strong>NODE-GAM / NODE-GA2M</strong> (Chang et al., 2022 — أشجار NODE
+التفاضلية مع بوابات السمات)، و<strong>NBM</strong> (Radenovic et al.,
+2022 — بنك مشترك من الأسس العصبية القابلة للتعلّم)،
+و<strong>ScalPol-AM</strong> (Dubey et al., 2022)،
+و<strong>HONAM</strong> (Kim et al., 2022/2025 — تنسورات منخفضة الرتبة
+ومتعددات حدود متماثلة من رتب عليا)، و<strong>SIAN</strong> (Enouen &amp;
+Liu, 2022 — انتقاء مرحلتين لتفاعلات الرتب العليا عبر تقريب القاطع
+لمصفوفة هسي والمشتقات العليا)، و<strong>G-SLAMIN</strong> (Ibrahim et
+al., 2023)، و<strong>AHOFM</strong> (Ruegamer, 2024). وبالتوازي تطوّر
+تقدير عدم اليقين في GAM عبر العمليات الغاوسية الجمعية (<strong>Additive
+GP</strong> — Duvenaud et al., 2011؛ <strong>OAK</strong> — Lu et al.,
+2022؛ <strong>SKIM-FA</strong> — Agrawal &amp; Broderick, 2023) والنماذج
+التوزيعية (<strong>gamboostLSS</strong> — Mayr et al., 2012؛
+<strong>NAM-LSS</strong> — Thielmann et al., 2024؛
+<strong>LA-NAM</strong> — Bouchiat et al., 2024). وشكّل توحيد GAM مع
+<strong>آلات التحليل العواملي</strong> (<em>Factorization Machines</em>,
+FM — Rendle, 2010؛ HOFM — Blondel et al., 2016) جسرًا بنيويًا مهمًا: فقد
+أظهر عمل <strong>OptFeature</strong> (Lyu et al., 2023) أن النماذج
+الجمعية تتولّى الانتقاء <em>خشن الحبيبات</em> للتفاعلات على مستوى الحقول
+(السمات)، في حين تنمذج FM التفاعلات <em>دقيقة الحبيبات</em> على مستوى
+قيم السمات الفئوية عالية الأبعاد.</p>
+<h3
+id="33-جيل-20252026-التحسين-المباشر-والأسس-الجدولية-والجمعية-الشرطية"><strong>3.3.
+جيل 2025–2026: التحسين المباشر، والأسس الجدولية، والجمعية
+الشرطية</strong></h3>
+<p>في عامي 2025–2026، ركّز تطوّر المعماريات الجمعية على معالجة نقاط الضعف
+المزمنة للجيل السابق — عدم استقرار منحنيات الشكل، والتكاليف الحسابية
+لإعادة التدريب، وفقدان الوضوح البصري عند إضافة التفاعلات. ففي عمل
+<strong>ORSF</strong> (<em>Optimized Regularized Stump Forests</em>,
+Gabidolla &amp; Carreira-Perpiñán, ICML 2025)، أمكن لأول مرة تدريب غابات
+جذوع القرار <em>من دون تغليف (bagging) أو تعزيز (boosting)</em> — عبر
+التحسين المتناوب الدقيق للعتبات وجميع الأوراق (القابل للاختزال إلى
+انحدار خطي) تحت عقوبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+شاملة على انقطاعات دوال الشكل، مما حقّق دقةً منافسةً أو متفوقةً بين 1D-GAM
+بعدد أقل من المعاملات. وفي <strong>ANOVA-TPNN</strong> (Park et al.,
+ICML 2025)، جرى وصل الأسس العصبية بجداءٍ تنسوري من نمط الشرائح مع التزام
+صارم بشرط التنقية المتعامدة لهوكر (Hooker, 2007)، مما رفع بصورة جوهرية
+استقرار المركّبات المقدَّرة عند تغيّر بيانات التدريب وتهيئة الأوزان. وفتح
+<strong>GAMformer</strong> (Mueller et al., 2024؛ النسخة المنقّحة في
+فبراير 2026) نموذجًا مغايرًا جذريًا، ناقلًا منطق النماذج التأسيسية الجدولية
+TabPFN (Hollmann et al., 2023) إلى فئة GAM. إذ يتدرّب محوّله ذو الـ 12
+طبقة والانتباه المزدوج المتتابع (أولًا عبر السمات، ثم عبر الكائنات، مما
+يضمن التكافؤ والاستقلال عن عدد الأعمدة) <em>حصرًا على جداول اصطناعية</em>
+ويقدّر دوال الشكل المقسَّمة إلى فئات على مجموعة بيانات جديدة في
+<strong>تمريرة أمامية واحدة</strong> (<em>in-context learning</em>) دون
+تحسين تكراري أو ضبط للمعاملات الفائقة. ووفقًا لبيانات المؤلفين، يبلغ
+GAMformer دقة أبرز نماذج GAM (مثل EBM)، وعند إضافة التأثيرات الثنائية
+البعدية يصل إلى مستوى XGBoost؛ وتُعوَّض تكاليف التدريب المسبق مقارنةً بإعادة
+تدريب EBM بعد نحو 7.7 مليون تمريرة أمامية. ومع ذلك، يشير محكّمون مستقلون
+إلى قيود مهمة: إذ تميل التوزيعات المسبقة الاصطناعية إلى إحداث تنعيم مفرط
+(مثلًا في الاعتماديات الخطية والعتبات الحادة)، وتقتصر المقارنات التجريبية
+على البيانات الحقيقية أساسًا على EBM. وأخيرًا، قدّمت النماذج الهجينة
+الجمعية الشرطية إجابةً جديدة لمشكلة التفاعلات. فقد أظهر استعراض منهجي
+للمقارنات التجريبية بين GAM والشبكات العصبية في المهام الجدولية (أكتوبر
+2025) أنه وفقًا لتقديرات مؤلفي الدراسات الأولية، تفوّقت الشبكات العصبية
+على GAM في 27% من مجموعات البيانات، وانتصرت GAM في 19%، وتكافأت النتائج
+في 9% — أي إن الفارق على الجداول معتدل، لكنه يتسع عند التفاعلات الواضحة.
+ومع ذلك، تبعثر GA2M الكلاسيكية أثر السمة الواحدة بين المنحنى الرئيس
+ومجموعة من الخرائط الحرارية ثنائية البُعد، مما يقوّض قابلية القراءة. وبناءً
+على أفكار النماذج الجمعية الإقليمية (RAM — Gkolemis et al., 2023)، يمثّل
+أسلوب <strong>CALM</strong> (NeurIPS 2026) التفاعلات عبر <em>عدة منحنيات
+أحادية البُعد</em> للسمة نفسها، يُنتقى بينها وفق شروط عتبية على المتغيرات
+المتفاعلة (مثل منحنيات يومية منفصلة لتأجير الدراجات لأيام العمل وعطلات
+نهاية الأسبوع). وتطوّر منطقًا هجينًا مماثلًا كلٌّ من <strong>Conditional GAM
+Trees</strong> (ICLR 2026) و<strong>FlagGAM</strong> (2026).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">النموذج / العائلة</th>
+<th style="text-align: left;">السنة</th>
+<th style="text-align: left;">الرتبة</th>
+<th style="text-align: left;">الجهاز الأساسي</th>
+<th style="text-align: left;">التناثر / التنقية</th>
+<th style="text-align: left;">الميزة الجوهرية والمفاضلة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>COSSO / SpAM</strong></td>
+<td style="text-align: left;">2006–2009</td>
+<td style="text-align: left;">1D</td>
+<td style="text-align: left;">RKHS / التنعيم النواتي</td>
+<td style="text-align: left;">نظم
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>/سوبوليف
+الوظيفية</td>
+<td style="text-align: left;">انتقاء السمات عند
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>؛
+لا ينمذج التفاعلات</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EBM / GA2M</strong></td>
+<td style="text-align: left;">2012–2015</td>
+<td style="text-align: left;">1D–2D</td>
+<td style="text-align: left;">التعزيز الدوري للأشجار</td>
+<td style="text-align: left;">انتقاء مرحلي للأزواج عبر FAST</td>
+<td style="text-align: left;">المعيار الصناعي على الجداول، منحنيات
+«مسنّنة»؛ حسّاس للتلازم المنحني</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SALSA</strong></td>
+<td style="text-align: left;">2016</td>
+<td style="text-align: left;">kD</td>
+<td style="text-align: left;">الآلات النواتية</td>
+<td style="text-align: left;">انتقاء الرتبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td style="text-align: left;">حساب النواة خلال
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(k^2 d)</annotation></semantics></math>؛
+لا يتوسع مع
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^3)</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NAM / GAMI-Net</strong></td>
+<td style="text-align: left;">2021</td>
+<td style="text-align: left;">1D / 2D</td>
+<td style="text-align: left;">شبكات عصبية فرعية (MLP/ExU)</td>
+<td style="text-align: left;">لا يوجد (NAM) / وراثة قوية (GAMI-Net)</td>
+<td style="text-align: left;">التفاضلية والعمل على GPU؛ ExU غير مستقر،
+وReLU مفرط النعومة</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NODE-GA2M / NBM</strong></td>
+<td style="text-align: left;">2022</td>
+<td style="text-align: left;">1D–2D / kD</td>
+<td style="text-align: left;">أشجار تفاضلية / بنك أسس</td>
+<td style="text-align: left;">البوابات الفورية (NODE)</td>
+<td style="text-align: left;">إنتاجية ودقة عاليتان على الجداول
+الكبيرة</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SIAN / HONAM</strong></td>
+<td style="text-align: left;">2022 (2025)</td>
+<td style="text-align: left;">3D+</td>
+<td style="text-align: left;">شبكات عصبية / أسس عصبية + متعددات
+حدود</td>
+<td style="text-align: left;">انتقاء بمرحلتين (SIAN) / أسلوب FM
+(HONAM)</td>
+<td style="text-align: left;">التقاط تفاعلات الرتب العليا؛ تراجع الوضوح
+البصري عند
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k \ge 3</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LA-NAM / NAM-LSS</strong></td>
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">1D–2D</td>
+<td style="text-align: left;">شبكات بايزية / توزيعات LSS</td>
+<td style="text-align: left;">انتقاء الأزواج بالمعلومات المتبادلة
+(LA-NAM)</td>
+<td style="text-align: left;">تقدير معاير لعدم اليقين وتغاير
+التباين</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ORSF</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">1D</td>
+<td style="text-align: left;">غابات جذوع القرار (تحسين مباشر)</td>
+<td style="text-align: left;">عقوبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+على انقطاعات المنحنيات</td>
+<td style="text-align: left;">أدق وأكثر إيجازًا من 1D-GAM الكلاسيكية دون
+تعزيز؛ تأثيرات 1D فقط</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ANOVA-TPNN</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">2D–3D+</td>
+<td style="text-align: left;">أسس عصبية تنسورية</td>
+<td style="text-align: left;">تنقية هوكر المدمجة</td>
+<td style="text-align: left;">استقرار عالٍ لدوال الشكل عند تغيير العينة
+والتهيئة</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PatternGAM /
+InstaSHAP</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">1D–kD</td>
+<td style="text-align: left;">GAM / NAM مع تصحيح</td>
+<td style="text-align: left;">بدائل توليدية / حجب شابلي</td>
+<td style="text-align: left;">كشف المتغيرات الكابتة (PatternGAM)
+والمواءمة مع SHAP (InstaSHAP)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAMformer</strong></td>
+<td style="text-align: left;">2024–2026</td>
+<td style="text-align: left;">1D (+2D)</td>
+<td style="text-align: left;">محوّل من 12 طبقة (ICL)</td>
+<td style="text-align: left;">تقسيم فئوي لامعلمي</td>
+<td style="text-align: left;">تقدير GAM في تمريرة واحدة بلا تدريب؛ خطر
+التنعيم من المسبقات الاصطناعية</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CALM</strong></td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">شرطية kD</td>
+<td style="text-align: left;">منحنيات 1D شرطية بعتبات</td>
+<td style="text-align: left;">شروط عتبية على التفاعلات</td>
+<td style="text-align: left;">يغلق 83% من الفجوة مع GA2M ويتفوق عليها في
+تبديلات 3D مع حفظ تدقيق 1D</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="4-التقارب-النظري-وأزمة-القابلية-للتفسير-الساذجة-20232026"><strong>4.
+التقارب النظري وأزمة القابلية للتفسير الساذجة (2023–2026)</strong></h2>
+<p>تمثّلت أهم حصيلة علمية للأعوام 2023–2026 في الانتقال من ابتكار
+استدلالات إرشادية جديدة إلى مراجعة رياضية صارمة لمفهوم القابلية للتفسير
+ذاته. وقد امتدت هذه المراجعة عبر أربعة خطوط مترابطة: تعميم تحليل التباين
+الوظيفي (ANOVA)، وتشخيص عدم قابلية التحديد الارتباطية، ومبرهنات حدود
+التفسيرات البعدية، والتحليل الصوري للتعقيد الحسابي.</p>
+<h3
+id="41-ثنائية-shapgam-وamari-anova-وفكّ-تشابك-الارتباطات-dip"><strong>4.1.
+ثنائية SHAP–GAM، وAmari-ANOVA، وفكّ تشابك الارتباطات (DIP)</strong></h3>
+<p>عند استقلال المتغيرات المدخلة، يوفّر تفكيك
+<strong>سوبول–هوفدينغ</strong> الكلاسيكي
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><msub><mover><mi>f</mi><mo accent="true">̃</mo></mover><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = \sum_{S \subseteq [d]} \tilde{f}_S(x_S)</annotation></semantics></math>
+في آنٍ واحد الإسنادَ المحلي (عبر المتطابقة المباشرة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>i</mi><mtext mathvariant="normal">SHAP</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msub><mover><mi>f</mi><mo accent="true">̃</mo></mover><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi_i^{\text{SHAP}}(x) = \sum_{S \ni i} \tilde{f}_S(x_S)/|S|</annotation></semantics></math>،
+Herren &amp; Hahn, 2022؛ Bordt &amp; von Luxburg, 2023) والتفكيكَ العالمي
+للتباين
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝕍</mi><mtext mathvariant="normal">ar</mtext><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mo>∑</mo><mi>S</mi></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathbb{V}\text{ar}[f] = \sum_S \sigma_S^2</annotation></semantics></math>.
+ومن الضروري هنا التمييز بدقة بين <em>قيمة شابلي للتباين</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sum_{S \ni i} \sigma_S^2 / |S|</annotation></semantics></math>
+(Owen, 2014) و<em>تباين قيمة شابلي</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{S \ni i} \sigma_S^2 / |S|^2</annotation></semantics></math>،
+اللذين لا يتطابقان حتى مع استقلال السمات. غير أن صيغة تفكيك التباين
+لسوبول تنهار على البيانات المترابطة. واستجابةً لذلك، تشكّلت ثلاثة مستويات
+من fANOVA المعمَّم. فعلى المستوى الأول يقع <strong>سوبول–هوفدينغ الشرطي
+(c-fANOVA)</strong> والتصنيف الموحَّد للألعاب وfANOVA (Fumagalli et al.,
+AISTATS 2025)، الذي يصنّف طرائق الإسناد وفق اختيار عامل الحذف ومؤشر نظرية
+الألعاب، ويرصد صراحةً تشوّه التباين بفعل الحدود التغايرية المتقاطعة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>L</mi><mo>∪</mo><msup><mi>L</mi><mo>′</mo></msup><mo>=</mo><mi>S</mi><mo>,</mo><mi>L</mi><mo>≠</mo><msup><mi>L</mi><mo>′</mo></msup></mrow></msub><mtext mathvariant="normal">Cov</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>L</mi></msub><mo>,</mo><msub><mi>f</mi><msup><mi>L</mi><mo>′</mo></msup></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{L \cup L&#39; = S, L \ne L&#39;} \text{Cov}(f_L, f_{L&#39;})</annotation></semantics></math>.
+والمستوى الثاني هو <strong>تفكيك ستون–هوكر</strong> (Stone, 1994؛
+Hooker, 2007؛ Chastaing et al., 2012–2015)، الذي يفرض تعامدًا هرميًا أقصى
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi mathvariant="script">ℳ</mi><mrow><mi>S</mi><mo>−</mo><mi>s</mi></mrow></msub><mo>∘</mo><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Hooker</mtext></msubsup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>S</mi><mo>−</mo><mi>s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[\mathcal{M}_{S-s} \circ f_S^{\text{Hooker}}](x_{S-s}) = 0</annotation></semantics></math>
+لجميع
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">s \in S</annotation></semantics></math>
+ويُدخل مؤشرات هوكر التغايرية. وأخيرًا، تشكّل على المستوى الثالث التفكيك
+التغايري <strong>Amari-ANOVA</strong> (قياسًا على الهندسة المعلوماتية لـ
+S. Amari، 2001؛ König, Günther &amp; von Luxburg, AISTATS 2025؛ Enouen
+&amp; Liu, ICLR 2025)، حيث يحدّد الإسقاط
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-الجمعي
+الأمثل في
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>
+نفسه مركّبات التفكيك:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Amari</mtext></msubsup><msub><mo stretchy="false" form="postfix">}</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow></munder><msub><mi mathvariant="double-struck">𝔼</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>k</mi></mrow></munder><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Amari</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi></mrow></munder><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\{f_S^{\text{Amari}}\}_{|S|=k} = \arg\min_{\{g_S\}} \mathbb{E}_X \left[ \left( f(X) - \sum_{|S|&lt;k} f_S^{\text{Amari}}(X_S) - \sum_{|S|=k} g_S(X_S) \right)^2 \right].</annotation></semantics></math></p>
+<p>وعلى هذا الأساس، طوّر König وGünther وvon Luxburg (AISTATS 2025)
+التفكيك الفريد <strong>DIP</strong> (<em>Disentangling Interactions and
+Dependencies</em>). وقد بيّن المؤلفون عبر مثال مضاد بسيط أن الدوال
+المميِّزة القياسية تعجز عن كشف تعاون السمات بموثوقية: إذ يمكن للإسهام
+الموجب للتفاعل والإسهام السالب للتكرار الارتباطي أن يلغي أحدهما الآخر
+تمامًا
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Psi(1, 2) = 0</annotation></semantics></math>).
+ويفصل DIP التأثير التعاوني بصورة وحيدة إلى <strong>فائض التفاعل</strong>
+غير السالب (<em>interaction surplus</em>، تباين المركّبة اللاجمعية
+الخالصة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mo>*</mo></msup><annotation encoding="application/x-tex">h^*</annotation></semantics></math>)،
+و<strong>التنبؤ المتبادل للتأثيرات الرئيسة</strong>
+(<em>cross-predictability</em>)، و<strong>التغاير المشترك للتأثيرات
+الرئيسة</strong> — ولا يتطلب تقدير DIP سوى تدريب نموذج جمعي معمَّم إضافي
+واحد فقط، بصرف النظر عن بُعد المسألة.</p>
+<h3
+id="42-الارتباطات-من-الشيطان-عدم-قابلية-التحديد-والمتغيرات-الكابتة-ومجموعات-راشومون"><strong>4.2.
+«الارتباطات من الشيطان»: عدم قابلية التحديد، والمتغيرات الكابتة،
+ومجموعات راشومون</strong></h3>
+<p>كما عبّر Rich Caruana بأسلوب موجز بليغ: <em>«عند دخولي بحث النماذج
+الجمعية، ظننتُ أن التفاعلات ستكون الجزء الأصعب، لكنني أدركتُ أن الارتباطات
+هي ما يأتي من الشيطان»</em>. وبحلول عام 2025، تراكم رصيد وازن من النقد
+يقيّد ادعاءات GAM بالموثوقية التلقائية في التطبيقات الحرجة. أولًا، تتسم
+منحنيات الشكل بحساسية شديدة تجاه طريقة التقدير: فالمقرِّبات اللامعلمية
+المختلفة (الشرائح، التعزيز، الشبكات العصبية) تعطي على البيانات نفسها
+دوال شكل متباينة جوهريًا، وقد تغيّر حتى إشارة تأثير السمات الحساسة (Chang
+et al., 2021)، كما أن تعزيز GAM يتبع مسارًا مُنظَّمًا ضمنيًا يقلّص تقديرات
+التأثيرات بصورة منهجية مقارنةً بالشرائح (Schulte &amp; Rügamer, AISTATS
+2025). وفي تحليل نقدي، نظّم Zhang وMartinelli وJohn (2025) مصادر عدم
+قابلية التحديد في النماذج الجمعية (بدءًا من قابلية رصد المجموع
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_1(x_1) + f_2(x_2)</annotation></semantics></math>
+فقط والتلازم المنحني غير الخطي) ودعوا إلى الحذر في الزعم بملاءمة GAM
+للأنظمة عالية السلامة. وعند ترابط السمات ينشأ تعارض جوهري بين
+<strong>المتانة</strong> (التي تقسم الوزن بالتساوي بين السمات المكرَّرة)
+و<strong>التناثر</strong> (الذي يمنح الوزن كلّه لسمة واحدة لتخفيف العبء
+المعرفي، كما في COGAM — Abdul et al., 2020). وقد برزت بوصفها حلولًا جزئية
+كلٌّ من خوارزميات <em>التنقية</em> (<em>purification</em> — Lengerich et
+al., 2020؛ pureGAM — Sun et al., 2022)، والغرامة المباشرة على ارتباط
+دوال الشكل (Siems et al., NeurIPS 2023)، والحجب وفق نواة شابلي
+(InstaSHAP, 2025). وتمثّل <strong>المتغيرات الكابتة (<em>suppressor
+variables</em>)</strong> تهديدًا مستقلًا: فقد أظهر عمل
+<strong>PatternGAM</strong> (Clark, Wilming, Haufe et al., NeurIPS 2025)
+أن GAM الكلاسيكي قد ينسب دوال شكل بارزةً لسمات يستخدمها النموذج لخفض خطأ
+التنبؤ بفضل ارتباطها بالضجيج، رغم أنها لا تحمل معلومات مستقلة عن المتغير
+الهدف
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>.
+وبالاعتماد على التصحيح التوليدي (Haufe et al., 2014)، أتاح PatternGAM
+على مجموعتي البيانات الحقيقيتين COMPAS وMIMIC-IV فصل الإشارة الهدف
+الحقيقية عن تأثيرات الكبت. ويتمثّل الرد المنهجي الآخر على تعدد النماذج
+متساوية الدقة في دراسة <strong>مجموعات راشومون (<em>Rashomon
+sets</em>)</strong>. فقد اقترح Zhong et al. (NeurIPS 2023) تقريب كامل
+مجموعة نماذج GAM المتناثرة شبه المثلى بأشكال إهليلجية لتمكين الاختيار
+التفاعلي للنموذج من قِبل الخبير. وفي عام 2026، تواصل هذا الاتجاه عبر
+أبحاث حول بناء مجموعات راشومون <em>متنوعة وممثِّلة</em> لنماذج GAM
+المتناثرة (Babbar, Li, Zhong &amp; Rudin, NeurIPS 2026) وتحليل
+<em>الطبيعة ذات الحدين</em> لتعدد النماذج من أجل ذكاء اصطناعي جدير
+بالثقة (Hsu, Chen, Zhong &amp; Semenova, ICML 2026 Spotlight).</p>
+<h3
+id="43-مبرهنات-الاستحالة-والتعقيد-الحسابي-للتفسيرات-20252026"><strong>4.3.
+مبرهنات الاستحالة والتعقيد الحسابي للتفسيرات (2025–2026)</strong></h3>
+<p>وُضعت أشدّ الحدود صرامةً للقابلية للتفسير في عامي 2025–2026 بأداة نظرية
+التعلّم الإحصائي ونظرية التعقيد الحسابي. ففي عمل Günther وSabados
+وBhattacharjee وBordt وvon Luxburg (أغسطس 2025، <em>«Informative
+Post-Hoc Explanations Only Exist for Simple Functions»</em>)، أُدخل معيار
+صارم <em>للإخبارية</em> (<em>informativeness</em>): إذ لا يكون التفسير
+البعدي مفيدًا إلا بقدر ما يقلّص تعقيد راديماخر لفضاء دوال القرار المسموح
+بها (مما يتيح التمييز بين النماذج داخل فئة الفرضيات). وأظهر التحليل
+الرياضي أن التفسيرات البعدية المحلية المفيدة لا توجد إلا للدوال البسيطة
+بنيويًا — أما بالنسبة للصناديق السوداء المعقدة، فهي تعجز عن استبعاد
+النماذج البديلة غير المتوافقة، مما يقيّد دورها في تدقيق الذكاء الاصطناعي
+عالي المخاطر وتنظيمه. وبالتوازي مع ذلك، نقلت سلسلة أعمال S. Bassan وG.
+Katz ومؤلفين مشاركين (2025–2026) مسألة شفافية GAM والتجميعات والتفاعلات
+إلى مستوى <strong>القابلية للتفسير الحسابية</strong> — أي قابلية الحلّ في
+زمن متعدد الحدود للاستعلامات الصورية للقابلية للشرح (الأسباب الكافية
+CSR/MSR، والتفسيرات التباينية MCR، وعدّ الأسباب CC، وSHAP). وتحطّم نتائجهم
+الأسطورة الثنائية القائلة بأن «النماذج الجمعية يسهل تفسيرها دائمًا،
+والتجميعات يصعب تفسيرها دائمًا». فعلى وجه التحديد، يعتمد تعقيد تفسير GAM
+بشدة على نوع نطاق الإدخال (المتصل في مقابل المتقطع)، كما يغدو تجميع مكوَّن
+من <em>نموذجين</em> خطيين فقط غير قابل للحلّ حسابيًا في جميع أنواع
+التفسيرات الأساسية (بينما يظلّ تجميع صغير من أشجار القرار قابلًا للمعالجة
+في زمن متعدد الحدود)، وأن إدخال تفاعلات إلى NAM حتى من رتبة
+<em>ثابتة</em> ينقل فورًا مسألة إيجاد التفسير الكافي الأدنى من حيث العدد
+القابل للإثبات من عدد لوغاريتمي من الاستعلامات إلى المصدِّق إلى مستوى
+صعوبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-hard،
+المطابق للشبكات العصبية العميقة الاختيارية.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">فئة النموذج وصياغة المسألة</th>
+<th style="text-align: left;">نوع التفسير / الاستعلام</th>
+<th style="text-align: left;">التعقيد الحسابي</th>
+<th style="text-align: left;">المصدر (السنة)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GAM ملساء (نطاق
+متصل)</strong></td>
+<td style="text-align: left;">التكرار العالمي للسمة</td>
+<td style="text-align: left;">زمن متعدد الحدود</td>
+<td style="text-align: left;">Bassan et al. (NeurIPS 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAM ملساء (نطاق
+متقطع)</strong></td>
+<td style="text-align: left;">التكرار العالمي للسمة</td>
+<td style="text-align: left;"><strong>coNP-complete</strong></td>
+<td style="text-align: left;">Bassan et al. (NeurIPS 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>تجميع من
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+نماذج خطية (ابتداءً من
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = 2</annotation></semantics></math>)</strong></td>
+<td style="text-align: left;">CSR / MCR / MSR / CC / SHAP</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">para-coNP</mtext><annotation encoding="application/x-tex">\text{para-coNP}</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">para-NP</mtext><annotation encoding="application/x-tex">\text{para-NP}</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">para-</mtext><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup></mrow><annotation encoding="application/x-tex">\text{para-}\Sigma_2^P</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">para-</mtext><mi>#</mi><mtext mathvariant="normal">P</mtext></mrow><annotation encoding="application/x-tex">\text{para-}\#\text{P}</annotation></semantics></math>-complete
+(أو hard)</strong></td>
+<td style="text-align: left;">Bassan et al. (ICML 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>تجميع صغير من أشجار
+القرار</strong></td>
+<td style="text-align: left;">استعلامات القابلية للشرح الأساسية</td>
+<td style="text-align: left;">قابل للمعالجة في زمن متعدد الحدود عند صغر
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td style="text-align: left;">Bassan et al. (ICML 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NAM جمعية خالصة (الرتبة
+1)</strong></td>
+<td style="text-align: left;">التفسير الكافي الأدنى عدديًا القابل
+للإثبات</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(\log n)</annotation></semantics></math>
+استعلامًا</strong> للمصدِّق (بعد المعالجة المسبقة للمركّبات)</td>
+<td style="text-align: left;">Bassan et al. (ICLR 2026)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Any-Order NAM (تفاعلات برتبة ثابتة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k = O(1)</annotation></semantics></math>)</strong></td>
+<td style="text-align: left;">التفسير الكافي الأدنى عدديًا القابل
+للإثبات</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-hard</strong>
+(مستوى الشبكات العصبية العامة)</td>
+<td style="text-align: left;">Refaeli, Bassan et al. (NeurIPS 2026)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-السببية-وحساب-do-shapley-الدقيق"><strong>4.4. السببية وحساب
+do-Shapley الدقيق</strong></h3>
+<p>نظرًا لأن الممارسين يميلون إلى التعامل مع منحنيات GAM وإسنادات SHAP
+بوصفها قضايا سببية، رغم أن النموذج التنبؤي
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{Y} = f_\theta(X)</annotation></semantics></math>
+لا يرمّز الرسم البياني السببي للعالم (Caruana, 2017؛ Enouen &amp; Liu,
+2026)، فقد تطوّر بنشاط منذ عام 2020 فرع من SHAP السببي استنادًا إلى مؤثّر
+<code>do</code> لـ Pearl (Heskes et al., 2020؛ Jung et al., 2022؛
+Biparva &amp; Materassi, 2024؛ Parafita et al., NeurIPS 2025). وظلّت عقدة
+الاختناق الرئيسة فيه هي الكلفة الأُسّية لتقييم جميع التدخلات الـ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+في النموذج السببي الهيكلي (SCM). وفي عمل <strong>Exactly Computing
+do-Shapley Values</strong> (Witter, Parafita, Muschalik, Fumagalli et
+al., ICML 2026)، أمكن التخفيف من هذا القيد بصورة جوهرية: إذ بالاعتماد
+على التكرار الطوبولوجي للتدخلات في رسم SCM، اختزل المؤلفون الحساب الدقيق
+لـ <code>do-Shapley</code> إلى تعداد <em>المجموعات غير القابلة
+للاختزال</em> المغلقة في زمن
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>e</mi><mo>+</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(r(d + e + T))</annotation></semantics></math>
+(خطيًّا بدلالة عددها
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>،
+الذي يكون في الرسوم المتناثرة العملية أصغر بأضعاف كثيرة من
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>)،
+كما أثبتوا أنه لتحديد <code>do-Shapley</code> لامعلميًا يكفي تحديد
+التأثيرات التدخلية لـ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+من التحالفات أحادية العنصر فقط، وليس لجميع المجموعات الجزئية.</p>
+<h2
+id="5-المجالات-التطبيقية-ما-وراء-البيانات-الجدولية-20182026"><strong>5.
+المجالات التطبيقية: ما وراء البيانات الجدولية (2018–2026)</strong></h2>
+<p>يصطدم نقل النماذج الجمعية وتفاعلات السمات إلى الوسائط غير المهيكلة
+والمترابطة بارتباط متطرّف للمدخلات «الخام» (البكسلات، والرموز، والعيّنات
+الزمنية). ومع ذلك، تشكّلت بحلول عامي 2025–2026 في كلٍّ من المجالات الرئيسة
+للتعلّم الآلي حلول متخصّصة تراعي الهندسة والبنية المحلية للبيانات.</p>
+<h3 id="51-الرؤية-الحاسوبية-cv-والنماذج-متعددة-الوسائط-vlm"><strong>5.1.
+الرؤية الحاسوبية (CV) والنماذج متعددة الوسائط (VLM)</strong></h3>
+<p>في الرؤية الحاسوبية، فقدت خرائط الأهمية التدرّجية (GradCAM وIntegrated
+Gradients) إلى حدّ كبير مكانتها بوصفها أداة تفسير موثوقة بعد اختبارات
+السلامة (<em>sanity checks</em>) لـ Adebayo et al. (2018) والتدقيق
+التجريبي الواسع لـ Zhang et al. (ACML 2025)، الذي أكّد أن خرائط الأهمية
+تميل إلى خلق وهمٍ زائف بالفهم. وتحوّل المسار الرئيس إلى <strong>المعماريات
+المفاهيمية والنماذج الأولية</strong> (ProtoPNet — 2019؛ CBM — 2020؛
+PIP-Net — 2023؛ CRAFT — 2023؛ QPM وCHiQPM الهرمي — Norrenbrock et al.,
+ICLR/NeurIPS 2025) وإلى <strong>الشبكات المجمَّعة ذاتية الإسناد</strong>.
+وعلى وجه الخصوص، يحوّل <strong>Sum-of-Parts (SOP)</strong> (You et al.,
+ICML 2025) أي نموذج تفاضلي إلى شبكة جمعية إقليمية فوق مجموعات من السمات
+قابلة للتعلّم دون وسوم (بميزانية ثابتة 20% من السمات لكل مجموعة، حتى 20
+مجموعة). وعلى معيار ImageNet-S (مع ViT)، خفّض SOP خطأ التصنيف إلى 0.267
+مقابل 0.306 لدى أفضل طريقة أساسية SHAP-F، ورفع IoU للتحديد المكاني إلى
+0.630 مقابل 0.511 (FG-F)؛ وعلى مجموعة CosmoGrid الكونية (مع CNN)، حسّن
+MSE إلى 0.025 (مقابل 0.028) والنقاء إلى 0.647 (مقابل 0.529) دون السماح
+بتسرّب الوسوم داخل المجموعات (دقة السبر 0.10% مقابل 13.40% لدى FG-F)؛ غير
+أن أفضلية SOP في المهمة النصية MultiRC (مع BERT) جاءت غير حاسمة (خطأ
+0.366 بمستوى RISE-F، وIoU يبلغ 0.176 مقابل 0.177 لدى LIME-F). أما في
+المشفِّرات متعددة الوسائط (CLIP وSigLIP-2) التي تحسب التشابه بين الصورة
+والنص، فإن الدالة التنبؤية ذاتها تتحدّد <em>بالتفاعلات عبر الوسائط</em>
+بين رقع الصورة ورموز النص. وقد صاغ إطار <strong>FIxLIP</strong>
+(Baniecki, Muschalik, Fumagalli, Hammer, Hüllermeier &amp; Biecek,
+NeurIPS 2025) المسألة عبر تفاعلات بانتساف الموزونة من الرتبة الثانية مع
+حجبٍ موزون بـ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+لتخفيف مشكلة الخروج عن التوزيع (<em>OOD</em>). وكشفت التجارب على MS COCO
+وImageNet-1k عن إخفاق منهجي لإسنادات الرتبة الأولى في المشاهد متعددة
+الكائنات، وأتاحت رصد إخفاقات خفية (مثل ربط CLIP للرمز النصي «doll» بجزء
+من الصورة يحوي كلمة «dollar» — حالة «إجابة صحيحة لأسباب خاطئة»). وفي عام
+2026، أتاح <strong>ProxySHAP</strong> (NeurIPS 2026) بناء تفسيرات
+SigLIP-2 في 2,048 استدعاءً للنموذج فقط، وعمّمت
+<strong>Meta-Attributions</strong> (NeurIPS 2026) تحليل التفاعلات على
+المحوّلات عبر الوسائط ومتعددة الوسائط.</p>
+<h3
+id="52-معالجة-اللغة-الطبيعية-nlp-والنماذج-اللغوية-الكبيرة-llm"><strong>5.2.
+معالجة اللغة الطبيعية (NLP) والنماذج اللغوية الكبيرة (LLM)</strong></h3>
+<p>في معالجة اللغة الطبيعية، تمتلك الرموز الفردية معنًى مستقلًا، ولذا
+حافظت طرائق إسناد السمات والتفاعلات الهرمية (L2X — 2018؛ CD — 2018؛ ACD
+— 2019؛ HEDGE — 2020؛ SCD/SOC — 2020) على قيمة عملية أكبر من خرائط
+البكسل في الرؤية. غير أن هيمنة نماذج LLM المفكِّكة الانحدارية الذاتية ذات
+المفردات التي تضم عشرات ومئات الآلاف من الرموز تطلّبت الانتقال إلى
+<strong>التفسيرات التباينية</strong> (لماذا اختير الرمز A لا B — Jacovi
+et al., 2021؛ Yin &amp; Neubig, 2022؛ CELL — Luss et al., 2025) وتوسيع
+نطاق الإسناد ليشمل تسلسلات مولَّدة بأكملها ووثائق RAG (Inseq — Sarti et
+al., 2023؛ <strong>TextGenSHAP</strong> — Enouen et al., ACL 2024).
+وبالتزامن، فاقم الانتشار الواسع للتفسيرات باللغة الطبيعية وسلاسل التفكير
+(<em>Chain-of-Thought, CoT</em>) مشكلة <strong>الأمانة
+(<em>faithfulness</em>)</strong>: فكما تؤكد الورقة الموقفية في NeurIPS
+2026 (<em>Chain-of-Thought Oversight Requires Separate Evidence for
+Faithfulness and Monitorability</em>)، فإن قابلية رصد الاستدلال في CoT
+وأمانته السببية خاصيتان مختلفتان تتطلبان تحققًا تجريبيًا منفصلًا.</p>
+<h3 id="53-السلاسل-الزمنية-وتحليل-البقاء"><strong>5.3. السلاسل الزمنية
+وتحليل البقاء</strong></h3>
+<p>في البيانات الطولية ومهام الزمن حتى الحدث (<em>survival
+analysis</em>)، نال نموذج كوكس الجمعي الكلاسيكي (1972) توسيعات عصبية
+ومتناثرة حديثة (SurvNAM — 2021؛ CoxNAM — 2022؛ Van Ness &amp; Udell, KDD
+2025)، واستُكمل بمعماريات جمعية للسلاسل متعددة الأبعاد (NATM — 2023؛
+GATSM — 2024). وعلى جانب التفسيرات البعدية، بعد TimeSHAP (2021)
+وSurvSHAP(t) (2023) وFDTempExplainer (2024)، حدث تحوّلان نوعيان في عامي
+2025–2026. أولًا، فصل <strong>OrdShap</strong> (Hill et al., NeurIPS
+2025) استنادًا إلى قيم Sánchez–Bergantiños من نظرية الألعاب لأول مرة بين
+إسهام <em>قيمة</em> السمة (<strong>OrdShap-VI</strong>) و<em>موضعها</em>
+في التسلسل (<strong>OrdShap-PI</strong>)، مما يتيح مثلًا عند تحليل
+المسارات السريرية التمييز بين أهمية مقدار المؤشر المختبري وأهمية توقيت
+تسجيله. وفي الوقت نفسه، ينبّه المحكّمون إلى التعقيد التوافقي الهائل
+للصياغة الدقيقة
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>!</mi><mo>⋅</mo><msup><mn>2</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">d! \cdot 2^d</annotation></semantics></math>،
+الذي يقيّد العمل على التسلسلات الطويلة) وإلى اختزال الاعتماد الموضعي في
+OrdShap-PI إلى معامل ميل خطي وحيد. ثانيًا، بيّن <strong>SurvFD
+وSurvSHAP-IQ</strong> (Langbein, Baniecki, Fumagalli, Koenen, Wright
+&amp; Herbinger, ICML 2026) أن اللاجمعية الجوهرية لدوال المخاطرة والبقاء
+تحدّ مبدئيًا من التفسيرات الجمعية القياسية، وبنوا تفكيكًا وظيفيًا لتفاعلات
+الرتب العليا إلى مركّبات <em>تعتمد على الزمن</em> و<em>مستقلة عن
+الزمن</em>، مبرهنين على قابليته للتطبيق في التنبؤ متعدد الوسائط بالبقاء
+في سرطان الثدي (علم الأمراض النسيجي والسمات السريرية).</p>
+<h3 id="54-الشبكات-البيانية-والعلوم-الطبيعية"><strong>5.4. الشبكات
+البيانية والعلوم الطبيعية</strong></h3>
+<p>لبيانات الرسوم البيانية (الجزيئات والشبكات الاجتماعية وشبكات
+الاستشعار)، تجسّد المبدأ الجمعي في معمارية <strong>GNAN</strong>
+(Bechler-Speicher et al., NeurIPS 2024) ونماذج الكريجينغ الجيو-جمعية.
+وعلى جانب الألعاب التعاونية، بعد GNNExplainer (2019)، وGStarX (2022،
+قيمة Hamiache–Navarro)، وSAME (2023)، وMAGE (2024، قيمة Myerson–Taylor)،
+حقّق <strong>GraphSHAP-IQ</strong> (Muschalik, Fumagalli et al., ICLR
+2025) الاختراق الحسابي الحاسم. فباستغلال محدودية الحقول الاستقبالية في
+طبقات تمرير الرسائل في GNN، أثبت المؤلفون أن معظم تفاعلات موبيوس في
+الشبكات البيانية الضحلة تساوي الصفر تطابقًا، وأن عدد التفاعلات غير
+الصفرية محصور بالمقدار
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">n \cdot 2^{|N(\ell)|}</annotation></semantics></math>.
+ونتيجةً لذلك، لم يتطلّب الحساب الدقيق للتفاعلات من أي رتبة لجزيء مكون من
+30 ذرة سوى <strong>7,693</strong> استدعاءً للنموذج بدلًا من
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>30</mn></msup><mo>≈</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">2^{30} \approx 10^9</annotation></semantics></math>.
+وبصورة مستقلة عن XAI، ترسّخت لغة التفاعلات ذات الرتب العليا (الرسوم
+الفائقة والمجمّعات السيمبليسية) في فيزياء الأنظمة المعقدة، والشبكات
+الديناميكية، وعلم الأوبئة، وعلم الوراثة، والعلوم العصبية.</p>
+<h2
+id="6-أفق-20262027-التركيبية-والقابلية-للتفسير-التوليدية-ومواءمة-الذكاء-الاصطناعي"><strong>6.
+أفق 2026–2027: التركيبية، والقابلية للتفسير التوليدية، ومواءمة الذكاء
+الاصطناعي</strong></h2>
+<p>يتحدّد التطوّر اللاحق للمجال في عامي 2026–2027 بتحدّيين نظاميين يتجاوزان
+إطار التعلّم الخاضع للإشراف الكلاسيكي: مسألة تركيبية الوحدات القابلة
+للتفسير، ونقل القابلية للتفسير إلى الأنظمة التوليدية والتعلّم المعزّز.</p>
+<h3 id="61-مسألة-تركيبية-الركائز-الثلاث"><strong>6.1. مسألة تركيبية
+الركائز الثلاث</strong></h3>
+<p>لا يزال العجز عن الجمع المستقر بين مختلف نماذج القابلية للتفسير
+العقبة الرئيسة أمام توسيع نطاق النماذج الشفافة. وكما تؤكد مبرهنات
+التعقيد لعامي 2025–2026، فإن الدمج الجمعي للأشجار المنطقية يدمّر
+البديهية، وتجميع نموذجين خطيين يفضي إلى عدم القابلية للحلّ حسابيًا، وإدخال
+تفاعلات حتى من رتبة ثابتة في NAM ينقل التفسيرات الصورية إلى فئة المسائل
+الصعبة
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-hard.
+وتحتل الركيزة المفاهيمية مكانةً خاصة بوصفها «غراءً تركيبيًا» من نوع فريد:
+فالتركيبات المتتابعة
+«<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">مفاهيم</mtext><mo>→</mo><mtext mathvariant="normal">منطق</mtext></mrow><annotation encoding="application/x-tex">\text{مفاهيم} \to \text{منطق}</annotation></semantics></math>»
+(النماذج العصبية-الرمزية)
+و«<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">مفاهيم</mtext><mo>→</mo><mtext mathvariant="normal">جمعية</mtext></mrow><annotation encoding="application/x-tex">\text{مفاهيم} \to \text{جمعية}</annotation></semantics></math>»
+(CBM وGAM الإقليمية والشرطية من أمثال RAM وCALM) تحافظ على شفافية مضبوطة
+شريطة الرقابة الصارمة على جودة المفاهيم الوسيطة. ويظلّ بناء نظرية صورية
+للمفاهيم — بالاستناد إلى نظرية المعلومات والانضغاط الخوارزمي — إحدى
+المسائل المفتوحة المركزية في أفق عام 2027.</p>
+<h3
+id="62-الجانب-الآخر-من-الخريطة-القابلية-للتفسير-التوليدية-وrlhf"><strong>6.2.
+«الجانب الآخر من الخريطة»: القابلية للتفسير التوليدية
+وRLHF</strong></h3>
+<p>إذا كانت القابلية للتفسير التقليدية في الفترة 2006–2024 قد بُنيت
+للمهام التمييزية
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math>،
+فإن تمدّد الذكاء الاصطناعي التوليدي والنماذج الاستدلالية تطلّب ارتياد
+<strong>«الجانب الآخر من الخريطة»</strong> — بنقل الركائز الثلاث بصورة
+متناظرة إلى النمذجة التوليدية والتعلّم المعزّز. وفي الفترة 2025–2027،
+تشكّلت بالفعل ثلاث عناقيد راسخة في هذا المسار. فعلى صعيد <strong>النماذج
+الطاقية الجمعية ونماذج الدوائر الاحتمالية</strong>، تُنقل البنية الجمعية
+إلى نمذجة الكثافات
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x) \propto \exp(-E(x))</annotation></semantics></math>:
+فقد قدّم عمل Enouen وSugiyama (<em>TMLR</em>، أبريل 2026) تفكيكًا كاملًا
+لخطأ تباعد KL مع انتقاء تفاعلات الأنماط، مما يتيح تحليل البنية
+الارتباطية للتوزيع ذاته. وتعمّمت الدوائر المنطقية في الوضع التوليدي إلى
+<strong>دوائر احتمالية (<em>Probabilistic Circuits</em>, PC)</strong>
+باستدلال قابل للمعالجة (التوسيع بمصفوفات مونارك — ICML 2025؛ وPC
+الهندسية وPC للسلاسل الزمنية غير المنتظمة — ICML/NeurIPS 2026)، وفي
+المشاركات المبكرة لـ <strong>ICLR 2027</strong> تتطوّر <em>الدوائر
+الاحتمالية السببية (CPC)</em>، التي تتيح نشر التدخلات فوق المفاهيم بصورة
+سليمة عبر الرسم البياني السببي. وعلى صعيد <strong>النماذج المفاهيمية
+التوليدية</strong>، ظهرت مقاربات بعدية فعّالة: يدمج
+<strong>CB-LLM</strong> (Sun et al., ICLR 2025) طبقةً مفاهيمية قابلة
+للتفسير في النماذج اللغوية المدرَّبة مسبقًا (محققًا دقةً عالية في التصنيف
+وقابليةً للتحكم في التوليد، رغم ملاحظة المحكّمين تدهورًا ملحوظًا في حيرة
+النموذج اللغوي <em>perplexity</em>)، بينما يحوّل <strong>CB-AE وConcept
+Controller</strong> (Kulkarni et al., CVPR 2025؛ وتطوّر إلى <em>Concept
+Bottleneck Sparse Autoencoders</em> في CVPR 2026) شبكات GAN ونماذج
+الانتشار <em>المجمَّدة</em> إلى نماذج قابلة للتفسير دون وسوم يدوية للصور
+الحقيقية، مما يرفع قابلية التحكم بالمفاهيم بمعدل +31% (GAN) و+28% (نماذج
+الانتشار) قياسًا بالنهج السابق CBGM مع تسريع التدريب بمقدار 4–15×.
+وأخيرًا، أصبحت <strong>نماذج المكافأة القابلة للتفسير في RLHF وDPO
+وGRPO</strong> ساحة اختبار بالغة الأهمية في 2025–2026. ولما كانت نماذج
+المكافأة القياسية المغلقة عرضةً لفرط التكيّف مع المقاييس البديلة
+والانحيازات الخفية، تتطوّر بنشاط تفكيكاتها الشفافة: تسقط معمارية
+<strong>SARM</strong> (Zhang, Shi et al., AAAI 2026) التنشيطات الخفية
+لنموذج المكافأة عبر مشفّر تلقائي متناثر مدرَّب مسبقًا (SAE) في فضاء أحادي
+الدلالة برأس قياسي جمعي، مما يوفّر إسنادًا مباشرًا للمكافأة وتكيّفًا مع
+انزياح التفضيلات؛ وينقل <strong>SHAP-RM</strong> (أبريل 2026) جهاز SHAP
+إلى تقييم نماذج المكافأة الحوارية؛ وتبني أنظمة القواعد التقييمية
+(<em>Auto-Rubric</em> و<em>Rubrics-as-Rewards</em>، 2025–2026) مكافآت
+جمعية موزونة صريحة وفق معايير سلوكية قابلة للتحقق — رغم أن ثبات القواعد
+المحدَّدة مسبقًا عند انجراف التفضيلات لا يزال قيدًا مفتوحًا.</p>
+<h2 id="7-التركيب-العملي-وخلاصات-للباحثين-والمهندسين"><strong>7. التركيب
+العملي وخلاصات للباحثين والمهندسين</strong></h2>
+<p>تُبلور حصيلة عقدي 2006–2026 وأجندة عام 2027 خمس قواعد عملية لتطوير
+أنظمة التعلّم الآلي وتدقيقها:</p>
+<blockquote>
+<ol type="1">
+<li><strong>استخدم ثنائية SHAP وGAM بوصفها اختبارًا تشخيصيًا
+مدمجًا.</strong> يتيح اختبار <em>GAM accuracy check</em> (InstaSHAP,
+2025) التقييم الفوري لما إذا كان التقريب الجمعي كافيًا: فإذا كان فارق
+الدقة بين الصندوق الأسود وإسقاطه الجمعي كبيرًا، فإن SHAP القياسي من
+الرتبة الأولى يُخفي حتمًا منطقًا جوهريًا للنموذج ويتطلّب الانتقال إلى مؤشرات
+التفاعلات (k-SII وFaith-SHAP وProxySHAP).</li>
+<li><strong>لا تساوِ بين منحنيات GAM أو SHAP الهامشي وبين الاستنتاجات
+السببية.</strong> فعند ترابط السمات تكون منحنيات EBM/NAM «الخام» عرضةً
+للتلازم المنحني والمتغيرات الكابتة؛ ومن أجل تدقيق موثوق يجدر الجمع بين
+المعماريات المنقّاة (ANOVA-TPNN وPatternGAM)، وتفكيك DIP لفصل التآزر عن
+التكرار، وكذلك استكشاف مجموعات راشومون.</li>
+<li><strong>راعِ الانتقال الطوري للتعقيد عند إدخال التفاعلات.</strong> في
+المهام الجدولية، توفّر المنحنيات الشرطية 1D (CALM, 2026) والنماذج المدرَّبة
+مسبقًا (GAMformer, 2026) توازنًا أكثر ملاءمة بين الدقة وقابلية القراءة
+مقارنةً بالخرائط الحرارية المثقلة لـ GA2M؛ غير أنه في المهام التي تتطلب
+<em>ضمانات صورية قابلة للإثبات</em>، يجب تذكّر أن التفاعلات حتى من رتبة
+ثابتة تدمّر قابلية الحلّ في زمن متعدد الحدود للتحقق من التفسيرات الدنيا
+(NeurIPS 2026).</li>
+<li><strong>خارج الجداول، استخدم مقدِّرات التفاعلات الواعية
+بالبنية.</strong> في المهام متعددة الوسائط والبيانية والتسلسلية، تفقد
+إسنادات الرتبة الأولى دقتها بصورة منهجية (وهو ما تُظهره بوضوح اختبارات
+FIxLIP وOrdShap)؛ وتتحقق القابلية العملية للتوسع باستثمار هندسة النموذج
+— محلية الحقول الاستقبالية (GraphSHAP-IQ)، والبدائل الشجرية (ProxySHAP)،
+وأساس فورييه الفردي (OddSHAP)، أو البدائل التنسورية (TN-SHAP).</li>
+<li><strong>افصل بين معقولية التفسيرات الذاتية التوليدية
+وأمانتها.</strong> في عصر LLM وRLHF، ينتقل التدقيق الموثوق من القراءة
+غير الصورية لسلاسل التفكير (CoT) إلى طبقات قابلة للتحقق بنيويًا — القواعد
+التقييمية الجمعية ونماذج المكافأة القائمة على SAE (SARM)، والدوائر
+الاحتمالية السببية، والمتحكّمات المفاهيمية البعدية.</li>
+</ol>
+</blockquote>
+<h2
+id="الملحق-c-مصفوفة-دعم-أساليب-القابلية-للتفسير-وتفاعلات-السمات-والنماذج-الجمعية-في-basalt"><strong>الملحق
+C: مصفوفة دعم أساليب القابلية للتفسير وتفاعلات السمات والنماذج الجمعية
+في <code>basalt</code></strong></h2>
+<p>يقارن هذا الملحق بين آليات القابلية للتفسير وتقدير تفاعلات السمات
+والنماذج الجمعية الواردة في هذا المونوغراف (2006–2027) وبين حالة
+<code>basalt</code> (<code>main</code>, <code>v0.16.0+</code>) بتاريخ 7
+ديسمبر 2026. ولا تُمنح صفة «<strong>مدعوم</strong>» إلا إذا كانت الآلية
+قابلة للوصول عبر أمر CLI مسجَّل أو راية أو مسار REST أو هدف
+<code>QuantizationTarget</code> أو أداة MCP بأوزان حقيقية؛ أما التجهيزات
+الأولية الداخلية أو التغطية الجزئية فتُوسَم بـ«<strong>جزئي</strong>».</p>
+<p>وتُتابَع قائمة التحقق الخاصة بهذه السطور لكتاب تمارين المونوغراف الثالث
+في issue <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> (بالإضافة
+إلى كتابي التمارين لكلٍّ من <a
+href="https://github.com/goodmai/basalt/blob/main/docs/ar.html">المونوغراف
+1</a> في <a href="https://github.com/goodmai/basalt/issues/816">#816</a>
+و<a
+href="https://github.com/goodmai/basalt/blob/main/docs/finetune/ar.html">المونوغراف
+2</a> في <a
+href="https://github.com/goodmai/basalt/issues/1075">#1075</a>).</p>
+<h3
+id="1-القابلية-للشرح-الجمعية-وshap-وتفاعلات-الرتب-العليا-20062026">1.
+القابلية للشرح الجمعية، وSHAP، وتفاعلات الرتب العليا (2006–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>الأسلوب / الآلية</th>
+<th>الفصل (السنة)</th>
+<th>الحالة في <code>basalt</code></th>
+<th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الاكتشاف اللامعلمي للتفاعلات والفرز (<code>RuleFit</code>,
+<code>Additive Groves</code>, Hierarchical LASSO, <code>iFOR</code>,
+<code>SIRI</code>)</td>
+<td>2.1 (2008–2017)</td>
+<td>غير مدعوم بعد</td>
+<td>إحصائيات تفاعلات تجميعات الأشجار وفرز الأبعاد العالية غير منفَّذة بعد
+(<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td><code>SHAP</code> و<code>KernelSHAP</code> ودلالات الحذف
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup></mrow><annotation encoding="application/x-tex">v^{\text{base}} / v^{\text{marg}} / v^{\text{cond}}</annotation></semantics></math>,
+<code>TreeSHAP</code>)</td>
+<td>2.1 (2017–2024)</td>
+<td>غير مدعوم بعد</td>
+<td>إسناد شابلي بالمربّعات الصغرى الموزونة والحذف الشرطي/الهامشي للسمات
+في الجداول والأشجار غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>الأهمية العالمية للسمات وتقييم البيانات (<code>LOCO</code>,
+<code>SAGE</code>, <code>SPVIM</code>, <code>Data SHAP</code>,
+<code>Beta Shapley</code>, <code>Data Banzhaf</code>)</td>
+<td>2.1 (2018–2025)</td>
+<td>غير مدعوم بعد</td>
+<td>مؤشرات الأهمية التباينية العالمية وتقييم قيمة عيّنات التدريب غير
+منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>مؤشرات تفاعلات شابلي وبانتساف (موبيوس، <code>SII</code>,
+<code>STII</code>, <code>Faith-SHAP</code>, <code>k-SII</code>,
+<code>Archipelago</code>, <code>BII</code>, <code>shapiq</code>)</td>
+<td>2.2 (2020–2025)</td>
+<td>غير مدعوم بعد</td>
+<td>مؤشرات التفاعلات
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-الجمعية
+المستقلة عن النموذج للرتب العليا غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>المقدِّرات المُطفأة والتشخيصية (<code>FastSHAP</code>,
+<code>KernelSHAP-IQ</code>, <code>InstaSHAP</code> + GAM check)</td>
+<td>2.3 (2022–2025)</td>
+<td>غير مدعوم بعد</td>
+<td>مفسِّرات SHAP المُطفأة أحادية التمريرة واختبار الفجوة بين الصندوق
+الأسود وGAM غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>الانحدار البنيوي والمقدِّرات الطيفية (<code>PolySHAP</code>,
+<code>OddSHAP</code>, <code>ProxySHAP</code> + MSR)</td>
+<td>2.3 (2026)</td>
+<td>غير مدعوم بعد</td>
+<td>مقدِّرات شابلي متعددة الحدود وفورييه الفردية والبدائل الشجرية مع
+<code>MSR</code> غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>الشبكات التنسورية والإسنادات الفوقية (<code>TN-SHAP</code>,
+<code>The Metagame</code> / Meta-Attributions)</td>
+<td>2.3 (2025–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>البدائل القائمة على الشبكات التنسورية والتفكيك الموجَّه لإسنادات
+الرتبة الثانية غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="2-تطوّر-النماذج-الجمعية-الشرائح-والتعزيز-وgam-العصبية-وfm-الجدولية-20062026">2.
+تطوّر النماذج الجمعية: الشرائح، والتعزيز، وGAM العصبية، وFM الجدولية
+(2006–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>الأسلوب / الآلية</th>
+<th>الفصل (السنة)</th>
+<th>الحالة في <code>basalt</code></th>
+<th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAM الشرائحية والنواتية المتناثرة (<code>mgcv</code>,
+<code>COSSO</code>, <code>SpAM</code>, <code>HDAM</code>)</td>
+<td>3.1 (2006–2012)</td>
+<td>غير مدعوم بعد</td>
+<td>شرائح التنعيم متعددة الأبعاد والانتقاء غير الخطي للسمات في RKHS عند
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>
+غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>GAM التعزيزية (<code>GA2M</code> / <code>EBM</code> +
+<code>FAST</code>)</td>
+<td>3.1 (2012–2015)</td>
+<td>غير مدعوم بعد</td>
+<td>التعزيز الدوري للأشجار عبر السمات والانتقاء الشره للأزواج
+<code>FAST</code> غير منفَّذين بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>GAM العصبية وذات الرتب العليا (<code>SALSA</code>, <code>NIT</code>,
+<code>NAM</code>, <code>GAMI-Net</code>, <code>NODE-GA2M</code>,
+<code>NBM</code>, <code>HONAM</code>, <code>SIAN</code>,
+<code>OptFeature</code>)</td>
+<td>3.2 (2016–2024)</td>
+<td>غير مدعوم بعد</td>
+<td>نماذج GAM العصبية الجدولية (ExU/ReLU، وبنوك الأسس، والأشجار
+التفاضلية، وتفاعلات
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+منخفضة الرتبة) غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>تقدير عدم اليقين وGAM التوزيعية (<code>Additive GP</code>,
+<code>OAK</code>, <code>SKIM-FA</code>, <code>gamboostLSS</code>,
+<code>NAM-LSS</code>, <code>LA-NAM</code>)</td>
+<td>3.2 (2011–2024)</td>
+<td>غير مدعوم بعد</td>
+<td>نماذج GAM العصبية البايزية والعمليات الغاوسية الجمعية لتغاير التباين
+غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>التحسين المباشر والتنقية المتعامدة (<code>ORSF</code>,
+<code>ANOVA-TPNN</code>)</td>
+<td>3.3 (2025)</td>
+<td>غير مدعوم بعد</td>
+<td>غابات جذوع القرار بلا تعزيز والأسس العصبية التنسورية مع تنقية هوكر
+غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>النماذج التأسيسية الجدولية لـ GAM (<code>GAMformer</code> / ICL
+GAM)</td>
+<td>3.3 (2024–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>محوّل الانتباه المزدوج مع تقدير منحنيات الشكل المقسَّمة إلى فئات في
+تمريرة أمامية واحدة غير منفَّذ بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>النماذج الجمعية الشرطية والإقليمية (<code>RAM</code>,
+<code>CALM</code>, <code>Conditional GAM Trees</code>,
+<code>FlagGAM</code>)</td>
+<td>3.3 (2023–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>المنحنيات الشرطية 1D ذات مفاتيح التبديل العتبية للتفاعلات غير منفَّذة
+بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="3-نظرية-fanova-والارتباطات-والتعقيد-الحسابي-والسببية-20232026">3.
+نظرية fANOVA، والارتباطات، والتعقيد الحسابي، والسببية (2023–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>الأسلوب / الآلية</th>
+<th>الفصل (السنة)</th>
+<th>الحالة في <code>basalt</code></th>
+<th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fANOVA المعمَّم وفكّ تشابك الارتباطات (سوبول–هوفدينغ،
+<code>c-fANOVA</code>، ستون–هوكر، <code>Amari-ANOVA</code>,
+<code>DIP</code>)</td>
+<td>4.1 (2022–2025)</td>
+<td>غير مدعوم بعد</td>
+<td>الإسقاط التغايري <code>Amari-ANOVA</code> والتفكيك إلى
+<em>interaction surplus</em> / <em>cross-predictability</em> غير منفَّذين
+بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>تصحيح المتغيرات الكابتة ومجموعات راشومون (<code>pureGAM</code>,
+<code>PatternGAM</code>, Diverse Representative Rashomon Sets)</td>
+<td>4.2 (2022–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>التصحيح التوليدي للمتغيرات الكابتة وتقريب إهليلجيات راشومون لـ GAM
+غير منفَّذين بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>القابلية للشرح الحسابية الصورية (<code>CSR</code> / <code>MSR</code>
+/ <code>MCR</code> / <code>CC</code> لـ GAM والتجميعات وNAM)</td>
+<td>4.3 (2025–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>شهادات التفسيرات الكافية دنيا الأركان والتفسيرات التباينية غير منفَّذة
+بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>SHAP السببي و<code>do-Shapley</code> الدقيق (SCM، والمجموعات غير
+القابلة للاختزال للتدخلات)</td>
+<td>4.4 (2020–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>تعداد المجموعات غير القابلة للاختزال في الرسوم السببية الهيكلية لـ
+<code>do-Shapley</code> غير منفَّذ بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-المجالات-التطبيقية-ما-وراء-الجداول-20182026">4. المجالات
+التطبيقية ما وراء الجداول (2018–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>الأسلوب / الآلية</th>
+<th>الفصل (السنة)</th>
+<th>الحالة في <code>basalt</code></th>
+<th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الرؤية: الشبكات المفاهيمية والنماذج الأولية وذاتية الإسناد
+(<code>ProtoPNet</code>, <code>CBM</code>, <code>PIP-Net</code>,
+<code>CRAFT</code>, <code>QPM</code>/<code>CHiQPM</code>,
+<code>Sum-of-Parts</code> <code>SOP</code>)</td>
+<td>5.1 (2019–2025)</td>
+<td>غير مدعوم بعد</td>
+<td>المجموعات الجمعية الإقليمية فوق الرقع والرؤوس المفاهيمية/الأولية لـ
+ViT/CNN غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>المشفِّرات متعددة الوسائط: التفاعلات عبر الوسائط (<code>FIxLIP</code>
+2nd-order Banzhaf, <code>ProxySHAP</code> على
+<code>SigLIP-2</code>)</td>
+<td>5.1 (2025–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>مشفِّرات SigLIP / SigLIP-2 الأصيلة تعمل (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2VisionEncoder.swift"><code>SigLIP2VisionEncoder.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/issues/827">#827</a>)، لكن
+إسناد التفاعلات عبر الوسائط بين الرقع والرموز غير منفَّذ بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>LLM وNLP: إسناد الرموز/التسلسلات، والتفسيرات التباينية، وأمانة CoT
+(<code>Inseq</code>, <code>TextGenSHAP</code>, <code>CELL</code>)</td>
+<td>5.2 (2018–2026)</td>
+<td>جزئي</td>
+<td>يعمل الإسناد التبايني المباشر للّوغيتات (DLA) والترقيع السببي طبقةً
+بطبقة للبواقي: <code>basalt xray causal</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>)،
+وMCP <code>causal_sweep</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+CausalSweep.swift"><code>MCPToolCatalog+CausalSweep.swift</code></a>)،
+و<code>trace_tokens</code>، و<code>activation_contrast</code>؛ أما
+<code>TextGenSHAP</code> عبر تسلسلات كاملة والتدقيق الصوري لأمانة CoT
+فغير منفَّذين بعد.</td>
+</tr>
+<tr>
+<td>السلاسل الزمنية وتحليل البقاء (<code>SurvNAM</code>,
+<code>CoxNAM</code>, <code>NATM</code>, <code>GATSM</code>,
+<code>OrdShap</code>, <code>SurvFD</code>,
+<code>SurvSHAP-IQ</code>)</td>
+<td>5.3 (2021–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>التفكيكان الموضعي-القيمي (<code>OrdShap-VI</code>/<code>PI</code>)
+والزمني-الوظيفي غير منفَّذين بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>الشبكات البيانية والعلوم الطبيعية (<code>GNAN</code>,
+<code>GraphSHAP-IQ</code>)</td>
+<td>5.4 (2024–2025)</td>
+<td>غير مدعوم بعد</td>
+<td>الشبكات الجمعية البيانية والعدّ الدقيق لتفاعلات موبيوس في الحقول
+الاستقبالية لـ GNN غير منفَّذين بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="5-أفق-20262027-القابلية-للتفسير-التوليدية-ومواءمة-الذكاء-الاصطناعي-rlhf--dpo--grpo">5.
+أفق 2026–2027: القابلية للتفسير التوليدية ومواءمة الذكاء الاصطناعي (RLHF
+/ DPO / GRPO)</h3>
+<table>
+<thead>
+<tr>
+<th>الأسلوب / الآلية</th>
+<th>الفصل (السنة)</th>
+<th>الحالة في <code>basalt</code></th>
+<th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>النماذج الطاقية الجمعية والدوائر الاحتمالية (<code>KL</code> mode
+decomposition, <code>PC</code>, <code>CPC</code>)</td>
+<td>6.2 (2025–2027)</td>
+<td>غير مدعوم بعد</td>
+<td>الدوائر الاحتمالية القابلة للمعالجة (السببية) وتفكيك KL الجمعي
+للكثافات غير منفَّذة بعد (<a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+</tr>
+<tr>
+<td>الطبقات المفاهيمية التوليدية والمتحكّمات (<code>CB-LLM</code>,
+<code>CB-AE</code>, <code>Concept Controller</code>)</td>
+<td>6.2 (2025–2026)</td>
+<td>غير مدعوم بعد</td>
+<td>التوجيه الخطي/الجيوديسي للتنشيطات مدعوم (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>،
+MCP <code>steer_search</code>)، لكن أعناق الزجاجة المفاهيمية ومتحكّمات
+<code>CB-AE</code>/<code>CB-LLM</code> غير منفَّذة بعد.</td>
+</tr>
+<tr>
+<td><strong>SARM</strong> — Sparse Autoencoder Reward Models (SAE + رأس
+مكافأة جمعي)</td>
+<td>6.2 (AAAI 2026)</td>
+<td>غير مدعوم بعد</td>
+<td>الاستخلاص الخفي الأساسي (<code>ForwardHiddenExtractor</code>)
+و<code>ScalarProjectionHead</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>)
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/PPOTrainer.swift"><code>PPOTrainer.swift</code></a>
+تعمل بالفعل؛ ويجري العمل على دمج Top-K/JumpReLU SAE والرأس أحادي الدلالة
+<code>SARM</code> للموجات القادمة (<code>#1175</code>).</td>
+</tr>
+<tr>
+<td><strong>SHAP-RM</strong> — تقييم نماذج المكافأة الحوارية بأسلوب
+SHAP</td>
+<td>6.2 (2026)</td>
+<td>غير مدعوم بعد</td>
+<td>بنية X-ray CLI/REST (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>)
+و<code>RewardHeadTrainer</code> تعمل بالفعل؛ ويجري العمل على مقدِّر شابلي
+التحالفي و<code>Faith-SHAP</code> من الرتبة الثانية عبر الأدوار/المقاطع
+لنماذج المكافأة للموجات القادمة (<code>#1175</code>).</td>
+</tr>
+<tr>
+<td><strong>Auto-Rubric / Rubrics-as-Rewards</strong> — معايير جمعية
+موزونة قابلة للتحقق في RLHF/GRPO</td>
+<td>6.2 (2025–2026)</td>
+<td>جزئي</td>
+<td>تعمل في <code>basalt</code> بالفعل المكافآت متعددة القنوات <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRRewardChannel</code></a>
+مع تقييس <code>GDPO</code> المنفصل والمدقِّقات المدمجة <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>؛
+ويجري العمل على القواعد التقييمية التصريحية بصيغة JSON ذات المعايير
+الموزونة وإعادة المعايرة التكيفية <code>Auto-Rubric</code> ضد انجراف
+التفضيلات للموجات القادمة (<code>#1175</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>المجموع: 28 سطرًا — مدعوم 0، جزئي 2، غير مدعوم بعد
+26.</strong></p>
+<h2 id="المراجع"><strong>المراجع</strong></h2>
+<p>يضمّ الفهرس الببليوغرافي <strong>74 مصدرًا أوليًا</strong> (أوراقًا
+علمية، ومراجعات منهجية، ودراسات مونوغرافية، ومسودات أولية للفترة
+2006–2027) يستند إليها نص المراجعة:</p>
+<blockquote>
+<ol type="1">
+<li>InstaSHAP: Interpretable Additive Models Explain Shapley Values — <a
+href="https://www.alphaxiv.org/abs/2502.14177"><span>https://www.alphaxiv.org/abs/2502.14177</span></a></li>
+<li>Unifying Feature-Based Explanations with Functional ANOVA and — <a
+href="https://raw.githubusercontent.com/mlresearch/v258/main/assets/fumagalli25a/fumagalli25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v258/main/assets/fumagalli25a/fumagalli25a.pdf</span></a></li>
+<li>[2504.10169] Challenges in interpretability of additive models -
+arXiv — <a
+href="https://arxiv.org/abs/2504.10169"><span>https://arxiv.org/abs/2504.10169</span></a></li>
+<li>Informative Post-Hoc Explanations Only Exist for Simple Functions —
+<a
+href="https://arxiv.org/abs/2508.11441"><span>https://arxiv.org/abs/2508.11441</span></a></li>
+<li>Additive Models Explained: A Computational Complexity Approach — <a
+href="https://www.alphaxiv.org/abs/2510.21292"><span>https://www.alphaxiv.org/abs/2510.21292</span></a></li>
+<li>Post-hoc Explanation Methods - Emergent Mind — <a
+href="https://www.emergentmind.com/topics/post-hoc-explanation-methods-83c711c4-cc2f-42a1-b8b7-98bea0dee8de"><span>https://www.emergentmind.com/topics/post-hoc-explanation-methods-83c711c4-cc2f-42a1-b8b7-98bea0dee8de</span></a></li>
+<li>Correcting misinterpretations of additive models — <a
+href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/31888563b194f9bb33ce1aebc7e1551c-Abstract-Conference.html"><span>https://proceedings.neurips.cc/paper_files/paper/2025/hash/31888563b194f9bb33ce1aebc7e1551c-Abstract-Conference.html</span></a></li>
+<li>Do Feature Interactions Break Explainability? Provable Explanations
+— <a
+href="https://openreview.net/pdf/623304d6e7ada261405229e9539d63d144884495.pdf"><span>https://openreview.net/pdf/623304d6e7ada261405229e9539d63d144884495.pdf</span></a></li>
+<li>GAMformer: Bridging Tabular Foundation Models and Interpretable — <a
+href="https://arxiv.org/html/2410.04560v2"><span>https://arxiv.org/html/2410.04560v2</span></a></li>
+<li>Interpretability-by-Design with Accurate Locally Additive Models and
+— <a
+href="https://arxiv.org/html/2602.16503v2"><span>https://arxiv.org/html/2602.16503v2</span></a></li>
+<li>An Odd Estimator for Shapley Values - GitHub — <a
+href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/fumagalli26a/fumagalli26a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v306/main/assets/fumagalli26a/fumagalli26a.pdf</span></a></li>
+<li>publications - Hubert Baniecki — <a
+href="https://hbaniecki.com/publications/"><span>https://hbaniecki.com/publications/</span></a></li>
+<li>Tractable Shapley Values and Interactions via Tensor Networks -
+arXiv — <a
+href="https://arxiv.org/html/2510.22138v1"><span>https://arxiv.org/html/2510.22138v1</span></a></li>
+<li>CAUSAL NEURAL PROBABILISTIC CIRCUITS - OpenReview — <a
+href="https://openreview.net/pdf/3f606d55271593e1bb5df31e29413cc49d6563aa.pdf"><span>https://openreview.net/pdf/3f606d55271593e1bb5df31e29413cc49d6563aa.pdf</span></a></li>
+<li>Fabian Fumagalli — <a
+href="https://fabianfumagalli.com/"><span>https://fabianfumagalli.com/</span></a></li>
+<li>Shahaf Bassan — <a
+href="https://bassanshahaf.github.io/"><span>https://bassanshahaf.github.io/</span></a></li>
+<li>ICML Poster What makes an Ensemble (Un) Interpretable? — <a
+href="https://icml.cc/virtual/2025/poster/44253"><span>https://icml.cc/virtual/2025/poster/44253</span></a></li>
+<li>shapiq: Shapley Interactions for Machine Learning - Semantic Scholar
+— <a
+href="https://www.semanticscholar.org/paper/shapiq%3A-Shapley-Interactions-for-Machine-Learning-Muschalik-Baniecki/d465dfc032ab0683515bc3a175be094fe16c6f2c"><span>https://www.semanticscholar.org/paper/shapiq%3A-Shapley-Interactions-for-Machine-Learning-Muschalik-Baniecki/d465dfc032ab0683515bc3a175be094fe16c6f2c</span></a></li>
+<li>shapiq: Shapley Interactions for Machine Learning — <a
+href="https://proceedings.neurips.cc/paper_files/paper/2024/file/eb3a9313405e2d4175a5a3cfcd49999b-Paper-Datasets_and_Benchmarks_Track.pdf"><span>https://proceedings.neurips.cc/paper_files/paper/2024/file/eb3a9313405e2d4175a5a3cfcd49999b-Paper-Datasets_and_Benchmarks_Track.pdf</span></a></li>
+<li>Explaining Similarity in Vision-Language Encoders with Weighted — <a
+href="https://arxiv.org/abs/2508.05430"><span>https://arxiv.org/abs/2508.05430</span></a></li>
+<li>[2410.01649] shapiq: Shapley Interactions for Machine Learning — <a
+href="https://arxiv.org/abs/2410.01649"><span>https://arxiv.org/abs/2410.01649</span></a></li>
+<li>shapiq · PyPI — <a
+href="https://pypi.org/project/shapiq/"><span>https://pypi.org/project/shapiq/</span></a></li>
+<li>POLYSHAP: EXTENDING KERNELSHAP WITH INTERACTION — <a
+href="https://proceedings.iclr.cc/paper_files/paper/2026/file/dc4db30d695c08219a6b904c39dd605a-Paper-Conference.pdf"><span>https://proceedings.iclr.cc/paper_files/paper/2026/file/dc4db30d695c08219a6b904c39dd605a-Paper-Conference.pdf</span></a></li>
+<li>KernelSHAP-IQ: Weighted Least Square Optimization for Shapley — <a
+href="https://proceedings.mlr.press/v235/fumagalli24a.html"><span>https://proceedings.mlr.press/v235/fumagalli24a.html</span></a></li>
+<li>PolySHAP: Extending KernelSHAP with Interaction-Informed ... - arXiv
+— <a
+href="https://arxiv.org/abs/2601.18608"><span>https://arxiv.org/abs/2601.18608</span></a></li>
+<li>An Odd Estimator for Shapley Values - arXiv — <a
+href="https://arxiv.org/html/2602.01399v1"><span>https://arxiv.org/html/2602.01399v1</span></a></li>
+<li>Proxy-Based Approximation of Shapley and Banzhaf Interactions — <a
+href="https://openreview.net/pdf/a5c9c8790c5ff33a2bcee0248c7ee4f7b683ae8f.pdf"><span>https://openreview.net/pdf/a5c9c8790c5ff33a2bcee0248c7ee4f7b683ae8f.pdf</span></a></li>
+<li>‪Farzaneh Heidari‬ - ‪Google Scholar‬ — <a
+href="https://scholar.google.fi/citations?user=YQcX-lwAAAAJ&amp;hl=ja"><span>https://scholar.google.fi/citations?user=YQcX-lwAAAAJ&amp;hl=ja</span></a></li>
+<li>Tractable Shapley Values and Interactions via Tensor Networks — <a
+href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/heidari26a/heidari26a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v300/main/assets/heidari26a/heidari26a.pdf</span></a></li>
+<li>The Metagame of Interpretability and Meta-Attributions - arXiv — <a
+href="https://arxiv.org/html/2605.06295v2"><span>https://arxiv.org/html/2605.06295v2</span></a></li>
+<li>Comparison of generalised additive models and neural networks in —
+<a
+href="https://arxiv.org/html/2510.24601v1"><span>https://arxiv.org/html/2510.24601v1</span></a></li>
+<li>Challenges in interpretability of additive models - arXiv — <a
+href="https://arxiv.org/html/2504.10169v1"><span>https://arxiv.org/html/2504.10169v1</span></a></li>
+<li>Generalized additive models via direct optimization of regularized —
+<a
+href="https://icml.cc/virtual/2025/poster/46531"><span>https://icml.cc/virtual/2025/poster/46531</span></a></li>
+<li>Generalized Additive Models via Direct Optimization of Regularized —
+<a
+href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/gabidolla25a/gabidolla25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v267/main/assets/gabidolla25a/gabidolla25a.pdf</span></a></li>
+<li>Tensor Product Neural Networks for Functional ANOVA Model - arXiv —
+<a
+href="https://arxiv.org/abs/2502.15215"><span>https://arxiv.org/abs/2502.15215</span></a></li>
+<li>GAMformer: In-Context Learning for Generalized Additive Models — <a
+href="https://www.researchgate.net/publication/384700265_GAMformer_In-Context_Learning_for_Generalized_Additive_Models"><span>https://www.researchgate.net/publication/384700265_GAMformer_In-Context_Learning_for_Generalized_Additive_Models</span></a></li>
+<li>MAKING MODELS TO IMPROVE AI ALIGNMENT - ICLR Proceedings — <a
+href="https://proceedings.iclr.cc/paper_files/paper/2026/file/529a539dd01a5a18184a960023932c4b-Supplemental-Conference.pdf"><span>https://proceedings.iclr.cc/paper_files/paper/2026/file/529a539dd01a5a18184a960023932c4b-Supplemental-Conference.pdf</span></a></li>
+<li>GAMI-Net: An Explainable Neural Network based on Generalized — <a
+href="https://www.researchgate.net/publication/353507531_GAMI-Net_An_Explainable_Neural_Network_based_on_Generalized_Additive_Models_with_Structured_Interactions"><span>https://www.researchgate.net/publication/353507531_GAMI-Net_An_Explainable_Neural_Network_based_on_Generalized_Additive_Models_with_Structured_Interactions</span></a></li>
+<li>Disentangling Interactions and Dependencies in Feature Attributions
+— <a
+href="https://proceedings.mlr.press/v258/konig25a.html"><span>https://proceedings.mlr.press/v258/konig25a.html</span></a></li>
+<li>Disentangling Interactions and Dependencies in Feature Attribution —
+<a
+href="https://raw.githubusercontent.com/mlresearch/v258/main/assets/konig25a/konig25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v258/main/assets/konig25a/konig25a.pdf</span></a></li>
+<li>arXiv:2410.23772v1 [cs.LG] 31 Oct 2024 — <a
+href="https://arxiv.org/pdf/2410.23772?"><span>https://arxiv.org/pdf/2410.23772</span>?</a></li>
+<li>Correcting misinterpretations of additive models - NIPS — <a
+href="https://papers.nips.cc/paper_files/paper/2025/file/31888563b194f9bb33ce1aebc7e1551c-Paper-Conference.pdf"><span>https://papers.nips.cc/paper_files/paper/2025/file/31888563b194f9bb33ce1aebc7e1551c-Paper-Conference.pdf</span></a></li>
+<li>[2303.16047] Exploring and Interacting with the Set of Good Sparse —
+<a
+href="https://arxiv.org/abs/2303.16047"><span>https://arxiv.org/abs/2303.16047</span></a></li>
+<li>(PDF) From Rashomon Theory to PRAXIS: Efficient Decision Tree — <a
+href="https://www.researchgate.net/publication/405682621_From_Rashomon_Theory_to_PRAXIS_Efficient_Decision_Tree_Rashomon_Sets"><span>https://www.researchgate.net/publication/405682621_From_Rashomon_Theory_to_PRAXIS_Efficient_Decision_Tree_Rashomon_Sets</span></a></li>
+<li>Publications - Chudi Zhong — <a
+href="https://chudizhong.github.io/research.html"><span>https://chudizhong.github.io/research.html</span></a></li>
+<li>Diverse Representative Rashomon Sets for Sparse Generalized — <a
+href="https://neurips.cc/virtual/2026/poster/149888"><span>https://neurips.cc/virtual/2026/poster/149888</span></a></li>
+<li>Chudi Zhong | OpenReview — <a
+href="https://openreview.net/profile?id=~Chudi_Zhong1"><span>https://openreview.net/profile?id=~Chudi_Zhong1</span></a></li>
+<li>What makes an Ensemble (Un) Interpretable? - arXiv — <a
+href="https://arxiv.org/html/2506.08216v1"><span>https://arxiv.org/html/2506.08216v1</span></a></li>
+<li>(PDF) Provably Explaining Neural Additive Models - ResearchGate — <a
+href="https://www.researchgate.net/publication/400971241_Provably_Explaining_Neural_Additive_Models"><span>https://www.researchgate.net/publication/400971241_Provably_Explaining_Neural_Additive_Models</span></a></li>
+<li>ICML Poster Exactly Computing do-Shapley Values — <a
+href="https://icml.cc/virtual/2026/poster/64239"><span>https://icml.cc/virtual/2026/poster/64239</span></a></li>
+<li>Exactly Computing do-Shapley Values - OpenReview — [<a
+href="https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1)](https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1))">https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1)](https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1))</a></li>
+<li>(PDF) Exactly Computing do-Shapley Values - ResearchGate — <a
+href="https://www.researchgate.net/publication/400603129_Exactly_Computing_do-Shapley_Values"><span>https://www.researchgate.net/publication/400603129_Exactly_Computing_do-Shapley_Values</span></a></li>
+<li>Sum-of-Parts: Self-Attributing Neural Networks with End-to-End — <a
+href="https://atlas.scime.ai/paper/48715/sum-of-parts-self-attributing-neural-networks-with-end-to-end-learning-of"><span>https://atlas.scime.ai/paper/48715/sum-of-parts-self-attributing-neural-networks-with-end-to-end-learning-of</span></a></li>
+<li>Explaining Similarity in Vision–Language Encoders with Weighted — <a
+href="https://arxiv.org/html/2508.05430v1"><span>https://arxiv.org/html/2508.05430v1</span></a></li>
+<li>Chain-of-Thought Oversight Requires Separate Evidence for ... -
+arXiv — <a
+href="https://arxiv.org/abs/2611.01620"><span>https://arxiv.org/abs/2611.01620</span></a></li>
+<li>OrdShap: Feature Position Importance for Sequential Black-Box — <a
+href="https://neurips.cc/virtual/2025/poster/116483"><span>https://neurips.cc/virtual/2025/poster/116483</span></a></li>
+<li>Functional Decomposition and Shapley Interactions for Interpreting —
+<a
+href="https://www.researchgate.net/publication/400930363_Functional_Decomposition_and_Shapley_Interactions_for_Interpreting_Survival_Models"><span>https://www.researchgate.net/publication/400930363_Functional_Decomposition_and_Shapley_Interactions_for_Interpreting_Survival_Models</span></a></li>
+<li>Exact Computation of Any-Order Shapley Interactions for Graph — <a
+href="https://maxmuschalik.com/assets/pdf/2025_ICLR_Poster_graphshapiq.pdf"><span>https://maxmuschalik.com/assets/pdf/2025_ICLR_Poster_graphshapiq.pdf</span></a></li>
+<li>[Literature Review] Exact Computation of Any-Order Shapley — <a
+href="https://www.themoonlight.io/en/review/exact-computation-of-any-order-shapley-interactions-for-graph-neural-networks"><span>https://www.themoonlight.io/en/review/exact-computation-of-any-order-shapley-interactions-for-graph-neural-networks</span></a></li>
+<li>Accepted Papers - Transactions on Machine Learning Research — <a
+href="https://jmlr.org/tmlr/papers/"><span>https://jmlr.org/tmlr/papers/</span></a></li>
+<li>News | Sugiyama Lab, NII — <a
+href="https://mahito.nii.ac.jp/news/"><span>https://mahito.nii.ac.jp/news/</span></a></li>
+<li>ICML 2026 Papers — <a
+href="https://icml.cc/virtual/2026/papers.html"><span>https://icml.cc/virtual/2026/papers.html</span></a></li>
+<li>Research | Benjie Wang — <a
+href="https://www.benjiewang.com/research/"><span>https://www.benjiewang.com/research/</span></a></li>
+<li>NeurIPS 2026 Papers — <a
+href="https://neurips.cc/virtual/2026/papers.html"><span>https://neurips.cc/virtual/2026/papers.html</span></a></li>
+<li>(PDF) Concept Bottleneck Large Language Models - ResearchGate — <a
+href="https://www.researchgate.net/publication/398852135_Concept_Bottleneck_Large_Language_Models"><span>https://www.researchgate.net/publication/398852135_Concept_Bottleneck_Large_Language_Models</span></a></li>
+<li>Concept Bottleneck Large Language Models - OpenReview — <a
+href="https://openreview.net/forum?id=RC5FPYVQaH"><span>https://openreview.net/forum?id=RC5FPYVQaH</span></a></li>
+<li>Interpretable Generative Models through Post-hoc Concept — <a
+href="https://lilywenglab.github.io/posthoc-generative-cbm/"><span>https://lilywenglab.github.io/posthoc-generative-cbm/</span></a></li>
+<li>Trustworthy-ML-Lab/posthoc-generative-cbm: [CVPR 2025] Concept — <a
+href="https://github.com/Trustworthy-ML-Lab/posthoc-generative-cbm"><span>https://github.com/Trustworthy-ML-Lab/posthoc-generative-cbm</span></a></li>
+<li>Akshay R. Kulkarni | OpenReview — <a
+href="https://openreview.net/profile?id=~Akshay_R._Kulkarni1"><span>https://openreview.net/profile?id=~Akshay_R._Kulkarni1</span></a></li>
+<li>A Multi-Agent Framework for Interpretable and Configurable Alignment
+— <a
+href="https://openreview.net/pdf?id=zzoOdhywvk"><span>https://openreview.net/pdf?id=zzoOdhywvk</span></a></li>
+<li>Interpretable Reward Model via Sparse Autoencoder | Request PDF — <a
+href="https://www.researchgate.net/publication/402627255_Interpretable_Reward_Model_via_Sparse_Autoencoder"><span>https://www.researchgate.net/publication/402627255_Interpretable_Reward_Model_via_Sparse_Autoencoder</span></a></li>
+<li>Wei Shi | alphaXiv — <a
+href="https://www.alphaxiv.org/@wei-shi-2"><span>https://www.alphaxiv.org/@wei-shi-2</span></a></li>
+<li>SHAP-RM: Interpretable Reward Model Evaluation for Text — <a
+href="https://www.researchgate.net/publication/403357392_SHAP-RM_Interpretable_Reward_Model_Evaluation_for_Text_Generation_Quality_Assessment_in_Role-Playing_Dialogue_Systems"><span>https://www.researchgate.net/publication/403357392_SHAP-RM_Interpretable_Reward_Model_Evaluation_for_Text_Generation_Quality_Assessment_in_Role-Playing_Dialogue_Systems</span></a></li>
+<li>Interpretable Rewards for Aligning Language Models - arXiv — <a
+href="https://arxiv.org/html/2609.33086v1"><span>https://arxiv.org/html/2609.33086v1</span></a></li>
+</ol>
+</blockquote>
+</body>
+</html>

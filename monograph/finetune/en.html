@@ -91,7 +91,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="./">Monograph II</a> · <a href="../additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
 <header id="title-block-header">
 <h1 class="title">Chronological Evolution of Large Neural Network
 Fine-Tuning Methods (2018–2027): Taxonomy, Mathematical Mechanisms,
@@ -2753,6 +2753,11 @@ are not implemented.</td>
 <td>supported</td>
 <td><code>--adapter</code> (<a
 href="https://github.com/goodmai/basalt/issues/179">#179</a>),
+<code>--lora-alpha</code> and <code>--rslora</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdapterScalePolicy.swift"><code>AdapterScalePolicy.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1132">#1132</a>),
 <code>basalt models train --dataset</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsTrainCommand.swift"><code>ModelsTrainCommand.swift</code></a>),
 <code>basalt models distill</code> (<a
@@ -2768,29 +2773,50 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quanti
 <tr>
 <td>DoRA (magnitude and direction decomposition)</td>
 <td>2024; B1, B2, B6</td>
-<td>partial</td>
-<td><code>DoRALinear.from(...)</code> is wired into <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+LabTrain.swift"><code>MLXInferenceEngine+LabTrain.swift</code></a>,
-but CLI <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>
-exposes only <code>lora | phm | oft</code>, while <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>
-and <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+PEFT.swift"><code>LoRAUpdate+PEFT.swift</code></a>
-reject checkpoints with <code>use_dora: true</code>.</td>
+<td>supported</td>
+<td>Full training, serving, and conversion/merge parity
+(<code>--adapter-method dora</code>, FP32 <code>DoRALinear</code> /
+<code>QDoRALinear</code> with <code>1e-8</code> floor, zero-dequant
+algebraic norm, NVFP4 <code>globalScale</code> preservation, and
+<code>restorable(_:)</code> in <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+LabGate.swift"><code>MLXInferenceEngine+LabGate.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+PEFT.swift"><code>LoRAUpdate+PEFT.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltApp/Library/ConvertModelSheet+Adapter.swift"><code>ConvertModelSheet+Adapter.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1075">#1075</a>, <a
+href="https://github.com/goodmai/basalt/issues/1132">#1132</a>).</td>
 </tr>
 <tr>
 <td>AdaLoRA (SVD triplets and dynamic rank budget)</td>
 <td>2023; B1, B2</td>
-<td>partial</td>
-<td><code>AdaLoRAMatrixBudget</code>,
-<code>AdaLoRARankScheduleConfig</code>, and pure scheduler
-<code>AdaLoRARankScheduler</code> reside in <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>AdaLoRAAndQuantizedLR.swift</code></a>
-(<a href="https://github.com/goodmai/basalt/issues/617">#617</a>), but
-<code>--adalora-target-rank</code> in <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsTrainCommand.swift"><code>ModelsTrainCommand.swift</code></a>
-is rejected pending wiring into the training loop.</td>
+<td>supported</td>
+<td>Full AdaLoRA training schedule (smoothed importance and uncertainty
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>I</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>⋅</mo><msup><mi>U</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\bar{I}^{(t)} \cdot U^{(t)}</annotation></semantics></math>
+per Zhang et al., active-rank scaling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>⋅</mo><msub><mi>r</mi><mtext mathvariant="normal">init</mtext></msub><mi>/</mi><msub><mi>r</mi><mtext mathvariant="normal">active</mtext></msub></mrow><annotation encoding="application/x-tex">s \cdot r_{\text{init}} / r_{\text{active}}</annotation></semantics></math>,
+configurable <code>orthRegWeight</code>,
+<code>tinit</code>/<code>tfinal</code>/<code>deltaT</code>) wired across
+all trainers (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>AdaLoRAAndQuantizedLR.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/AdaLoRALinear.swift"><code>AdaLoRALinear.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/AdaLoRALoopSupport.swift"><code>AdaLoRALoopSupport.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdaLoRATrainingOptions.swift"><code>AdaLoRATrainingOptions.swift</code></a>),
+plus PEFT <code>ADALORA</code> import (<code>lora_E</code>,
+<code>ranknum</code>, <code>rank_pattern</code>,
+<code>alpha_pattern</code>) in <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader+AdaLoRA.swift"><code>PEFTLoRAReader+AdaLoRA.swift</code></a>
+and <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+PEFT.swift"><code>LoRAUpdate+PEFT.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/617">#617</a>, <a
+href="https://github.com/goodmai/basalt/issues/1133">#1133</a>).</td>
 </tr>
 <tr>
 <td>Compacter (PHM) and OFT (orthogonal adaptation)</td>
@@ -2809,14 +2835,33 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsTrainC
 <td>Spectral and QR initialization (PiSSA, OLoRA, EVA, CorDA,
 LoRAM)</td>
 <td>2024–2025; B1</td>
-<td>not yet</td>
-<td><a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>
-rejects <code>pissa</code>, <code>olora</code>, <code>corda</code>, and
-<code>loftq</code> unless pre-converted to plain LoRA; built-in
-initialization with residual
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mtext mathvariant="normal">res</mtext></msup><annotation encoding="application/x-tex">W^{\text{res}}</annotation></semantics></math>
-is absent.</td>
+<td>supported</td>
+<td>Randomized SVD (<code>pissa</code>, <code>--svd-niter</code>),
+orthogonal QR (<code>olora</code>), activation SVD + rank redistribution
+(<code>eva</code>, <code>--eva-samples</code>,
+<code>--eva-redistribute-ranks</code>), context-oriented CorDA
+(<code>corda-ipm</code>, <code>corda-kpm</code> with low-rank Woodbury
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mtext mathvariant="normal">in</mtext></msub><mo>&gt;</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">d_{\text{in}} &gt; 4096</annotation></semantics></math>
+and <code>--corda-protected-prompts</code>), and DST-II
+(<code>loram</code>, <code>--loram-energy-select</code>) for LoRA and
+DoRA via <code>--adapter-init</code> and
+<code>--spectral-export compensated | svd-compressed | residual-base</code>
+(<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/RandomizedSVD.swift"><code>RandomizedSVD.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SpectralInitMath.swift"><code>SpectralInitMath.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SpectralInitMath+DataDriven.swift"><code>SpectralInitMath+DataDriven.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/ActivationCalibrationCollector.swift"><code>ActivationCalibrationCollector.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SpectralDoRALinear.swift"><code>SpectralDoRALinear.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SpectralLoRAAdapter+Export.swift"><code>SpectralLoRAAdapter+Export.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1133">#1133</a>);
+<code>--assume-residual-base</code> and <code>quant_aligned_init</code>
+supported during serve and <code>basalt models convert</code>.</td>
 </tr>
 <tr>
 <td>Alternative low-rank and nonlinear bases (VeRA, FourierFT, HiRA,
@@ -2830,14 +2875,19 @@ RoRA, LR-LoRA, RED)</td>
 <td>LoRA+ (asymmetric step
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>B</mi></msub><mo>=</mo><mi>λ</mi><msub><mi>η</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">\eta_B = \lambda \eta_A</annotation></semantics></math>)</td>
 <td>2024; B2</td>
-<td>not yet</td>
-<td>Trainers apply a single <code>--learning-rate</code> to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
-(<code>QuantizedLRPolicy</code> in <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>AdaLoRAAndQuantizedLR.swift</code></a>
-scales LR only by base bitwidth).</td>
+<td>supported</td>
+<td>Fully wired across CLI/MCP/Compose v2
+(<code>--lora-plus-ratio</code>, <code>loraPlusRatio</code>,
+<code>lora_plus_ratio</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/SpectralVeRAConfig.swift"><code>LoRAPlusMath</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/TrainingOptimizerFactory.swift"><code>TrainingOptimizerFactory.swift</code></a>),
+with full checkpoint/resume across AdamW, Muon, MuonClip, and SOAP in <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/AdapterCheckpoint+OptimizerState.swift"><code>AdapterCheckpoint+OptimizerState.swift</code></a>
+and <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>QuantizedLRPolicy</code></a>
+guards (<a
+href="https://github.com/goodmai/basalt/issues/1132">#1132</a>).</td>
 </tr>
 <tr>
 <td>GaLore and Q-GaLore (low-rank gradient projection)</td>
@@ -2903,11 +2953,29 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quanti
 <tr>
 <td>LoftQ, QA-LoRA, QPiSSA, IR-QLoRA</td>
 <td>2023–2024</td>
-<td>not yet</td>
-<td>No iterative SVD compensation before training
-(<code>PEFTLoRAReader.swift</code> rejects
-<code>loftq</code>/<code>pissa</code>) and no quantized merging without
-dequantization.</td>
+<td>supported</td>
+<td>Streaming residual initialization via
+<code>--quant-recipe loftq | qpissa | ir-qlora</code> and
+<code>--adapter-init loftq | qpissa | ir-qlora</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/QuantAlignedConverter.swift"><code>QuantAlignedConverter.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/QuantAlignedInitializers.swift"><code>QuantAlignedInitializers.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/QuantAlignedInitializers+IR.swift"><code>QuantAlignedInitializers+IR.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/RandomizedSVD.swift"><code>RandomizedSVD.swift</code></a>),
+group-wise zero-dequantization QA-LoRA merging
+(<code>--adapter-method qalora</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/QALoRALinear.swift"><code>QALoRALinear.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+ZeroDequant.swift"><code>LoRAUpdate+ZeroDequant.swift</code></a>),
+IRC in IR-QLoRA (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/IRQLoRALinear.swift"><code>IRQLoRALinear.swift</code></a>),
+and residual adapter loading via <code>--initial-adapter</code> and
+<code>quant_aligned_init</code> in <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>
+(<a
+href="https://github.com/goodmai/basalt/issues/1131">#1131</a>).</td>
 </tr>
 <tr>
 <td>PV-Tuning (post-quantization optimization of codes and scales)</td>
@@ -3025,8 +3093,16 @@ Preference Alignment, Distillation, and RL Post-Training
 <tr>
 <td>RLHF with PPO (reward model + PPO-ptx critic)</td>
 <td>2022</td>
-<td>not yet</td>
-<td>Separate reward and PPO critic models are not supported.</td>
+<td>supported</td>
+<td>Compact shared-backbone trainer (<code>RewardHeadTrainer</code>,
+<code>PPOTrainer</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/PPOTrainer.swift"><code>PPOTrainer.swift</code></a>):
+frozen final-hidden extractor, Bradley–Terry <code>reward_head</code>,
+clipped surrogate + <code>value_head</code> critic with GAE, Schulman KL
+clamp <code>[-20, 20]</code>, and <code>ppo-ptx</code> NLL anchor
+(<code>--ppo</code>, <code>--ppo-reward-pairs</code>,
+<code>--ppo-reward-head</code>, <code>--ppo-ptx-dataset</code>, <a
+href="https://github.com/goodmai/basalt/issues/1135">#1135</a>).</td>
 </tr>
 <tr>
 <td>DPO and ADPO</td>
@@ -3048,28 +3124,44 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/ADPOTr
 <tr>
 <td>GRPO / DAPO and RLVR</td>
 <td>2024–2025; B4</td>
-<td>partial</td>
-<td><code>basalt models train --grpo</code> (<a
+<td>supported</td>
+<td><code>basalt models train --grpo</code> / <code>--dapo</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/GRPOTrainer.swift"><code>GRPOTrainer.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/GRPOTrainer+RLVR.swift"><code>GRPOTrainer+RLVR.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRAdvantage.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/RLVREnvVerifiers.swift"><code>RLVREnvVerifiers.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/GRPOTrainingOptions.swift"><code>GRPOTrainingOptions.swift</code></a>,
 <a href="https://github.com/goodmai/basalt/issues/822">#822</a>, <a
-href="https://github.com/goodmai/basalt/pull/840">#840</a>) implements
-group rollouts, reward standardization, PPO clipping, and KL penalty
-(verified on fixtures; on real tasks with zero reward variance, updates
-are skipped), while <code>train_experts</code> filters trajectories via
-a verifier with KL rollback; DAPO-specific techniques (Clip-Higher,
-dynamic sampling, token-level <code>loss_type="dapo"</code>, overlong
-shaping) are not implemented.</td>
+href="https://github.com/goodmai/basalt/pull/1091">#1091</a>, <a
+href="https://github.com/goodmai/basalt/issues/1134">#1134</a>)
+implements Clip-Higher, <code>DynamicPromptPool</code>, token-level
+<code>loss_type="dapo"</code>, overlong shaping, and deterministic
+verifiers (<code>arithmetic</code>, <code>math</code>,
+<code>chess</code>, <code>draughts100</code>, <code>rubik</code>,
+offline <code>@sha256:</code> <code>code</code>).</td>
 </tr>
 <tr>
 <td>ORPO, SimPO, KTO, RLOO, and GDPO</td>
 <td>2024–2026</td>
-<td>not yet</td>
-<td>Reference-free losses (<code>ORPO</code>, <code>SimPO</code>),
-unpaired <code>KTO</code>, <code>RLOO</code>, and multi-objective
-<code>GDPO</code> are not implemented (<code>OfflineDPOTrainer</code>
-requires
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mtext mathvariant="normal">ref</mtext></msub><annotation encoding="application/x-tex">\pi_{\text{ref}}</annotation></semantics></math>
-log-probabilities).</td>
+<td>supported</td>
+<td>Reference-free losses (<code>ORPO</code>, <code>SimPO</code>) and
+unpaired <code>KTO</code> in <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/OfflineDPOTrainer.swift"><code>OfflineDPOTrainer.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/pull/1092">#1092</a>,
+<code>--kto-z0-ema-decay</code>, <code>--entropy-check-every</code>,
+two-stage SFT→SimPO <code>beta=2.0</code>, <a
+href="https://github.com/goodmai/basalt/issues/1135">#1135</a>);
+<code>RLOO</code> and multi-channel <code>GDPO</code> normalized
+advantages in <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRAdvantageMath</code></a>
+(<code>--grpo-advantage rloo|gdpo</code>, <a
+href="https://github.com/goodmai/basalt/issues/1134">#1134</a>).</td>
 </tr>
 <tr>
 <td>Knowledge and reasoning distillation (Sequence KD and On-Policy
@@ -3104,14 +3196,29 @@ Composition, Weight Surgery, KV Co-Design, and Prompt Evolution
 <tr>
 <td>DARE + TIES-Merging, LoRA Soups (CAT), and MoE-LoRA</td>
 <td>2023–2025; B5</td>
-<td>partial</td>
-<td><a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SuperAdapterComposer.swift"><code>SuperAdapterComposer.swift</code></a>
-performs weighted linear composition of LoRA adapters into
-<code>adapters.safetensors</code> without cross-term noise
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>i</mi></msub><msub><mi>A</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">B_i A_j</annotation></semantics></math>,
-but lacks TIES Trim/Elect-Sign/Disjoint-Merge, DARE dropout, and
-per-token MoE-LoRA routing.</td>
+<td>supported</td>
+<td><code>basalt models compose</code> (<code>block-stack</code>,
+<code>task-arithmetic</code>, <code>ties</code>,
+<code>dare-linear</code>, <code>dare-ties</code>, <code>cat</code>,
+<code>moe</code> with
+<code>--moe-shared-a</code>/<code>--moe-dataset</code>),
+<code>--adapter-method moe-lora</code> training/serving and
+<code>--moe-fuse-mean</code> conversion, REST
+<code>POST /v1/models/compose</code>, MCP <code>adapter_compose</code>
+and <code>train_experts</code>; <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SuperAdapterComposer.swift"><code>SuperAdapterComposer.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/AdapterMergeComposer.swift"><code>AdapterMergeComposer.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/CATAdapterTrainer.swift"><code>CATAdapterTrainer.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/MoELoRALinear.swift"><code>MoELoRALinear.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/MoELoRAAdapter.swift"><code>MoELoRAAdapter.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/UniversalAdapterComposer.swift"><code>UniversalAdapterComposer.swift</code></a>
+(<a
+href="https://github.com/goodmai/basalt/issues/1136">#1136</a>).</td>
 </tr>
 <tr>
 <td>Self-Rewriting (gradient-free weight self-editing)</td>
@@ -3207,8 +3314,100 @@ implemented.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Total: 33 rows — 12 supported, 9 partial, 12 not
-yet.</strong></p>
+<h3
+id="5-wave-1217-quantization-pareto-artifact-provenance-and-runtime-integration-20262027">5.
+Wave 12–17 Quantization Pareto, Artifact Provenance, and Runtime
+Integration (2026–2027)</h3>
+<table>
+<thead>
+<tr>
+<th>Method / mechanism</th>
+<th>Chapter (year)</th>
+<th>Status in <code>basalt</code></th>
+<th>Where in <code>basalt</code> (symbols, files, issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Silicon Quantization Pareto &amp; Outlier Calibration (Waves
+12–17)</td>
+<td>2026; #1214</td>
+<td>supported</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationParetoCore.swift"><code>QuantizationParetoCore.swift</code></a>
+(<code>QuantizationParetoAnalyzer</code>, Zero-Swap Watchdog over
+<code>vm_stat</code>), <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationPolicyCore.swift"><code>QuantizationPolicyCore.swift</code></a>
+(<code>QuantizationPolicyEngine</code>), <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/OutlierCalibrationPass.swift"><code>OutlierCalibrationPass.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/docs/research/apple-silicon-quantization-pareto-2026.md">apple-silicon-quantization-pareto-2026.md</a>,
+and <a
+href="https://github.com/goodmai/basalt/blob/main/scripts/quant_pareto_runner.swift"><code>quant_pareto_runner.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1214">#1214</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td><code>.bslt</code> RFC-001 Container &amp; Lockfile Provenance
+(<code>BSL-301</code>..<code>BSL-303</code>)</td>
+<td>2026; RFC-001</td>
+<td>supported</td>
+<td>16 KiB-aligned <code>.bslt</code> artifact packaging &amp; zero-copy
+mmap (<code>--container bslt</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Artifact/BSLTFormat.swift"><code>BSLTFormat.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Artifact/BSLTContainerIO.swift"><code>BSLTContainerIO.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/UniversalModelConverter+BSLT.swift"><code>UniversalModelConverter+BSLT.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/docs/rfc/RFC-001.md">RFC-001</a>)
+plus <code>basalt lock</code> / <code>basalt explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RuntimePlan/BasaltLockfile.swift"><code>BasaltLockfile.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RuntimePlan/ExecutionPlanManifest.swift"><code>ExecutionPlanManifest.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1225">#1225</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>Wave 12–17 Model &amp; Quant Parity (<code>Qwen4</code>
+MACaQ/MTP/PLE, <code>Gemma 4</code>, <code>Inkling 2</code>,
+<code>GigaChat4</code>, <code>Granite Docling V2</code>,
+<code>Unlimited-SVG</code>)</td>
+<td>2026</td>
+<td>supported</td>
+<td><code>Qwen4</code> MACaQ + fused Metal primitives (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4Model.swift"><code>Qwen4Model.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4MoePLE.swift"><code>Qwen4MoePLE.swift</code></a>,
+<code>#1205</code>, <code>#1232</code>), <code>Gemma 4</code>
+(<code>CellGemmaQuantizationGuard</code>,
+<code>MedGemma2RuntimeAdapter</code>, PV-MACaQ 3.2 bpw),
+<code>Inkling 2</code> P1–P3 (<code>#650</code>), <code>GigaChat4</code>
+(<code>#894</code>), <code>GraniteDocling</code> V2
+(<code>granite_docling_v2</code>), and <code>DeepSeek-VL2</code> +
+<code>Unlimited-SVG</code> (<code>SVGStreamSanityHarness</code>,
+<code>#1235</code>, <code>#1239</code>).</td>
+</tr>
+<tr>
+<td>Adaptive Runtime &amp; Dynamic Topology Planning
+(<code>BSL-101..402</code>)</td>
+<td>2026–2027</td>
+<td>supported</td>
+<td><code>BSL-101</code> (<code>TensorTopologyScanner</code>,
+<code>ArchitectureIntrospector</code>, <code>BSL-401</code> exotic IR),
+<code>BSL-103</code> (<code>UMACapacityPlanner</code>,
+<code>MemoryGovernor</code>), <code>BSL-201</code>
+(<code>DynamicGraphAssembler</code>, <code>LazyWeightStore</code>), and
+<code>BSL-202</code> (<code>AdaptiveKVScheduler</code>) enforcing
+quantized/adapted UMA budgets (<a
+href="https://github.com/goodmai/basalt/issues/1217">#1217</a>, <a
+href="https://github.com/goodmai/basalt/pull/1235">#1235</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total (updated through Waves 12–17, 2026-12-09): 37 rows — 25
+supported, 5 partial, 7 not yet.</strong></p>
 <h2 id="bibliography"><strong>Bibliography</strong></h2>
 <p>The bibliographic index includes <strong>141 primary sources</strong>
 (scientific papers, systematic surveys, technical reports, and open

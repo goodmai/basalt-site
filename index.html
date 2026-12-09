@@ -11,8 +11,8 @@
         localStorage.getItem('color-scheme') ?? 'light dark';
     } catch {}
   </script>
-  <title>Basalt v0.13.0 — Your Mac Is the AI Lab Now · Apple Silicon MLX &amp; ANE</title>
-  <meta name="description" content="Basalt v0.13.0: native Swift 6.4 inference server (OpenAI, Anthropic, MCP), Inkling 2 Mini looped MoE (--mtp 49.8 tok/s), NVFP4 &amp; automatic lossless ModelOpt import, Gemma 4 K=V shared-row KV, PEFT LoRA load &amp; fused export, Video Studio, PV-MACaQ, ZONOS3-Mini 44.1 kHz, 117 Compose profiles, 65+ verified models, and macOS 27 Liquid Glass app.">
+  <title>Basalt v0.17.0 — Your Mac Is the AI Lab Now · Apple Silicon MLX &amp; ANE</title>
+  <meta name="description" content="Basalt v0.17.0: native Swift 6.4 inference server (OpenAI, Anthropic, MCP), 219 supported model_types, Qwen4-35B-A3B MACaQ 3-bit with fast --expert-streaming &amp; NGramRowStore, Adaptive Runtime (BSL-101..402) &amp; .bslt RFC-001 containers, Model X-Ray (Glass-Box) &amp; BasaltAdditive (Monograph I 83/120, II 32/33, III 28/28), Inkling 2 Mini (--mtp 49.8 tok/s), NVFP4 &amp; ModelOpt, ZONOS3-Mini 44.1 kHz, 117 Compose profiles, and macOS 27 Liquid Glass app.">
   <link rel="canonical" href="https://bas-alt.vercel.app/">
   <meta property="og:url" content="https://bas-alt.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
@@ -35,7 +35,7 @@
       <a class="brand-link" href="#">
         <img src="assets/logo.svg" width="34" height="34" alt="" fetchpriority="high">
         <span>Basalt</span>
-        <span class="version-pill">v0.13.0</span>
+        <span class="version-pill">v0.17.0</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary" data-i18n-aria="nav_label">
@@ -47,6 +47,7 @@
         <a href="#docs" data-i18n="nav_docs">Documentation</a>
         <a href="monograph/" data-i18n="nav_monograph">Monograph I</a>
         <a href="monograph/finetune/" data-i18n="nav_monograph2">Monograph II</a>
+        <a href="monograph/additive/" data-i18n="nav_monograph3">Monograph III</a>
       </nav>
 
       <div class="header-controls">
@@ -128,7 +129,7 @@
           <span class="theme-label-dark"><span aria-hidden="true">🌙</span> <span class="sr-only" data-i18n="theme_to_dark">Switch to dark theme</span></span>
           <span class="theme-label-light"><span aria-hidden="true">☀️</span> <span class="sr-only" data-i18n="theme_to_light">Switch to light theme</span></span>
         </button>
-        <a class="icon-control" href="https://huggingface.co/collections/goodmai/basalt-v0130-inference-speech-and-quantization-stack-6af94bed95c64cce97e188fc" target="_blank" rel="noopener">🤗 HF</a>
+        <a class="icon-control" href="https://huggingface.co/collections/goodmai/basalt-inference-and-quantization-stack-6af94bed95c64cce97e188fc" target="_blank" rel="noopener">🤗 HF</a>
         <a class="icon-control" href="https://github.com/goodmai/basalt" target="_blank" rel="noopener">⭐ GitHub</a>
       </div>
     </div>
@@ -142,9 +143,9 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow-row">
-            <a class="eyebrow-badge" href="https://github.com/goodmai/basalt/releases/tag/v0.13.0" target="_blank" rel="noopener">
+            <a class="eyebrow-badge" href="https://github.com/goodmai/basalt/releases/tag/v0.17.0" target="_blank" rel="noopener">
               <span aria-hidden="true">🚀</span>
-              <span data-i18n="badge_release">Release v0.13.0 · Swift 6.4 · macOS 27+</span>
+              <span data-i18n="badge_release">Release v0.17.0 · Swift 6.4 · macOS 27+</span>
             </a>
             <a class="eyebrow-badge" href="https://huggingface.co/goodmai" target="_blank" rel="noopener">
               <span aria-hidden="true">🤗</span>
@@ -158,7 +159,7 @@
           </h1>
 
           <p class="hero-lead" data-i18n="hero_lead">
-            Serve, train, quantize, compose and dissect open LLMs, phased 24 GB Video Studio (LTX-2.5, Kandinsky 6.0, Wan 2.2), 44.1 kHz duplex speech, OCR and 2K image synthesis on Apple Silicon. One Swift 6.4 binary speaks OpenAI API, Anthropic API and MCP with a native macOS 27 Liquid Glass app on top. Zero Python at runtime.
+            Serve, train, quantize, compose and dissect 219 supported model_types—from Qwen4-35B-A3B MACaQ 3-bit with fast --expert-streaming and NGramRowStore to Inkling 2 Mini, 24 GB Video Studio (LTX-2.5, Kandinsky 6.0, Wan 2.2), 44.1 kHz duplex speech, OCR and Glass-Box additive XAI—via one Swift 6.4 binary (Adaptive Runtime, .bslt RFC-001, OpenAI/Anthropic APIs, MCP) and a native macOS 27 Liquid Glass app. Zero Python at runtime.
           </p>
 
           <div class="cta-group">
@@ -280,21 +281,21 @@ ANTHROPIC_BASE_URL=http://localhost:8080 ANTHROPIC_AUTH_TOKEN=local claude</code
           <article class="bento-card reveal-card" data-tone="cobalt">
             <span class="card-icon" aria-hidden="true">⚡</span>
             <h3 data-i18n="f1_title">High-Speed Inference Behind Familiar APIs</h3>
-            <p data-i18n="f1_desc">Connect Claude Code, Cursor, OpenAI SDKs, OpenCode and aider in one line. Inkling 2 Mini looped MoE hits 49.8 tok/s with --mtp and recalls 37.5K passkey in 14.5 GB (#650); Ornith-1.5-35B-A3B MACaQ hits 64–75 tok/s; Gemma 4 K=V shared-row KV cuts 32K–128K KV 1.5×; Qwen3-Coder-Next, BailingHybrid, --rope-yarn and short-room MoE auto-streaming run with 0 swap.</p>
+            <p data-i18n="f1_desc">Connect Claude Code, Cursor, OpenAI SDKs, OpenCode and aider in one line across 219 supported model_types. Qwen4-35B-A3B MACaQ 3-bit runs at 34.27 tok/s on 24 GB via fast --expert-streaming + NGramRowStore SSD PLE; Inkling 2 Mini looped MoE hits 49.8 tok/s with --mtp and recalls 37.5K passkey in 14.5 GB (#650); Ornith-1.5-35B-A3B MACaQ hits 64–75 tok/s; Gemma 4 K=V shared-row KV cuts 32K–128K KV 1.5×.</p>
             <div class="tag-row">
               <span class="chip">OpenAI + Anthropic + MCP</span>
-              <span class="chip">Inkling 2 · 49.8 tok/s</span>
-              <span class="chip">Gemma 4 K=V · --rope-yarn</span>
+              <span class="chip">Qwen4-35B · 34.27 tok/s</span>
+              <span class="chip">219 model_types · NGramRowStore</span>
             </div>
           </article>
 
           <article class="bento-card reveal-card" data-tone="amber">
             <span class="card-icon" aria-hidden="true">🧬</span>
-            <h3 data-i18n="f2_title">Universal Converter: NVFP4, ModelOpt, PV-MACaQ &amp; PEFT LoRA</h3>
-            <p data-i18n="f2_desc">Convert any-to-any across NVFP4 (with automatic lossless NVIDIA ModelOpt shard-streamed import, 32 GB → 4.6 GB peak, #677/#794), PV-MACaQ (2.1× gpt-oss MoE decode, +52% speed &amp; −33% RAM on Qwen3.5-9B), QTIP, E8P, FlatQuant, LIRQuant &amp; SINQ — plus harness-hub PEFT LoRA load &amp; fused export (#675).</p>
+            <h3 data-i18n="f2_title">Universal Converter, .bslt RFC-001 &amp; Adaptive Runtime</h3>
+            <p data-i18n="f2_desc">Convert any-to-any across .bslt RFC-001 16 KiB zero-copy mmap containers (basalt lock / basalt explain, BSL-101..402 Adaptive Runtime), NVFP4 (automatic lossless NVIDIA ModelOpt shard-streamed import, 32 → 4.6 GB peak), PV-MACaQ &amp; MACaQ e-means, QTIP, E8P, FlatQuant, LIRQuant &amp; SINQ — plus PEFT LoRA load &amp; fused export.</p>
             <div class="tag-row">
-              <span class="chip">NVFP4 + ModelOpt Auto</span>
-              <span class="chip">PV-MACaQ + QTIP / E8P</span>
+              <span class="chip">.bslt RFC-001 · BSL-101..402</span>
+              <span class="chip">NVFP4 + PV-MACaQ / QTIP</span>
               <span class="chip">PEFT LoRA Fused Export</span>
             </div>
           </article>
@@ -323,11 +324,11 @@ ANTHROPIC_BASE_URL=http://localhost:8080 ANTHROPIC_AUTH_TOKEN=local claude</code
 
           <article class="bento-card reveal-card" data-tone="emerald">
             <span class="card-icon" aria-hidden="true">🔬</span>
-            <h3 data-i18n="f5_title">Model X-Ray, Self-Rewriting, GQA Surgery &amp; HITL Governance</h3>
-            <p data-i18n="f5_desc">Inspect MACaQ layer manifests, per-token logprobs &amp; hallucination risk (/v1/xray/tokens), experimental Self-Rewriting with copy-on-write WeightCopy isolation (basalt selfedit, #676/#770), Score d’influence head attribution, GQA patching, Belnap SIXTEEN_3 gating, and hardened virtual-key admin isolation + HITL approvals.</p>
+            <h3 data-i18n="f5_title">Model X-Ray (Glass-Box), BasaltAdditive &amp; HITL Governance</h3>
+            <p data-i18n="f5_desc">Monograph coverage: I 83/120 · II 32/33 · III 28/28 (BasaltAdditive / BasaltAdditiveMLX: EBM, NAM, GAMformer, CALM, Faith/Poly/Odd/ProxySHAP, Auto-Rubric, SARM &amp; SHAP-RM). Inspect MACaQ layers, per-token logprobs (/v1/xray/tokens), copy-on-write Self-Rewriting (basalt selfedit), GQA patching, Belnap SIXTEEN_3 gating &amp; HITL approvals.</p>
             <div class="tag-row">
-              <span class="chip">/v1/xray/tokens</span>
-              <span class="chip">basalt selfedit</span>
+              <span class="chip">Monographs 83/120 · 32/33 · 28/28</span>
+              <span class="chip">BasaltAdditive + /v1/xray/*</span>
               <span class="chip">HITL + Virtual Keys</span>
             </div>
           </article>
@@ -791,7 +792,7 @@ basalt compose up 256gb-coding-agent</code></pre>
         </div>
 
         <div style="margin-block-start: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <a class="btn btn-hf" href="https://huggingface.co/collections/goodmai/basalt-v0130-inference-speech-and-quantization-stack-6af94bed95c64cce97e188fc" target="_blank" rel="noopener" data-i18n="hf_browse_all">🤗 Browse all 65+ models in the Hugging Face Collection →</a>
+          <a class="btn btn-hf" href="https://huggingface.co/collections/goodmai/basalt-inference-and-quantization-stack-6af94bed95c64cce97e188fc" target="_blank" rel="noopener" data-i18n="hf_browse_all">🤗 Browse all 65+ models in the Hugging Face Collection →</a>
           <a class="btn" href="https://huggingface.co/Bosalt" target="_blank" rel="noopener" data-i18n="hf_bosalt_org">Bosalt Org on HF →</a>
         </div>
       </div>
@@ -914,11 +915,11 @@ basalt compose up 256gb-coding-agent</code></pre>
           </a>
           <a class="doc-card reveal-card" href="https://github.com/goodmai/basalt/blob/main/docs/architecture.md" data-doc="architecture.md" target="_blank" rel="noopener">
             <strong data-i18n="d8_title">Architecture &amp; Modules</strong>
-            <span data-i18n="d8_desc">BasaltFoundationModels SDK, VideoRunnerCore, TieredKVHierarchyCore &amp; Swift 6.4 zero-hatch concurrency</span>
+            <span data-i18n="d8_desc">Adaptive Runtime (BSL-101..402), .bslt RFC-001, BasaltFoundationModels SDK, BasaltAdditive &amp; Swift 6.4 zero-hatch concurrency</span>
           </a>
           <a class="doc-card reveal-card" href="https://github.com/goodmai/basalt/blob/main/docs/models.md" data-doc="models.md" target="_blank" rel="noopener">
             <strong data-i18n="d9_title">Supported Models &amp; Families</strong>
-            <span data-i18n="d9_desc">Inkling 2 Mini, Gemma 4 NVFP4/31B, Qwen3.8 PV-MACaQ, Qwen3-Coder-Next, BailingHybrid, Ornith 35B &amp; ZONOS3</span>
+            <span data-i18n="d9_desc">219 supported model_types: Qwen4-35B-A3B MACaQ, Inkling 2 Mini, Gemma 4 NVFP4/31B, Qwen3.8, Raon-1, LFM3, Ornith 35B &amp; ZONOS3</span>
           </a>
           <a class="doc-card reveal-card" href="https://github.com/goodmai/basalt/blob/main/docs/pipelines.md" data-doc="pipelines.md" target="_blank" rel="noopener">
             <strong data-i18n="d10_title">Multimodal Pipelines</strong>
@@ -934,7 +935,7 @@ basalt compose up 256gb-coding-agent</code></pre>
           </a>
           <a class="doc-card reveal-card" href="https://github.com/goodmai/basalt/blob/main/docs/research-foundations.md" data-doc="research-foundations.md" target="_blank" rel="noopener">
             <strong data-i18n="d13_title">Research Foundations &amp; Gratitude</strong>
-            <span data-i18n="d13_desc">95+ cited papers, mathematical proofs across 10 domains and acknowledgements to authors</span>
+            <span data-i18n="d13_desc">95+ cited papers, mathematical proofs across 10 domains &amp; Monographs I (83/120), II (32/33) and III (28/28)</span>
           </a>
         </div>
 
@@ -949,7 +950,7 @@ basalt compose up 256gb-coding-agent</code></pre>
 
         <div class="accordion" id="faq-accordion" aria-labelledby="faq-heading">
           <details>
-            <summary data-i18n="q1">What Mac hardware and OS are required for Basalt v0.13.0?</summary>
+            <summary data-i18n="q1">What Mac hardware and OS are required for Basalt v0.17.0?</summary>
             <div class="details-body" data-i18n="a1">Any Apple Silicon Mac (M1–M4, 16 GB to 256+ GB unified memory) running macOS 27+. Run the prebuilt binary in two lines without Xcode, or build from source with Xcode 27.0+ (Swift 6.4 + MetalToolchain). Zero Python, Conda or Docker at runtime.</div>
           </details>
           <details>
@@ -970,7 +971,7 @@ basalt compose up 256gb-coding-agent</code></pre>
        ===================================================================== -->
   <dialog id="quickstart-dialog" closedby="any" aria-labelledby="qs-title">
     <div class="dialog-head">
-      <h2 id="qs-title" data-i18n="qs_title">⚡ Basalt v0.13.0 Quickstart</h2>
+      <h2 id="qs-title" data-i18n="qs_title">⚡ Basalt v0.17.0 Quickstart</h2>
       <button type="button" class="icon-control" commandfor="quickstart-dialog" command="close" aria-label="Close dialog" data-i18n-aria="qs_close">✕</button>
     </div>
     <p style="margin-top: 0; color: var(--text-muted); font-size: 0.93rem;" data-i18n="qs_lead">Install the CLI via Homebrew or build the native Basalt.app bundle from source:</p>
@@ -1014,15 +1015,15 @@ open .build/Basalt.app</code></pre>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Basalt v0.13.0</strong> · MIT © 2026 <a href="https://github.com/goodmai" target="_blank" rel="noopener">goodmai</a>
+        <strong>Basalt v0.17.0</strong> · MIT © 2026 <a href="https://github.com/goodmai" target="_blank" rel="noopener">goodmai</a>
         <span style="opacity: 0.78; margin-inline-start: 0.5rem;" data-i18n="footer_counts">· 117 Compose Profiles · 65+ Verified Models (goodmai HF)</span>
       </div>
       <div class="footer-links">
         <a href="#compose" data-i18n="footer_compose">117 Compose Profiles</a>
-        <a href="https://huggingface.co/collections/goodmai/basalt-v0130-inference-speech-and-quantization-stack-6af94bed95c64cce97e188fc" target="_blank" rel="noopener" data-i18n="footer_models">HF Models (65+)</a>
+        <a href="https://huggingface.co/collections/goodmai/basalt-inference-and-quantization-stack-6af94bed95c64cce97e188fc" target="_blank" rel="noopener" data-i18n="footer_models">HF Models (65+)</a>
         <a href="https://github.com/goodmai/basalt/blob/main/README.md" data-readme="1" target="_blank" rel="noopener" data-i18n="footer_readme">Docs (README)</a>
         <a href="https://github.com/goodmai/basalt" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/goodmai/basalt/releases/tag/v0.13.0" target="_blank" rel="noopener">Release v0.13.0</a>
+        <a href="https://github.com/goodmai/basalt/releases/tag/v0.17.0" target="_blank" rel="noopener">Release v0.17.0</a>
         <a href="https://goodmai-run-with-basalt.static.hf.space/" target="_blank" rel="noopener">Run with Basalt (HF Space)</a>
         <a href="https://huggingface.co/goodmai" target="_blank" rel="noopener">huggingface.co/goodmai</a>
       </div>
