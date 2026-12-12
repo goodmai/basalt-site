@@ -91,7 +91,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="./">Monograph II</a> · <a href="../additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="./">Monograph II</a> · <a href="../additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
 <header id="title-block-header">
 <h1 class="title">大型神经网络微调方法的编年体演化（2018–2027）：分类体系、数学机制、基准测试与协议</h1>
 </header>
@@ -151,7 +151,9 @@ href="https://github.com/goodmai/basalt/issues/1075">#1075</a> ·
 由俄文原版借助 AI 翻译，以<a href="ru.html">俄文版</a>为准。 · 语言：<a
 href="ru.html">Русский</a> · <a href="en.html">English</a> · <a
 href="fr.html">Français</a> · <a href="es.html">Español</a> ·
-<strong>中文</strong> · <a href="ar.html">العربية</a></p>
+<strong>中文</strong> · <a href="ar.html">العربية</a> · <a
+href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a
+href="sw.html">Kiswahili</a></p>
 <h2 id="引言"><strong>引言</strong></h2>
 <p>2018 至 2027
 年间大型神经网络微调（fine-tuning）的演化，呈现出一条从耗费资源更新模型全部参数，逐步转向低维子空间精细适应、硬件原生
@@ -2403,168 +2405,192 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a hr
 <span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a><span class="co">#     --adapter-path ./adapters/private_dora</span></span></code></pre></div>
 <h2 id="附录-cbasalt-微调方法支持矩阵"><strong>附录
 C：<code>basalt</code> 微调方法支持矩阵</strong></h2>
-<p>本附录将本专著涵盖的微调机制与协议（2018–2027）与
-<code>basalt</code>（<code>main</code>、<code>v0.14.0+</code>）截至 2026
-年 12 月 3 日的实际支持状态一一对应。仅当机制可通过已注册的 CLI
-命令、参数标志、REST 路由、<code>QuantizationTarget</code> 目标或 MCP
-工具配合真实权重实际运行时，才标注为“<strong>已支持</strong>”；尚未接入
-CLI/训练器的内部雏形、部分覆盖或延后实验标志则标注为“<strong>部分支持</strong>”。</p>
-<p>第二部专著对应各行的习题集检查清单维护于 issue <a
+<p>本附录将本专著涵盖的微调机制与协议（2018–2027）映射到截至 2026 年 12
+月 11 日的 <code>basalt</code>
+状态（<code>main</code>，<code>v0.18.0</code> / 第 12–17
+波）。仅当机制可通过已注册的 CLI 命令、参数标志、REST
+路由、<code>QuantizationTarget</code> 目标或 MCP
+工具在真实权重上调用时，才标记为“<strong>已支持</strong>”；未接入
+CLI/训练器的内部脚手架、部分覆盖或推迟的实验性标志标记为“<strong>部分支持</strong>”。</p>
+<p>第二部专著习题集中这些行的核对清单维护于 issue <a
 href="https://github.com/goodmai/basalt/issues/1075">#1075</a>（作为第一部专著习题集
 <a href="https://github.com/goodmai/basalt/issues/816">#816</a>
 的补充）。</p>
-<h3 id="1-经典迁移选择性方法与-peft-重参数化20182026">1.
-经典迁移、选择性方法与 PEFT 重参数化（2018–2026）</h3>
+<h3 id="1-经典迁移学习选择性方法与-peft-重参数化20182026">1.
+经典迁移学习、选择性方法与 PEFT 重参数化（2018–2026）</h3>
 <table>
 <thead>
 <tr>
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ULMFiT（判别式 LR、STLR、渐进式解冻）</td>
+<td>ULMFiT（判别式学习率、STLR、逐层解冻）</td>
 <td>2018</td>
 <td>尚未支持</td>
 <td><code>basalt</code> 训练器训练 PEFT
-适配器或词表稀疏行，而非带逐层调度的全量模型。</td>
+适配器或稀疏词表行，而非采用逐层调度训练完整模型。</td>
 </tr>
 <tr>
 <td>加性适配器（AdapterH / AdapterP、MAM、UniPELT）</td>
 <td>2019, 2022</td>
 <td>尚未支持</td>
-<td>未实现串行与并行瓶颈适配器（采用零推理延迟的适配器）。</td>
+<td>未实现串行与并行瓶颈适配器（转而采用推理零延迟适配器）。</td>
 </tr>
 <tr>
-<td>选择性与稀疏适应（Diff
+<td>选择性与稀疏适配（Diff
 Pruning、BitFit、FishMask、SHiRA、WaveFT）</td>
 <td>2020–2026</td>
 <td>部分支持</td>
-<td>已实现针对嵌入层与 <code>lm_head</code> 单独行的稀疏微调（<a
+<td>已实现单个 embedding 与 <code>lm_head</code> 行的稀疏微调（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/SparseTokenRowTrainer.swift"><code>SparseTokenRowTrainer.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/SparseTokenRowAdapter.swift"><code>SparseTokenRowAdapter.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/SparseTokenRowAdapter.swift"><code>SparseTokenRowAdapter.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/981">#981</a>、<a
-href="https://github.com/goodmai/basalt/pull/984">#984</a>）；尚无 Diff
-Pruning / FishMask 掩码与 WaveFT 小波方法。</td>
+href="https://github.com/goodmai/basalt/pull/984">#984</a>）；缺失 Diff
+Pruning / FishMask 掩码与 WaveFT 小波。</td>
 </tr>
 <tr>
 <td>Prefix-Tuning、Prompt Tuning、P-Tuning 与 (IA)³</td>
 <td>2021–2022</td>
 <td>尚未支持</td>
-<td>尚未实现可训练连续前缀及激活缩放向量
+<td>未实现可训练连续前缀与激活缩放向量
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mi>k</mi></msub><mo>,</mo><msub><mi>l</mi><mi>v</mi></msub><mo>,</mo><msub><mi>l</mi><mtext mathvariant="normal">ff</mtext></msub></mrow><annotation encoding="application/x-tex">l_k, l_v, l_{\text{ff}}</annotation></semantics></math>。</td>
 </tr>
 <tr>
-<td>LoRA 与 rsLoRA（含 <em>《LoRA Without Regret》</em> 配方）</td>
+<td>LoRA 与 rsLoRA（+ <em>《LoRA Without Regret》</em> 配方）</td>
 <td>2021, 2023, 2025; B1, B2</td>
 <td>已支持</td>
 <td><code>--adapter</code>（<a
 href="https://github.com/goodmai/basalt/issues/179">#179</a>）、<code>--lora-alpha</code>
 与 <code>--rslora</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdapterScalePolicy.swift"><code>AdapterScalePolicy.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/1132">#1132</a>）、<code>basalt models train --dataset</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsTrainCommand.swift"><code>ModelsTrainCommand.swift</code></a>）、<code>basalt models distill</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsDistillCommand.swift"><code>ModelsDistillCommand.swift</code></a>）、<code>basalt compose train</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ComposeCommand+Train.swift"><code>ComposeCommand+Train.swift</code></a>）、MCP
 <code>train_experts</code> / <code>adapter_apply</code>、支持
 <code>use_rslora</code> 的 PEFT 导入（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>）以及转换时融合（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>）及转换期合并（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/UniversalModelConverter+Adapter.swift"><code>UniversalModelConverter+Adapter.swift</code></a>）。</td>
 </tr>
 <tr>
-<td>DoRA（幅值与方向分解）</td>
+<td>DoRA（幅度与方向分解）</td>
 <td>2024; B1, B2, B6</td>
 <td>已支持</td>
-<td>完整支持训练、服务与转换融合一致性（<code>--adapter-method dora</code>、含
+<td>训练、服务与转换/合并全路径对齐（<code>--adapter-method dora</code>、带
 <code>1e-8</code> 下界的 FP32 <code>DoRALinear</code> /
-<code>QDoRALinear</code>、免反量化代数范数、NVFP4
+<code>QDoRALinear</code>、零反量化代数范数、NVFP4
 <code>globalScale</code> 保留及 <a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+LabGate.swift"><code>MLXInferenceEngine+LabGate.swift</code></a>
-中的 <code>restorable(_:)</code>、<a
+中的 <code>restorable(_:)</code>，<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+PEFT.swift"><code>LoRAUpdate+PEFT.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltApp/Library/ConvertModelSheet+Adapter.swift"><code>ConvertModelSheet+Adapter.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltApp/Library/ConvertModelSheet+Adapter.swift"><code>ConvertModelSheet+Adapter.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/1075">#1075</a>、<a
 href="https://github.com/goodmai/basalt/issues/1132">#1132</a>）。</td>
 </tr>
 <tr>
 <td>AdaLoRA（SVD 三元组与动态秩预算）</td>
 <td>2023; B1, B2</td>
-<td>部分支持</td>
-<td><code>AdaLoRAMatrixBudget</code>、<code>AdaLoRARankScheduleConfig</code>
-及纯调度器 <code>AdaLoRARankScheduler</code> 位于 <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>AdaLoRAAndQuantizedLR.swift</code></a>（<a
-href="https://github.com/goodmai/basalt/issues/617">#617</a>），但 <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsTrainCommand.swift"><code>ModelsTrainCommand.swift</code></a>
-中的 <code>--adalora-target-rank</code> 在接入训练循环前仍被拒绝。</td>
+<td>已支持</td>
+<td>完整 AdaLoRA 训练调度（Zhang 等人的平滑重要性与不确定度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>I</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>⋅</mo><msup><mi>U</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\bar{I}^{(t)} \cdot U^{(t)}</annotation></semantics></math>、活跃秩缩放
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>⋅</mo><msub><mi>r</mi><mtext mathvariant="normal">init</mtext></msub><mi>/</mi><msub><mi>r</mi><mtext mathvariant="normal">active</mtext></msub></mrow><annotation encoding="application/x-tex">s \cdot r_{\text{init}} / r_{\text{active}}</annotation></semantics></math>、可配置
+<code>orthRegWeight</code>、<code>tinit</code>/<code>tfinal</code>/<code>deltaT</code>）已接入全部训练器（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>AdaLoRAAndQuantizedLR.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/AdaLoRALinear.swift"><code>AdaLoRALinear.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/AdaLoRALoopSupport.swift"><code>AdaLoRALoopSupport.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdaLoRATrainingOptions.swift"><code>AdaLoRATrainingOptions.swift</code></a>），并支持
+PEFT <code>ADALORA</code>
+导入（<code>lora_E</code>、<code>ranknum</code>、<code>rank_pattern</code>、<code>alpha_pattern</code>，见
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader+AdaLoRA.swift"><code>PEFTLoRAReader+AdaLoRA.swift</code></a>
+与 <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+PEFT.swift"><code>LoRAUpdate+PEFT.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/617">#617</a>、<a
+href="https://github.com/goodmai/basalt/issues/1133">#1133</a>）。</td>
 </tr>
 <tr>
-<td>Compacter (PHM) 与 OFT（正交适应）</td>
+<td>Compacter（PHM）与 OFT（正交适配）</td>
 <td>2021–2024</td>
 <td>已支持</td>
-<td>通过 <code>--adapter-method phm | oft</code> 完整支持（<a
+<td>通过 <code>--adapter-method phm | oft</code> 全面支持（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PHMLinear.swift"><code>PHMLinear.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/OFTLinear.swift"><code>OFTLinear.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdapterTrainingOptions.swift"><code>AdapterTrainingOptions.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsTrainCommand.swift"><code>ModelsTrainCommand.swift</code></a>）。</td>
 </tr>
 <tr>
-<td>谱初始化与 QR 初始化（PiSSA、OLoRA、EVA、CorDA、LoRAM）</td>
+<td>谱与 QR 初始化（PiSSA、OLoRA、EVA、CorDA、LoRAM）</td>
 <td>2024–2025; B1</td>
-<td>尚未支持</td>
-<td><a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>
-在预先转换为普通 LoRA 之前拒绝
-<code>pissa</code>、<code>olora</code>、<code>corda</code> 与
-<code>loftq</code>；尚无带残差
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mtext mathvariant="normal">res</mtext></msup><annotation encoding="application/x-tex">W^{\text{res}}</annotation></semantics></math>
-的内置初始化。</td>
+<td>已支持</td>
+<td>通过 <code>--adapter-init</code> 与
+<code>--spectral-export compensated | svd-compressed | residual-base</code>
+为 LoRA/DoRA 提供随机
+SVD（<code>pissa</code>、<code>--svd-niter</code>）、正交
+QR（<code>olora</code>）、激活 SVD
+与秩重分配（<code>eva</code>、<code>--eva-samples</code>、<code>--eva-redistribute-ranks</code>）、上下文导向
+CorDA（<code>corda-ipm</code>、<code>corda-kpm</code>，对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mtext mathvariant="normal">in</mtext></msub><mo>&gt;</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">d_{\text{in}} &gt; 4096</annotation></semantics></math>
+采用低秩 Woodbury 与 <code>--corda-protected-prompts</code>）以及
+DST-II（<code>loram</code>、<code>--loram-energy-select</code>）（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/RandomizedSVD.swift"><code>RandomizedSVD.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SpectralInitMath.swift"><code>SpectralInitMath.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SpectralInitMath+DataDriven.swift"><code>SpectralInitMath+DataDriven.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/ActivationCalibrationCollector.swift"><code>ActivationCalibrationCollector.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SpectralDoRALinear.swift"><code>SpectralDoRALinear.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SpectralLoRAAdapter+Export.swift"><code>SpectralLoRAAdapter+Export.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1133">#1133</a>）；serve
+与 <code>basalt models convert</code> 支持
+<code>--assume-residual-base</code> 和
+<code>quant_aligned_init</code>。</td>
 </tr>
 <tr>
-<td>替代低秩与非线性基（VeRA、FourierFT、HiRA、RoRA、LR-LoRA、RED）</td>
+<td>替代低秩与非线性基底（VeRA、FourierFT、HiRA、RoRA、LR-LoRA、RED）</td>
 <td>2023–2026</td>
 <td>尚未支持</td>
-<td>尚未实现 VeRA 冻结随机基、FourierFT 2D-DFT、HiRA Hadamard 积及非线性
-LR-LoRA。</td>
+<td>未实现冻结随机基底（VeRA）、2D-DFT（FourierFT）、Hadamard
+积（HiRA）及非线性 LR-LoRA。</td>
 </tr>
 <tr>
 <td>LoRA+（非对称步长
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>B</mi></msub><mo>=</mo><mi>λ</mi><msub><mi>η</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">\eta_B = \lambda \eta_A</annotation></semantics></math>）</td>
 <td>2024; B2</td>
 <td>已支持</td>
-<td>全面接入 CLI/MCP/Compose
-v2（<code>--lora-plus-ratio</code>、<code>loraPlusRatio</code>、<code>lora_plus_ratio</code>、<a
+<td>已完整接入 CLI/MCP/Compose
+v2（<code>--lora-plus-ratio</code>、<code>loraPlusRatio</code>、<code>lora_plus_ratio</code>，<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/SpectralVeRAConfig.swift"><code>LoRAPlusMath</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/TrainingOptimizerFactory.swift"><code>TrainingOptimizerFactory.swift</code></a>），支持
+AdamW、Muon、MuonClip 与 SOAP 的完整检查点保存/恢复（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/AdapterCheckpoint+OptimizerState.swift"><code>AdapterCheckpoint+OptimizerState.swift</code></a>）与
 <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/AdapterCheckpoint+OptimizerState.swift"><code>AdapterCheckpoint+OptimizerState.swift</code></a>
-在 AdamW、Muon、MuonClip 与 SOAP 间的完整断点续训及 <a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/AdaLoRAAndQuantizedLR.swift"><code>QuantizedLRPolicy</code></a>
-检查（<a
+保护（<a
 href="https://github.com/goodmai/basalt/issues/1132">#1132</a>）。</td>
 </tr>
 <tr>
 <td>GaLore 与 Q-GaLore（低秩梯度投影）</td>
 <td>2024; B3</td>
 <td>尚未支持</td>
-<td>尚未实现清单 B3 风格的梯度 SVD 投影
+<td>未实现清单 B3 风格的 SVD 梯度投影
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>t</mi><mi>⊤</mi></msubsup><msub><mi>G</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">P_t^\top G_t</annotation></semantics></math>
-与压缩空间 Adam 矩估计。</td>
+与压缩 Adam 动量。</td>
 </tr>
 <tr>
-<td>适配器矩阵优化器：Muon、MuonClip 与 SOAP</td>
+<td>矩阵适配器优化器：Muon、MuonClip 与 SOAP</td>
 <td>2024–2025</td>
 <td>已支持</td>
 <td><code>--optimizer muon | muonclip | soap</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/MatchedRMSMuonOptimizer.swift"><code>MatchedRMSMuonOptimizer.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/QKClipController.swift"><code>QKClipController.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/SOAPOptimizer.swift"><code>SOAPOptimizer.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/OptimizerTrainingOptions.swift"><code>OptimizerTrainingOptions.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/OptimizerTrainingOptions.swift"><code>OptimizerTrainingOptions.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/pull/846">#846</a>、<a
 href="https://github.com/goodmai/basalt/pull/853">#853</a>、<a
 href="https://github.com/goodmai/basalt/issues/998">#998</a> / PR <a
@@ -2580,7 +2606,7 @@ FP4 与质量审计（2023–2026）</h3>
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
@@ -2588,27 +2614,41 @@ FP4 与质量审计（2023–2026）</h3>
 <td>QLoRA / NF4（量化基座上的适配器与 4-bit NormalFloat）</td>
 <td>2023; B2</td>
 <td>已支持</td>
-<td>适配器可在 4-bit、<code>mxfp4</code> 与 <code>nvfp4</code>
-基座上训练与运行（<a
+<td>支持在 4-bit、<code>mxfp4</code> 与 <code>nvfp4</code>
+基座上训练和推理适配器（<a
 href="https://github.com/goodmai/basalt/issues/675">#675</a>、<a
-href="https://github.com/goodmai/basalt/issues/746">#746</a>），提供原生
+href="https://github.com/goodmai/basalt/issues/746">#746</a>），原生
 <code>nf4:32|64|128</code> 内核（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/NF4Linear.swift"><code>NF4Linear.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/NF4Metal.swift"><code>NF4Metal.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/NF4Metal.swift"><code>NF4Metal.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/357">#357</a>、<a
-href="https://github.com/goodmai/basalt/pull/874">#874</a>）与
-<code>--quantized-base-bits</code>（<code>QuantizedLRPolicy</code>）；适配器融合通过稠密解码完成（<a
+href="https://github.com/goodmai/basalt/pull/874">#874</a>），<code>--quantized-base-bits</code>（<code>QuantizedLRPolicy</code>）；适配器合并经由稠密解码完成（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/UniversalModelConverter+Adapter.swift"><code>UniversalModelConverter+Adapter.swift</code></a>）。</td>
 </tr>
 <tr>
 <td>LoftQ、QA-LoRA、QPiSSA、IR-QLoRA</td>
 <td>2023–2024</td>
-<td>尚未支持</td>
-<td>尚无训练前迭代 SVD 补偿（<code>PEFTLoRAReader.swift</code> 拒绝
-<code>loftq</code>/<code>pissa</code>）及免反量化的量化融合。</td>
+<td>已支持</td>
+<td>通过 <code>--quant-recipe loftq | qpissa | ir-qlora</code> 与
+<code>--adapter-init loftq | qpissa | ir-qlora</code>
+提供流式残差初始化（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/QuantAlignedConverter.swift"><code>QuantAlignedConverter.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/QuantAlignedInitializers.swift"><code>QuantAlignedInitializers.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/QuantAlignedInitializers+IR.swift"><code>QuantAlignedInitializers+IR.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/RandomizedSVD.swift"><code>RandomizedSVD.swift</code></a>），分组零反量化
+QA-LoRA 合并（<code>--adapter-method qalora</code>，<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/QALoRALinear.swift"><code>QALoRALinear.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/LoRAUpdate+ZeroDequant.swift"><code>LoRAUpdate+ZeroDequant.swift</code></a>），IR-QLoRA
+的 IRC（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/IRQLoRALinear.swift"><code>IRQLoRALinear.swift</code></a>），以及
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/PEFTLoRAReader.swift"><code>PEFTLoRAReader.swift</code></a>
+中的 <code>--initial-adapter</code> 与 <code>quant_aligned_init</code>
+残差适配器加载（<a
+href="https://github.com/goodmai/basalt/issues/1131">#1131</a>）。</td>
 </tr>
 <tr>
-<td>PV-Tuning（码本与缩放因子的量化后优化）</td>
+<td>PV-Tuning（量化后码字与缩放因子优化）</td>
 <td>2024</td>
 <td>已支持</td>
 <td><a
@@ -2621,7 +2661,7 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/PVTune
 href="https://github.com/goodmai/basalt/issues/410">#410</a>）。</td>
 </tr>
 <tr>
-<td>MACaQ（分块 Hadamard 变换 + Flip-Refinement）</td>
+<td>MACaQ（分块 Hadamard 变换 + 翻转精炼）</td>
 <td>2025–2026</td>
 <td>已支持</td>
 <td>目标
@@ -2629,7 +2669,7 @@ href="https://github.com/goodmai/basalt/issues/410">#410</a>）。</td>
 与 <code>--experimental-macaq-refine</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsConvertCommand+MACaQ.swift"><code>ModelsConvertCommand+MACaQ.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQRefiner.swift"><code>MACaQRefiner.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltApp/Library/ConvertModelSheet.swift"><code>ConvertModelSheet.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltApp/Library/ConvertModelSheet.swift"><code>ConvertModelSheet.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/535">#535</a>）。</td>
 </tr>
 <tr>
@@ -2638,9 +2678,9 @@ href="https://github.com/goodmai/basalt/issues/535">#535</a>）。</td>
 <td>部分支持</td>
 <td>STE 仿真器 <a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/QATFakeQuantizer.swift"><code>QATFakeQuantizer.swift</code></a>（<code>fakeQuantize</code>、<code>qatStep</code>，<a
-href="https://github.com/goodmai/basalt/issues/616">#616</a>）及既有 QAT
-检查点（如 Gemma 4 QAT）的推理已可用，但转换时的
-<code>--qat-refine</code> 目前仍被拒绝（<a
+href="https://github.com/goodmai/basalt/issues/616">#616</a>）及预训练
+QAT 检查点（如 Gemma 4 QAT）推理可用，但转换期 <code>--qat-refine</code>
+目前被拒绝（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/UniversalModelConverter.swift"><code>UniversalModelConverter.swift</code></a>
 中的 <code>unwiredOptions</code>，<a
 href="https://github.com/goodmai/basalt/issues/616">#616</a>）。</td>
@@ -2649,110 +2689,127 @@ href="https://github.com/goodmai/basalt/issues/616">#616</a>）。</td>
 <td>原生 4-bit：NVFP4 与 MXFP4</td>
 <td>2025–2026</td>
 <td>已支持</td>
-<td><code>nvfp4</code> 与 <code>mxfp4</code> 已完整集成至 <a
+<td>在 <a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/QuantizationTarget.swift"><code>QuantizationTarget.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/UniversalSourceReader.swift"><code>UniversalSourceReader.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/UniversalModelConverter.swift"><code>UniversalModelConverter.swift</code></a>、REST
 <code>/v1/models/convert*</code>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltApp/Library/ConvertModelSheet.swift"><code>ConvertModelSheet.swift</code></a>，支持
-NVIDIA ModelOpt NVFP4 无损导入（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/ModelOptImporter.swift"><code>ModelOptImporter.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/issues/677">#677</a>）及
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltApp/Library/ConvertModelSheet.swift"><code>ConvertModelSheet.swift</code></a>
+中完整集成 <code>nvfp4</code> 与 <code>mxfp4</code>，支持 NVIDIA
+ModelOpt NVFP4 无损导入（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/ModelOptImporter.swift"><code>ModelOptImporter.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/677">#677</a>）与
 <code>nvfp4</code>/<code>mxfp4</code> 上的 LoRA（<a
 href="https://github.com/goodmai/basalt/issues/675">#675</a>）。Blackwell/MI355X
-硬件 W4A4 训练不在 Apple Silicon 范围内。</td>
+上的硬件 W4A4 训练超出 Apple Silicon 范围。</td>
 </tr>
 <tr>
-<td>e-means（面向码本与嵌入的 EMA mini-batch k-means）</td>
+<td>e-means（面向码本与嵌入的 EMA 小批量 k-means）</td>
 <td>2026</td>
 <td>部分支持</td>
 <td>核心算法已实现于 <code>basalt emeans</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/EMeansCommand.swift"><code>EMeansCommand.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/EMeansClustering.swift"><code>EMeansClustering.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/EMeansClustering.swift"><code>EMeansClustering.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/836">#836</a>）及 <a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltSolverMLX/OnlineSphericalEMeansBank.swift"><code>OnlineSphericalEMeansBank.swift</code></a>（<a
-href="https://github.com/goodmai/basalt/pull/1045">#1045</a>）；并入
+href="https://github.com/goodmai/basalt/pull/1045">#1045</a>）；与
 MACaQ（<a
-href="https://github.com/goodmai/basalt/issues/929">#929</a>）、与
-LeJEPA 衔接（<a
-href="https://github.com/goodmai/basalt/issues/930">#930</a>）及聚类头（<a
-href="https://github.com/goodmai/basalt/issues/937">#937</a>）正在推进。</td>
+href="https://github.com/goodmai/basalt/issues/929">#929</a>）、LeJEPA（<a
+href="https://github.com/goodmai/basalt/issues/930">#930</a>）和聚类头（<a
+href="https://github.com/goodmai/basalt/issues/937">#937</a>）的集成正在推进中。</td>
 </tr>
 <tr>
-<td>Quality Suite（相对 BF16 参考的 KL 散度、top-1 与 PPL）</td>
+<td>质量评估套件（相对 BF16 参考的 KL 散度、top-1 与 PPL）</td>
 <td>2026</td>
 <td>已支持</td>
 <td><code>basalt models quality &lt;pack&gt; --reference &lt;file&gt;</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsQualityCommand.swift"><code>ModelsQualityCommand.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+Quality.swift"><code>MLXInferenceEngine+Quality.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+Quality.swift"><code>MLXInferenceEngine+Quality.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/958">#958</a>、<a
 href="https://github.com/goodmai/basalt/pull/969">#969</a>）。</td>
 </tr>
 </tbody>
 </table>
-<h3 id="3-偏好对齐蒸馏与-rl-后训练20222026">3. 偏好对齐、蒸馏与 RL
-后训练（2022–2026）</h3>
+<h3 id="3-偏好对齐蒸馏与强化学习后训练20222026">3.
+偏好对齐、蒸馏与强化学习后训练（2022–2026）</h3>
 <table>
 <thead>
 <tr>
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>带 PPO 的 RLHF（奖励模型 + PPO-ptx 评论家）</td>
+<td>基于 PPO 的 RLHF（奖励模型 + PPO-ptx 评论家）</td>
 <td>2022</td>
-<td>尚未支持</td>
-<td>不支持独立的奖励模型与 PPO 评论家模型。</td>
+<td>已支持</td>
+<td>紧凑共享主干训练器（<code>RewardHeadTrainer</code>、<code>PPOTrainer</code>，<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/PPOTrainer.swift"><code>PPOTrainer.swift</code></a>）：冻结末层隐藏提取器、Bradley–Terry
+<code>reward_head</code>、裁剪代理目标 + 带 GAE 的
+<code>value_head</code> 评论家、Schulman KL 钳位 <code>[-20, 20]</code>
+及 <code>ppo-ptx</code> NLL
+锚定（<code>--ppo</code>、<code>--ppo-reward-pairs</code>、<code>--ppo-reward-head</code>、<code>--ppo-ptx-dataset</code>，<a
+href="https://github.com/goodmai/basalt/issues/1135">#1135</a>）。</td>
 </tr>
 <tr>
 <td>DPO 与 ADPO</td>
 <td>2023</td>
 <td>已支持</td>
-<td>通过 <code>basalt models train --dpo-pairs</code> 运行离线 DPO（<a
+<td>通过 <code>basalt models train --dpo-pairs</code> 提供离线 DPO（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/OfflineDPOTrainer.swift"><code>OfflineDPOTrainer.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsTrainCommand.swift"><code>ModelsTrainCommand.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/DPOGRPOConfig.swift"><code>DPOGRPOConfig.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/DPOGRPOConfig.swift"><code>DPOGRPOConfig.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/822">#822</a>、<a
-href="https://github.com/goodmai/basalt/pull/840">#840</a>）并附带熵坍塌防护（<code>--max-sharpening-tax</code>、<code>--min-entropy</code>），以及通过
-MCP <code>train_experts</code> 运行分段 ADPO + EMA（<a
+href="https://github.com/goodmai/basalt/pull/840">#840</a>），带熵坍缩保护（<code>--max-sharpening-tax</code>、<code>--min-entropy</code>），以及经由
+MCP <code>train_experts</code> 的分段 ADPO + EMA（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/ADPOTrainer.swift"><code>ADPOTrainer.swift</code></a>）。</td>
 </tr>
 <tr>
 <td>GRPO / DAPO 与 RLVR</td>
 <td>2024–2025; B4</td>
-<td>部分支持</td>
-<td><code>basalt models train --grpo</code>（<a
+<td>已支持</td>
+<td><code>basalt models train --grpo</code> / <code>--dapo</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/GRPOTrainer.swift"><code>GRPOTrainer.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/GRPOTrainer+RLVR.swift"><code>GRPOTrainer+RLVR.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRAdvantage.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/RLVREnvVerifiers.swift"><code>RLVREnvVerifiers.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/GRPOTrainingOptions.swift"><code>GRPOTrainingOptions.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/822">#822</a>、<a
-href="https://github.com/goodmai/basalt/pull/840">#840</a>）实现了组采样、奖励标准化、PPO
-裁剪与 KL 惩罚（已在夹具上验证；实际任务中若奖励方差为零则跳过更新），而
-<code>train_experts</code> 通过验证器过滤轨迹并支持 KL 回滚；DAPO
-专属技术（Clip-Higher、动态采样、token 级
-<code>loss_type="dapo"</code>、超长整形）尚未实现。</td>
+href="https://github.com/goodmai/basalt/pull/1091">#1091</a>、<a
+href="https://github.com/goodmai/basalt/issues/1134">#1134</a>）实现
+Clip-Higher、<code>DynamicPromptPool</code>、词元级
+<code>loss_type="dapo"</code>、超长塑形与确定性验证器（<code>arithmetic</code>、<code>math</code>、<code>chess</code>、<code>draughts100</code>、<code>rubik</code>、离线
+<code>@sha256:</code> <code>code</code>）。</td>
 </tr>
 <tr>
 <td>ORPO、SimPO、KTO、RLOO 与 GDPO</td>
 <td>2024–2026</td>
-<td>尚未支持</td>
-<td>尚未实现无参考损失函数（<code>ORPO</code>、<code>SimPO</code>）、非配对
-<code>KTO</code>、<code>RLOO</code> 与多目标
-<code>GDPO</code>（<code>OfflineDPOTrainer</code> 需要
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mtext mathvariant="normal">ref</mtext></msub><annotation encoding="application/x-tex">\pi_{\text{ref}}</annotation></semantics></math>
-对数概率）。</td>
+<td>已支持</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/OfflineDPOTrainer.swift"><code>OfflineDPOTrainer.swift</code></a>
+中的无参考损失（<code>ORPO</code>、<code>SimPO</code>）与非配对
+<code>KTO</code>（<a
+href="https://github.com/goodmai/basalt/pull/1092">#1092</a>、<code>--kto-z0-ema-decay</code>、<code>--entropy-check-every</code>、两阶段
+SFT→SimPO <code>beta=2.0</code>，<a
+href="https://github.com/goodmai/basalt/issues/1135">#1135</a>）；<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRAdvantageMath</code></a>
+中的 <code>RLOO</code> 与多通道 <code>GDPO</code>
+归一化优势（<code>--grpo-advantage rloo|gdpo</code>，<a
+href="https://github.com/goodmai/basalt/issues/1134">#1134</a>）。</td>
 </tr>
 <tr>
 <td>知识与推理蒸馏（Sequence KD 与 On-Policy Reverse KL）</td>
 <td>2025</td>
 <td>已支持</td>
-<td>带 <code>--include-reasoning</code>、<code>--filter verify</code>
-与基于 <code>/v1/score</code> 的 <code>--on-policy</code> 的
-<code>basalt models distill</code>（<a
+<td><code>basalt models distill</code> 配合
+<code>--include-reasoning</code>、<code>--filter verify</code> 及经由
+<code>/v1/score</code> 的 <code>--on-policy</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsDistillCommand.swift"><code>ModelsDistillCommand.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+DistillTrain.swift"><code>MLXInferenceEngine+DistillTrain.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+DistillTrain.swift"><code>MLXInferenceEngine+DistillTrain.swift</code></a>，<a
 href="https://github.com/goodmai/basalt/issues/393">#393</a>、<a
 href="https://github.com/goodmai/basalt/issues/394">#394</a>）。</td>
 </tr>
@@ -2766,18 +2823,18 @@ href="https://github.com/goodmai/basalt/issues/394">#394</a>）。</td>
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>DARE + TIES-Merging、LoRA Soups (CAT) 与 MoE-LoRA</td>
+<td>DARE + TIES-Merging、LoRA Soups（CAT）与 MoE-LoRA</td>
 <td>2023–2025; B5</td>
 <td>已支持</td>
-<td><code>basalt models compose</code>（<code>block-stack</code>、<code>task-arithmetic</code>、<code>ties</code>、<code>dare-linear</code>、<code>dare-ties</code>、<code>cat</code>、<code>moe</code>
-及
-<code>--moe-shared-a</code>/<code>--moe-dataset</code>）、<code>--adapter-method moe-lora</code>
-训练/推理与 <code>--moe-fuse-mean</code> 转换、REST
+<td><code>basalt models compose</code>（<code>block-stack</code>、<code>task-arithmetic</code>、<code>ties</code>、<code>dare-linear</code>、<code>dare-ties</code>、<code>cat</code>、带
+<code>--moe-shared-a</code>/<code>--moe-dataset</code> 的
+<code>moe</code>）、<code>--adapter-method moe-lora</code> 训练/服务与
+<code>--moe-fuse-mean</code> 转换、REST
 <code>POST /v1/models/compose</code>、MCP <code>adapter_compose</code>
 与 <code>train_experts</code>；<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Adapters/SuperAdapterComposer.swift"><code>SuperAdapterComposer.swift</code></a>、<a
@@ -2794,23 +2851,23 @@ href="https://github.com/goodmai/basalt/issues/1136">#1136</a>）。</td>
 <td>已支持</td>
 <td>实验性 v1/v2
 引擎（<code>basalt selfedit --experimental-self-rewrite</code>、MCP
-<code>selfedit_start</code>/<code>selfedit_status</code>、<a
+<code>selfedit_start</code>/<code>selfedit_status</code>，<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SelfEditCommand.swift"><code>SelfEditCommand.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPServer+SelfEdit.swift"><code>MCPServer+SelfEdit.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/SelfRewrite/SelfRewriteSession.swift"><code>SelfRewriteSession.swift</code></a>、<code>--accept-edit</code>；<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/SelfRewrite/SelfRewriteSession.swift"><code>SelfRewriteSession.swift</code></a>，<code>--accept-edit</code>；<a
 href="https://github.com/goodmai/basalt/issues/676">#676</a>、<a
 href="https://github.com/goodmai/basalt/issues/770">#770</a>）；Protocol
-2、Session-8 操作数、上下文压缩及与 WSC/DKE 桥接跟踪于 <a
+2、Session-8 操作数、上下文压缩与 WSC/DKE 桥接跟踪于 <a
 href="https://github.com/goodmai/basalt/issues/1070">#1070</a>–<a
 href="https://github.com/goodmai/basalt/issues/1074">#1074</a>。</td>
 </tr>
 <tr>
-<td>Audit / Heal Vocab（修复未训练 token 行）</td>
+<td>Audit / Heal Vocab（修复未训练词元行）</td>
 <td>2026</td>
 <td>已支持</td>
 <td><code>basalt models audit-vocab</code>（<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsCommand+AuditVocab.swift"><code>ModelsCommand+AuditVocab.swift</code></a>）、<code>basalt models heal-vocab</code>（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsCommand+HealVocab.swift"><code>ModelsCommand+HealVocab.swift</code></a>）与
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsCommand+HealVocab.swift"><code>ModelsCommand+HealVocab.swift</code></a>）及
 <a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/SparseTokenRowTrainer.swift"><code>SparseTokenRowTrainer.swift</code></a>（<a
 href="https://github.com/goodmai/basalt/issues/981">#981</a>、<a
@@ -2830,17 +2887,17 @@ href="https://github.com/goodmai/basalt/issues/1074">#1074</a>；<code>Sources/<
 中尚无代码。</td>
 </tr>
 <tr>
-<td>KV 缓存协同设计：LongLoRA
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="normal">S</mtext><mn>2</mn></msup><mtext mathvariant="normal">-Attn</mtext></mrow><annotation encoding="application/x-tex">\text{S}^2\text{-Attn}</annotation></semantics></math>)、PatchKV、Multi-LoRA
+<td>KV
+缓存协同设计：LongLoRA（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="normal">S</mtext><mn>2</mn></msup><mtext mathvariant="normal">-Attn</mtext></mrow><annotation encoding="application/x-tex">\text{S}^2\text{-Attn}</annotation></semantics></math>）、PatchKV、Multi-LoRA
 Shared-A KV</td>
 <td>2023–2026</td>
 <td>尚未支持</td>
-<td>支持缓存 <a
+<td>已支持 <a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/PromptCacheTree.swift"><code>PromptCacheTree.swift</code></a>、<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/CacheBlend.swift"><code>CacheBlend.swift</code></a>
-及适配器隔离命名空间（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+Adapters.swift"><code>MLXInferenceEngine+Adapters.swift</code></a>），但不支持
-PatchKV 权重解析补丁或多 LoRA 共享 KV。</td>
+及隔离的适配器命名空间（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MLXInferenceEngine+Adapters.swift"><code>MLXInferenceEngine+Adapters.swift</code></a>），尚无
+PatchKV 解析权重修补或跨多 LoRA 的共享 KV。</td>
 </tr>
 <tr>
 <td>提示词演化与 BetterTogether 级联（DSPy +
@@ -2870,8 +2927,136 @@ CLI/服务器，且 Per-FedLoRA 与 FedMed-LoRA 尚未实现。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>总计：33 行 — 已支持 12，部分支持 9，尚未支持
-12。</strong></p>
+<h3
+id="5-第-1217-波与-v0180-量化帕累托macaqupcycling产物溯源与真实权重对齐20262027">5.
+第 12–17 波与 <code>v0.18.0</code>
+量化帕累托、MACaQ、Upcycling、产物溯源与真实权重对齐（2026–2027）</h3>
+<table>
+<thead>
+<tr>
+<th>方法 / 机制</th>
+<th>章节（年份）</th>
+<th><code>basalt</code> 中的状态</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Silicon 量化帕累托与离群值校准（Quantization Pareto，第 12–17
+波）</td>
+<td>2026; #1214</td>
+<td>已支持</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationParetoCore.swift"><code>QuantizationParetoCore.swift</code></a>（<code>QuantizationParetoAnalyzer</code>，基于
+<code>vm_stat</code> 的 Zero-Swap Watchdog）、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationPolicyCore.swift"><code>QuantizationPolicyCore.swift</code></a>（<code>QuantizationPolicyEngine</code>）、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/OutlierCalibrationPass.swift"><code>OutlierCalibrationPass.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/docs/research/apple-silicon-quantization-pareto-2026.md">apple-silicon-quantization-pareto-2026.md</a>
+与 <a
+href="https://github.com/goodmai/basalt/blob/main/scripts/quant_pareto_runner.swift"><code>quant_pareto_runner.swift</code></a>（<a
+href="https://github.com/goodmai/basalt/issues/1214">#1214</a>、<a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>）。</td>
+</tr>
+<tr>
+<td><code>.bslt</code> RFC-001 容器与 Lockfile
+溯源（<code>BSL-301</code>..<code>BSL-303</code>）</td>
+<td>2026; RFC-001</td>
+<td>已支持</td>
+<td>16 KiB 对齐 <code>.bslt</code> 产物打包与零拷贝
+<code>mmap</code>（<code>--container bslt</code>，<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Artifact/BSLTFormat.swift"><code>BSLTFormat.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Artifact/BSLTContainerIO.swift"><code>BSLTContainerIO.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/UniversalModelConverter+BSLT.swift"><code>UniversalModelConverter+BSLT.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/docs/rfc/RFC-001.md">RFC-001</a>）及
+<code>basalt lock</code> / <code>basalt explain</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RuntimePlan/BasaltLockfile.swift"><code>BasaltLockfile.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RuntimePlan/ExecutionPlanManifest.swift"><code>ExecutionPlanManifest.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1225">#1225</a>、<a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>）。</td>
+</tr>
+<tr>
+<td>第 12–17 波模型与量化对齐（<code>Qwen4</code>
+MACaQ/MTP/PLE、<code>Gemma 4</code>、<code>Inkling 2</code>、<code>GigaChat4</code>、<code>Granite Docling V2</code>、<code>Unlimited-SVG</code>）</td>
+<td>2026</td>
+<td>已支持</td>
+<td><code>Qwen4</code> MACaQ 与融合 Metal 原语（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4Model.swift"><code>Qwen4Model.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4MoePLE.swift"><code>Qwen4MoePLE.swift</code></a>，<code>#1205</code>、<code>#1232</code>）、<code>Gemma 4</code>（<code>CellGemmaQuantizationGuard</code>、<code>MedGemma2RuntimeAdapter</code>、PV-MACaQ
+3.2 bpw）、<code>Inkling 2</code>
+P1–P3（<code>#650</code>）、<code>GigaChat4</code>（<code>#894</code>）、<code>GraniteDocling</code>
+V2（<code>granite_docling_v2</code>）及 <code>DeepSeek-VL2</code> +
+<code>Unlimited-SVG</code>（<code>SVGStreamSanityHarness</code>，<code>#1235</code>、<code>#1239</code>）。</td>
+</tr>
+<tr>
+<td>自适应运行时与动态拓扑规划（<code>BSL-101..402</code>）</td>
+<td>2026–2027</td>
+<td>已支持</td>
+<td><code>BSL-101</code>（<code>TensorTopologyScanner</code>、<code>ArchitectureIntrospector</code>、<code>BSL-401</code>
+异构
+IR）、<code>BSL-103</code>（<code>UMACapacityPlanner</code>、<code>MemoryGovernor</code>）、<code>BSL-201</code>（<code>DynamicGraphAssembler</code>、<code>LazyWeightStore</code>）与
+<code>BSL-202</code>（<code>AdaptiveKVScheduler</code>），在量化/适配场景下强制执行
+UMA 预算（<a
+href="https://github.com/goodmai/basalt/issues/1217">#1217</a>、<a
+href="https://github.com/goodmai/basalt/pull/1235">#1235</a>、<a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>）。</td>
+</tr>
+<tr>
+<td><code>MACaQ</code> 融合 Metal 翻转内核与 3D MoE / W4A4–W4A8
+真实权重量化（<code>v0.18.0</code>）</td>
+<td>2026</td>
+<td>已支持</td>
+<td>融合 Metal 翻转内核、尺度不变接收、E2M1 平局处理、3D MoE MACaQ GGUF
+逆变换、<code>screenMXFP4</code> 标志、DiT BF16 <code>preScale</code>
+对齐及 W4A4/W4A8 回退（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/pull/1281">#1281</a>、<a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>）。</td>
+</tr>
+<tr>
+<td><code>PHOTON</code> Qwen3 QK-Norm Upcycling 与
+<code>TS Solver v3 95%</code> 可验证掌握率（<code>v0.18.0</code>）</td>
+<td>2026</td>
+<td>已支持</td>
+<td>从 Qwen3 到 <code>PHOTON</code> 的可选 QK-Norm
+upcycling、<code>L=1</code> <code>recGen</code>
+修复、稀疏缓存往返、U-Net 层序与桥接初始化（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/PHOTON/PHOTONModel.swift"><code>PHOTONModel.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/PHOTON/PHOTONLevelCache.swift"><code>PHOTONLevelCache.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/pull/1273">#1273</a>、<a
+href="https://github.com/goodmai/basalt/pull/1280">#1280</a>），加上
+<strong>TS Solver v3 95%</strong>（7 分桶 95.00% 掌握率
+<code>ckpt-95</code>，<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>、<a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>）。</td>
+</tr>
+<tr>
+<td><code>v0.18.0</code> 真实权重多模态闭环与 <code>Qwen4-35B-A3B</code>
+PromptCache + <code>Model X-Ray (Glass-Box)</code></td>
+<td>2026</td>
+<td>已支持</td>
+<td><code>Ideogram-4.6-dev</code>、<code>LTX-2.5</code>（48L DiT + 3D
+VAE）、<code>Mirage</code>、<code>Kandinsky-ImageSR-2.0</code>、<code>Magenta-RT3</code>、<code>SAM3</code>、<code>SAM3DBody</code>、<code>UniversalBrain</code>
+与 <code>Theta-3B</code> 的真实权重闭环，以及 <code>Qwen4-35B-A3B</code>
+PromptCache 复用与
+<code>Model X-Ray (Glass-Box)</code>（<code>xray</code> /
+<code>glassbox</code>）<code>ForwardProbe</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1254">#1254</a>、<a
+href="https://github.com/goodmai/basalt/issues/1258">#1258</a>、<a
+href="https://github.com/goodmai/basalt/issues/1260">#1260</a>、<a
+href="https://github.com/goodmai/basalt/issues/1284">#1284</a>、<a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>、<a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>总计（更新至第 12–17 波与
+<code>v0.18.0</code>，2026-12-11）：40 行 — 已支持 28，部分支持
+5，尚未支持 7。</strong></p>
 <h2 id="参考文献"><strong>参考文献</strong></h2>
 <p>参考书目索引收录了本专著正文所依据的 <strong>141
 篇一手文献</strong>（2018–2027

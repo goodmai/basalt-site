@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Survei Analitis: Interpretabilitas Pembelajaran Mesin melalui Interaksi Fitur dan Model Aditif (2006–2027)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../monograph.css" />
+</head>
+<body>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
+<header id="title-block-header">
+<h1 class="title">Survei Analitis: Interpretabilitas Pembelajaran Mesin
+melalui Interaksi Fitur dan Model Aditif (2006–2027)</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#1-peta-interpretabilitas-dan-kedudukan-pilar-aditif"
+id="toc-1-peta-interpretabilitas-dan-kedudukan-pilar-aditif"><strong>1.
+Peta Interpretabilitas dan Kedudukan Pilar Aditif</strong></a></li>
+<li><a
+href="#2-evolusi-eksplainabilitas-aditif-dan-interaksi-fitur-20062026"
+id="toc-2-evolusi-eksplainabilitas-aditif-dan-interaksi-fitur-20062026"><strong>2.
+Evolusi Eksplainabilitas Aditif dan Interaksi Fitur
+(2006–2026)</strong></a></li>
+<li><a
+href="#3-evolusi-model-aditif-dari-spline-jarang-hingga-jaringan-saraf-dan-model-fondasi-20062026"
+id="toc-3-evolusi-model-aditif-dari-spline-jarang-hingga-jaringan-saraf-dan-model-fondasi-20062026"><strong>3.
+Evolusi Model Aditif: Dari <em>Spline</em> Jarang hingga Jaringan Saraf
+dan Model Fondasi (2006–2026)</strong></a></li>
+<li><a
+href="#4-konvergensi-teoretis-dan-krisis-interpretabilitas-naif-20232026"
+id="toc-4-konvergensi-teoretis-dan-krisis-interpretabilitas-naif-20232026"><strong>4.
+Konvergensi Teoretis dan Krisis Interpretabilitas Naif
+(2023–2026)</strong></a></li>
+<li><a href="#5-domain-terapan-melampaui-data-tabular-20182026"
+id="toc-5-domain-terapan-melampaui-data-tabular-20182026"><strong>5.
+Domain Terapan: Melampaui Data Tabular (2018–2026)</strong></a></li>
+<li><a
+href="#6-horizon-20262027-komposisionalitas-interpretabilitas-generatif-dan-penyelarasan-ai"
+id="toc-6-horizon-20262027-komposisionalitas-interpretabilitas-generatif-dan-penyelarasan-ai"><strong>6.
+Horizon 2026–2027: Komposisionalitas, Interpretabilitas Generatif, dan
+Penyelarasan AI</strong></a></li>
+<li><a
+href="#7-sintesis-praktis-dan-pelajaran-bagi-peneliti-dan-insinyur"
+id="toc-7-sintesis-praktis-dan-pelajaran-bagi-peneliti-dan-insinyur"><strong>7.
+Sintesis Praktis dan Pelajaran bagi Peneliti dan
+Insinyur</strong></a></li>
+<li><a
+href="#lampiran-c-matriks-dukungan-metode-interpretabilitas-interaksi-fitur-dan-model-aditif-dalam-basalt"
+id="toc-lampiran-c-matriks-dukungan-metode-interpretabilitas-interaksi-fitur-dan-model-aditif-dalam-basalt"><strong>Lampiran
+C: Matriks Dukungan Metode Interpretabilitas, Interaksi Fitur, dan Model
+Aditif dalam <code>basalt</code></strong></a></li>
+<li><a href="#daftar-pustaka" id="toc-daftar-pustaka"><strong>Daftar
+Pustaka</strong></a></li>
+</ul>
+</nav>
+<p><strong>Penulis:</strong> Aleksei Boklag · <strong>Lisensi:</strong>
+teks <a href="https://creativecommons.org/licenses/by/4.0/deed.id">CC BY
+4.0</a> · Diterbitkan di <a
+href="https://github.com/goodmai/basalt">basalt</a>, 7 Desember 2026 ·
+Bagian III (seri bersama <a
+href="https://github.com/goodmai/basalt/blob/main/docs/id.html">Monograf
+1</a> dan <a
+href="https://github.com/goodmai/basalt/blob/main/docs/finetune/id.html">Monograf
+2</a>) · Buku soal: isu <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> ·
+Diterjemahkan dari naskah asli bahasa Rusia dengan bantuan AI; <a
+href="ru.html">versi bahasa Rusia</a> merupakan rujukan otoritatif. ·
+Bahasa: <a href="ru.html">Русский</a> · <a href="en.html">English</a> ·
+<a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a
+href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a
+href="ja.html">日本語</a> · <strong>Bahasa Indonesia</strong> · <a
+href="sw.html">Kiswahili</a></p>
+<p>Selama periode 2006–2027, pembelajaran mesin yang dapat
+diinterpretasikan (<em>interpretable machine learning</em>) berkembang
+dari kumpulan heuristik yang tersebar menjadi sebuah teori matematis
+terpadu yang menghubungkan dua tradisi yang sebelumnya terpisah:
+<em>penjelasan pasca-hoc</em> (<em>post-hoc</em> XAI), yang lahir dari
+teori permainan kooperatif dan analisis sensitivitas, serta
+<em>pemodelan yang secara intrinsik dapat diinterpretasikan</em>
+(<em>glass-box</em> IML), yang berakar pada statistika nonparametrik dan
+model aditif tergeneralisasi (<em>generalized additive models</em>,
+GAM). Jika pada 2006–2015 kedua jalur ini berkembang secara
+paralel—melalui <em>spline</em> jarang, <em>boosting</em> interaksi
+berpasangan, dan algoritma awal pendeteksian non-aditivitas—serta pada
+2017–2022 mengalami pertumbuhan eksplosif di sekitar kerangka kerja SHAP
+dan model aditif neural (<em>neural additive models</em>, NAM), maka
+pada 2023–2026 keduanya mengkristal menjadi dualitas yang ketat
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SHAP</mtext><mo>↔</mo><mtext mathvariant="normal">GAM</mtext></mrow><annotation encoding="application/x-tex">\text{SHAP} \leftrightarrow \text{GAM}</annotation></semantics></math>)
+yang bertumpu pada analisis varians fungsional tergeneralisasi
+(<em>functional analysis of variance</em>, fANOVA). Titik balik analitis
+utama dalam beberapa tahun terakhir (2025–2026) terletak pada
+ditinggalkannya gagasan naif mengenai "transparansi tanpa syarat" baik
+bagi penjelasan pasca-hoc maupun bagi model aditif itu sendiri. Teori
+modern telah menetapkan batas keras bagi kedua paradigma tersebut:
+penjelasan lokal pasca-hoc yang informatif secara matematis hanya ada
+untuk kelas fungsi yang cukup sederhana; korelasi nonlinier antarfitur
+(<em>concurvity</em>) dan variabel penekan (<em>suppressor</em>)
+mendistorsi makna kurva bentuk (<em>shape curves</em>) GAM; serta
+penyertaan interaksi berorde konstan sekalipun langsung menggeser
+pencarian penjelasan cukup yang terbukti minimal kardinalitasnya ke
+dalam kelas masalah
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-hard.
+Sebagai tanggapan atas keterbatasan tersebut, gelombang solusi baru
+bermunculan pada 2025–2026—mulai dari model fondasi tabular untuk GAM
+(GAMformer) dan arsitektur aditif kondisional (CALM) hingga estimator
+interaksi berbasis proksi dan spektral (ProxySHAP, OddSHAP, TN-SHAP)
+serta penerapannya pada AI generatif. Per Desember 2026, survei ini
+mencakup secara menyeluruh publikasi yang telah melalui penelaahan
+sejawat serta pracetak untuk tahun 2006–2026 (termasuk survei sintesis
+di <em>JMLR</em>, November 2026, serta prosiding ICLR, ICML, dan NeurIPS
+2026), sementara horizon 2027 diwakili oleh karya-karya awal yang sedang
+ditelaah (khususnya untuk ICLR 2027) serta agenda riset terbuka yang
+utama.</p>
+<h2 id="1-peta-interpretabilitas-dan-kedudukan-pilar-aditif"><strong>1.
+Peta Interpretabilitas dan Kedudukan Pilar Aditif</strong></h2>
+<p>Dalam terminologi ilmiah modern, "interpretabilitas" merujuk baik
+pada keseluruhan disiplin payung maupun pada kelas sempit model yang
+<em>transparan secara intrinsik</em> (<em>glass-box</em>), yang
+dikontraskan dengan penjelasan <em>pasca-hoc</em>
+(<em>explainability</em> / <em>post-hoc</em> XAI) bagi kotak hitam
+(<em>black box</em>). Pembedaan ini memiliki bobot praktis yang
+mendasar: sebagaimana ditekankan dalam kritik programatik C. Rudin
+(2019), penjelasan pasca-hoc aproksimatif tak terelakkan menyimpang dari
+model dasarnya—dan tingkat kegagalan 10% sekalipun sering kali justru
+jatuh pada titik keputusan kritis di mana pemahaman terhadap logika
+algoritmik paling dibutuhkan. Lebih jauh, interpretabilitas tradisional
+harus dibedakan dari disiplin-disiplin tetangga berdasarkan hakikat
+pertanyaan risetnya: <strong>teori pembelajaran mendalam (<em>deep
+learning theory</em>)</strong> menelaah <em>bagaimana</em> suatu model
+berlatih (dari penurunan gradien hingga generalisasi);
+<strong>interpretabilitas mekanistik</strong> menyelidiki
+<em>bagaimana</em> jaringan saraf terlatih melaksanakan komputasi
+melalui sirkuit internal dan autoenkoder jarang;
+<strong>interpretabilitas tradisional</strong> menjawab <em>mengapa</em>
+suatu model menghasilkan prediksi tertentu dalam kerangka fitur masukan;
+sementara <strong>interpretabilitas kausal</strong> menguji apakah
+perilaku model benar-benar menggambarkan proses pembangkitan data aktual
+(dilema <em>true-to-the-model</em> versus <em>true-to-the-data</em>).
+Berbeda dari taksonomi terdahulu (seperti pembagian ke dalam metode
+lokal, global, dan spesifik-model dalam C. Molnar, 2019–2025), survei
+sintesis oleh J. Enouen dan Y. Liu (<em>JMLR</em>, 2026) menata
+interpretabilitas klasik di sekitar <strong>tiga pilar</strong>, yang
+masing-masing berjangkar pada satu model <em>glass-box</em> kanonik.
+Setiap pilar mendefinisikan moda penalaran yang berbeda terhadap suatu
+model. <strong>Pilar aditif</strong> menguraikan prediksi menjadi jumlah
+kontribusi dari fitur individual dan interaksinya (dari GAM univariat
+hingga model
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-aditif),
+sementara di sisi pasca-hoc mencakup plot ketergantungan parsial (PDP,
+ICE, ALE) serta metode atribusi berbasis penghapusan (<em>removal-based
+attribution</em>, yakni SHAP dan indeks interaksi). <strong>Pilar
+logis</strong> memodelkan inferensi langkah demi langkah melalui daftar
+keputusan, pohon, dan sirkuit Boolean, yang berkorespondensi dalam XAI
+dengan himpunan bagian masukan cukup (<em>sufficient input subsets</em>,
+SIS), penyebab niscaya, dan aturan lokal (Anchors, LIME). <strong>Pilar
+konseptual</strong> bertumpu pada induksi berbasis kemiripan dan
+abstraksi fitur—dari tetangga
+terdekat-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-NN)
+hingga jaringan prototipe (ProtoPNet) dan model leher botol konsep
+(<em>concept bottleneck models</em>, CBM, TCAV). Pengalaman dua
+dasawarsa menunjukkan bahwa pilar aditif telah mencapai kematangan
+tertinggi, baik dalam akurasi prediktif pada data terstruktur (tabular)
+maupun dalam ketatnya perangkat matematisnya. Pada saat yang sama, upaya
+menyilangkannya secara mekanis dengan pilar logis (misalnya dengan
+menggabungkan ratusan pohon ke dalam <em>random forest</em>) nyaris
+seketika meruntuhkan transparansi model.</p>
+<h2
+id="2-evolusi-eksplainabilitas-aditif-dan-interaksi-fitur-20062026"><strong>2.
+Evolusi Eksplainabilitas Aditif dan Interaksi Fitur
+(2006–2026)</strong></h2>
+<h3
+id="21-dari-deteksi-interaksi-nonparametrik-hingga-unifikasi-shap-20062020"><strong>2.1.
+Dari Deteksi Interaksi Nonparametrik hingga Unifikasi SHAP
+(2006–2020)</strong></h3>
+<p>Era modern deteksi interaksi fitur dalam pembelajaran mesin dibuka
+pada paruh kedua dekade 2000-an, ketika para peneliti melampaui analisis
+varians klasik (ANOVA Fisher dan Tukey) menuju model nonparametrik.
+Menyusul karya awal tentang ekstraksi interaksi berpasangan pada
+jaringan saraf dangkal melalui turunan parsial campuran (Gevrey et al.,
+2006), dua publikasi yang hampir bersamaan menandai titik balik
+tersebut: Friedman dan Popescu (2008, ansambel aturan <em>RuleFit</em>
+dan
+statistik-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+untuk interaksi) serta Sorokina et al. (2008, <em>Additive Groves</em>),
+yang menunjukkan cara mengukur kekuatan interaksi dua arah maupun
+berorde lebih tinggi pada ansambel pohon tanpa asumsi parametrik yang
+kaku. Dalam statistika berdimensi tinggi, jalur ini diformalisasi
+melalui prinsip <em>strong heredity</em> pada LASSO hierarkis (Bien et
+al., 2013) serta algoritma penyaringan interaksi berpasangan untuk
+dimensi ultratinggi (iFOR — Hao &amp; Zhang, 2014; Lim &amp; Hastie,
+2015; SIRI — Kong et al., 2017). Secara paralel, nilai Shapley
+(<em>Shapley value</em>, Shapley, 1953) dari teori permainan kooperatif
+memasuki pembelajaran mesin—pertama melalui analisis sensitivitas
+berbasis varians (<em>Shapley effects</em>, Owen, 2014; Owen &amp;
+Prieur, 2017) serta algoritma awal untuk atribusi prediksi individual
+(Štrumbelj &amp; Kononenko, 2009–2014; Datta et al., 2016). Konsolidasi
+yang menentukan bagi bidang ini dihadirkan oleh Lundberg dan Lee (2017),
+yang memperkenalkan <strong>SHAP</strong> sebagai kelas terpadu atribusi
+fitur aditif yang ditentukan secara unik oleh aksioma akurasi lokal,
+ketiadaan (<em>missingness</em>), dan konsistensi, bersama algoritma
+<strong>KernelSHAP</strong> yang dibangun di atas formulasi variasional
+Charnes et al. (1988)—kuadrat terkecil terbobot dengan kernel Shapley
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mtext mathvariant="normal">Sh</mtext></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>d</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">m^{\text{Sh}}(s) = \bigl[\binom{d}{s}\,s(d-s)\bigr]^{-1}</annotation></semantics></math>.
+Adopsi luas SHAP pada 2020–2021 dengan cepat menyingkap keretakan
+metodologis yang mendalam, yang disistematisasi oleh Sundararajan dan
+Najmi (2020, <em>"The Many Shapley Values"</em>) serta Covert et al.
+(2021, <em>"Explaining by Removing"</em>). Nilai Shapley sangat
+bergantung pada cara fungsi karakteristik
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(S)</annotation></semantics></math>
+didefinisikan saat menghapus fitur di luar koalisi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>:
+mensubstitusikan nilai acuan (<em>baseline</em>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><annotation encoding="application/x-tex">v^{\text{base}}</annotation></semantics></math>),
+memarginalisasi terhadap distribusi marginal
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><annotation encoding="application/x-tex">v^{\text{marg}}</annotation></semantics></math>),
+atau mengondisikan pada distribusi kondisional
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup><annotation encoding="application/x-tex">v^{\text{cond}}</annotation></semantics></math>).
+Upaya melabeli SHAP marginal sebagai "intervensional" (Janzing et al.,
+2020) menuai kritik tajam: di bawah fitur yang saling bergantung,
+perataan marginal mengkueri model <em>di luar manifold data</em>
+(<em>off-manifold</em>), memicu artefak ekstrapolasi (Hooker &amp;
+Mentch, 2019; Frye et al., 2021). Terlebih lagi, algoritma populer
+<strong>TreeSHAP</strong> (Lundberg et al., 2018), tanpa asumsi
+independensi fitur, terbukti menghitung suatu besaran spesifik-model
+yang secara umum tidak berimpit baik dengan SHAP marginal maupun SHAP
+kondisional (Amoukou et al., 2022; Filom et al., 2024). Pada tahun-tahun
+yang sama, kerangka kerja Shapley diperluas ke <strong>kepentingan fitur
+global</strong>—melalui formulasi permainan atas varians, fungsi
+kerugian (<em>loss</em>), dan metrik kinerja (LOCO — Lei et al., 2018;
+SAGE — Covert et al., 2020; SPVIM — Williamson &amp; Feng, 2020)—serta
+ke <strong>valuasi data latih</strong> (<em>Data SHAP</em> — Ghorbani
+&amp; Zou, 2019; Jia et al., 2019), yang berkembang menjadi
+Distributional Shapley (2020), seminilai (<em>semivalues</em>) seperti
+Beta Shapley (2022) dan Data Banzhaf (2023), hingga estimasi Data
+Shapley dalam satu kali proses pelatihan model (Wang et al., ICLR
+2025).</p>
+<h3
+id="22-dari-atribusi-individual-menuju-indeks-interaksi-berorde-lebih-tinggi-20182025"><strong>2.2.
+Dari Atribusi Individual menuju Indeks Interaksi Berorde Lebih Tinggi
+(2018–2025)</strong></h3>
+<p>Menjelang akhir 2010-an, menjadi jelas bahwa atribusi orde pertama
+(SHAP, LIME) gagal menangkap sinergi dan supresi antarfitur—misalnya
+negasi dalam teks atau komposisi bagian dalam visi komputer. Setelah
+metode awal yang bergantung pada arsitektur (NID — Tsang et al., 2018a;
+Contextual Decomposition — Murdoch et al., 2018), pengembangan berpusat
+pada perluasan agnostik-model dari Indeks Interaksi Shapley (SII,
+Grabisch &amp; Roubens, 1999). Bahasa matematis terpadu bagi semua itu
+disediakan oleh <strong>transformasi Möbius</strong> (dividen Harsanyi)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>T</mi><mo>⊆</mo><mi>S</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{v}(S) = \sum_{T \subseteq S} (-1)^{|S|-|T|} v(T)</annotation></semantics></math>,
+yang melaluinya nilai Shapley klasik membagikan setiap sinergi secara
+merata di antara para pesertanya:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>i</mi><mtext mathvariant="normal">Sh</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi_i^{\text{Sh}}(v) = \sum_{S \ni i} \tilde{v}(S)/|S|</annotation></semantics></math>.
+Antara tahun 2020 dan 2023, diajukan tiga indeks interaksi aksiomatik
+orde-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+utama yang memenuhi efisiensi tergeneralisasi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>k</mi></mrow></msub><msub><mi>ϕ</mi><mi>S</mi></msub><mo>=</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>∅</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{|S|\le k} \phi_S = v([d]) - v(\emptyset)</annotation></semantics></math>.
+<strong>Shapley–Taylor Interaction Index (STII)</strong> (Sundararajan
+et al., 2020) bekerja melalui analogi ekspansi Taylor, mempertahankan
+kontribusi Möbius eksak
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{v}(S)</annotation></semantics></math>
+untuk seluruh himpunan bagian berorde kurang dari
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+dan mendistribusikan sisa berorde lebih tinggi ke interaksi berorde
+tepat
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+<strong>Faithful Shapley Interaction Index (Faith-SHAP / FSII)</strong>
+(Tsai, Yeh &amp; Ravikumar, <em>JMLR</em> 2023) secara langsung
+menggeneralisasi objektif variasional KernelSHAP dengan mencari
+aproksimasi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-aditif
+terbaik terhadap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(S)</annotation></semantics></math>
+dalam metrik kernel Shapley. Terakhir, <strong>k-Shapley Interaction
+Index (k-SII)</strong> (Bordt &amp; von Luxburg, AISTATS 2023) berimpit
+dengan SII klasik pada orde maksimum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+dan secara rekursif menyesuaikan orde yang lebih rendah menggunakan
+bilangan Bernoulli
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mrow><mi>k</mi><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow></msub><annotation encoding="application/x-tex">B_{k-|S|}</annotation></semantics></math>
+untuk memenuhi aksioma efisiensi. Secara paralel, bidang ini
+mengembangkan <strong>Archipelago</strong> yang agnostik-model (Tsang et
+al., 2020b), yang menggabungkan turunan diskret inklusi dan eksklusi,
+serta indeks tanpa persyaratan efisiensi—terutama <strong>Banzhaf
+Interaction Index (BII / Faith-Banzhaf)</strong>, di mana kontribusi
+diboboti oleh
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1/2^{|S|-1}</annotation></semantics></math>,
+sehingga memberikan fleksibilitas dan ketangguhan lebih tinggi terhadap
+pergeseran distribusi akibat penutupan (<em>masking</em>) (Baniecki et
+al., NeurIPS 2025). Pada 2024, pustaka sumber terbuka
+<strong>shapiq</strong> (Muschalik et al., NeurIPS 2024 Datasets &amp;
+Benchmarks) menyatukan pendekatan-pendekatan ini ke dalam satu tolok
+ukur terpadu yang memuat 20 indeks teori permainan, 11 permainan domain,
+dan 2.042 konfigurasi prakomputasi.</p>
+<h3
+id="23-revolusi-algoritmik-dalam-estimasi-shapley-dan-interaksi-20242026"><strong>2.3.
+Revolusi Algoritmik dalam Estimasi Shapley dan Interaksi
+(2024–2026)</strong></h3>
+<p>Perhitungan eksak nilai Shapley dan indeks interaksi memerlukan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+kueri model, sehingga tidak lagi praktis bahkan untuk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">d &gt; 25</annotation></semantics></math>.
+Pada 2024–2026, bidang ini beralih dari skema Monte Carlo sederhana
+(PermSHAP, SVARM) menuju <strong>regresi terstruktur, pemodelan proksi,
+dan dekomposisi spektral</strong>. Gelombang ini dipelopori oleh
+<strong>KernelSHAP-IQ</strong> (Fumagalli et al., ICML 2024), yang
+merumuskan kuadrat terkecil terbobot untuk SII, serta
+<strong>InstaSHAP</strong> (Enouen &amp; Liu, ICLR 2025), yang menata
+ulang amortisasi FastSHAP (Jethani et al., 2022) dengan melatih model
+aditif menggunakan <em>masking</em> kernel Shapley. InstaSHAP tidak
+hanya menghitung SHAP dalam satu lintasan maju (<em>forward pass</em>),
+tetapi juga memperkenalkan uji diagnostik praktis, <em>GAM accuracy
+check</em>: kesenjangan akurasi yang besar antara kotak hitam dan
+proyeksi aditifnya memberi peringatan bahwa penjelasan SHAP orde pertama
+terlalu menyederhanakan model. Pada 2026, jalur regresi mencapai
+terobosan rangkap tiga. Pertama, <strong>PolySHAP</strong> (Fumagalli,
+Witter &amp; Musco, ICLR 2026) menggeneralisasi KernelSHAP menjadi
+regresi polinomial dengan batas interaksi (<em>interaction
+frontier</em>)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>
+sembarang, membuktikan konsistensinya untuk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>
+mana pun, dan untuk pertama kalinya menjelaskan secara ketat efektivitas
+heuristik populer <em>paired (antithetic) sampling</em> dengan
+membuktikan ekuivalensi matematisnya dengan PolySHAP orde kedua. Namun,
+basis polinomial membentur penskalaan komputasi kuadratik seiring
+bertambahnya dimensi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.
+Dua metode mengatasi hambatan ini: <strong>An Odd Estimator /
+OddSHAP</strong> (Fumagalli et al., ICML 2026) menguraikan fungsi
+permainan menjadi komponen genap
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>S</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(S)=f(S^c)</annotation></semantics></math>)
+dan ganjil
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>S</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(S)=-f(S^c)</annotation></semantics></math>),
+membuktikan bahwa nilai Shapley bergantung <em>semata-mata pada komponen
+ganjil</em>, lalu memindahkan regresi ke basis Fourier yang dibatasi
+pada himpunan bagian ganjil (sekaligus membuktikan invariansi batas
+antara
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+ganjil dan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math>
+di bawah <em>paired sampling</em>). Sementara itu,
+<strong>ProxySHAP</strong> (Thies, Baniecki, Witter, Hüllermeier,
+Muschalik &amp; Fumagalli, NeurIPS 2026) memadukan efisiensi sampel dari
+model proksi pohon dengan algoritma berwaktu polinomial untuk interaksi
+pohon intervensional eksak (menghapus ketergantungan eksponensial pada
+kedalaman) serta koreksi residual situasional melalui <em>Maximum Sample
+Reuse</em> (MSR). Di 54 himpunan data, ProxySHAP melampaui ProxySPEX dan
+KernelSHAP-IQ, sering kali hingga beberapa orde besaran dalam MSE
+relatif, serta berskala hingga ribuan fitur; para penulis juga
+menunjukkan bahwa koreksi MSR sendiri paling efektif untuk interaksi
+orde ke-1 dan ke-2 pada permainan berukuran kecil hingga menengah, dan
+kehilangan keunggulannya pada dimensi tinggi serta orde lebih tinggi.
+Bersamaan dengan estimator regresi, muncul dua arah alternatif.
+<strong>TN-SHAP</strong> (Heidari, Li &amp; Rabusseau, 2025–2026)
+menggunakan surogat jaringan tensor dengan ekstensi multilinier dan
+selektor diagonal, memangkas perhitungan seluruh
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+nilai Shapley menjadi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2n^2</annotation></semantics></math>
+lintasan maju dengan batas galat terkendali
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msubsup><mi>ϕ</mi><mi>i</mi><mi>g</mi></msubsup><mo>−</mo><msubsup><mi>ϕ</mi><mi>i</mi><mi>f</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>2</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">|\phi_i^g - \phi_i^f| \le 2\varepsilon</annotation></semantics></math>
+serta percepatan 25–1000× dibanding KernelSHAP-IQ pada tolok ukur UCI.
+Pada tataran konseptual yang berbeda, <strong>Meta-Attributions (The
+Metagame)</strong> (Baniecki, Biecek &amp; Fumagalli, NeurIPS 2026)
+memperluas interaksi orde kedua ke <em>sembarang</em> metode atribusi
+orde pertama (termasuk metode gradien dan mekanisme atensi): atribusi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\phi_i</annotation></semantics></math>
+itu sendiri diperlakukan sebagai permainan kooperatif di antara
+fitur-fitur lainnya, menghasilkan dekomposisi berarah yang efisien
+secara hierarkis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>φ</mi><mrow><mi>i</mi><mo>→</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msub><mi>φ</mi><mrow><mi>j</mi><mo>→</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_i(f, x) = \varphi_{i \to i} + \sum_{j \ne i} \varphi_{j \to i}</annotation></semantics></math>.</p>
+<h2
+id="3-evolusi-model-aditif-dari-spline-jarang-hingga-jaringan-saraf-dan-model-fondasi-20062026"><strong>3.
+Evolusi Model Aditif: Dari <em>Spline</em> Jarang hingga Jaringan Saraf
+dan Model Fondasi (2006–2026)</strong></h2>
+<p>Jika pada akhir abad ke-20 model aditif tergeneralisasi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>f</mi><mi>∅</mi></msub><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></msubsup><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(\mathbb{E}[Y \mid X]) = f_\emptyset + \sum_{j=1}^d f_j(x_j)</annotation></semantics></math>
+(Hastie &amp; Tibshirani, 1986, 1990) dan SS-ANOVA (Gu &amp; Wahba,
+1991–2002) dihargai terutama sebagai cara menyiasati kutukan dimensi
+(<em>curse of dimensionality</em>), maka sejak pertengahan 2000-an
+pengembangannya digerakkan oleh pergulatan atas kompromi antara akurasi
+dan transparansi.</p>
+<h3
+id="31-statistika-jarang-berdimensi-tinggi-dan-kejayaan-ebm-20062015"><strong>3.1.
+Statistika Jarang Berdimensi Tinggi dan Kejayaan EBM
+(2006–2015)</strong></h3>
+<p>Pada 2006, monograf S. Wood dan paket <code>mgcv</code> mengubah
+<em>smoothing spline</em> multidimensi menjadi perkakas praktis yang
+nyaman digunakan, sementara secara bersamaan Lin dan Zhang (2006)
+memperkenalkan <strong>COSSO</strong>, yang memperluas kejarangan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>
+ke norma fungsional Sobolev. Tak lama berselang, hadir
+<strong>SpAM</strong> (Ravikumar et al., 2009), <strong>HDAM</strong>
+(Meier et al., 2009), dan estimator kernel minimaks (Raskutti et al.,
+2012), yang memecahkan seleksi fitur nonlinier pada rezim
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>.
+Namun, kebangkitan sejati GAM dalam pembelajaran mesin dipicu oleh R.
+Caruana, Y. Lou, J. Gehrke, dan G. Hooker (2012–2015). Mereka
+membuktikan bahwa <em>boosting</em> siklik bergiliran
+(<em>round-robin</em>) atas pohon-pohon dangkal yang diperkaya interaksi
+berpasangan pilihan algoritma rakus FAST (<strong>GA2M</strong> dan
+implementasinya <strong>Explainable Boosting Machine, EBM</strong>)
+mencapai akurasi setara <em>random forest</em> dan <em>gradient
+boosting</em> sembari mempertahankan transparansi penuh kurva bentuk 1D
+dan permukaan interaksi 2D. Penerapan EBM di bidang kesehatan
+(memprediksi risiko pneumonia dan rawat inap ulang 30 hari — Caruana et
+al., 2015) mengukuhkan GAM sebagai standar emas <em>glass-box</em> bagi
+domain berisiko tinggi.</p>
+<h3
+id="32-gelombang-neural-interaksi-berorde-lebih-tinggi-dan-konvergensi-dengan-fm-20162024"><strong>3.2.
+Gelombang Neural, Interaksi Berorde Lebih Tinggi, dan Konvergensi dengan
+FM (2016–2024)</strong></h3>
+<p>Setelah 2016, tantangan utama bergeser ke penskalaan GAM pada
+himpunan data besar serta seleksi interaksi berorde
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k \ge 3</annotation></semantics></math>—memasuki
+rezim <strong>statistika berdimensi menengah</strong>, di mana jumlah
+fitur relatif moderat
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≈</mo><mn>20</mn><mtext mathvariant="normal">–</mtext><mn>30</mn></mrow><annotation encoding="application/x-tex">d \approx 20\text{–}30</annotation></semantics></math>),
+namun jumlah himpunan bagiannya
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+telah melampaui ukuran sampel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+hingga beberapa orde besaran. Upaya awal—<strong>SALSA</strong> berbasis
+kernel (Kandasamy &amp; Yu, 2016), yang menghitung kernel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-aditif
+dalam waktu
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(k^2 d)</annotation></semantics></math>
+tetapi terhambat pada kompleksitas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^3)</annotation></semantics></math>
+terhadap ukuran sampel, serta <strong>NIT</strong> (Tsang et al.,
+2018b), yang membatasi orde interaksi melalui struktur lapisan neural
+pertama—membuka jalan bagi <strong>Neural Additive Models (NAM)</strong>
+(Agarwal et al., 2021). NAM menggantikan pohon dengan subjaringan saraf
+tersendiri untuk tiap fitur; kendati para penulisnya memperkenalkan
+aktivasi eksponensial ExU untuk mereproduksi lompatan tajam (fungsi
+"bergerigi"), ExU sangat mendestabilisasi pelatihan sehingga membutuhkan
+ansambel ~100 jaringan, dan studi-studi berikutnya mendapati aktivasi
+ReLU standar lebih andal dalam praktik (Bouchiat et al., 2024). NAM
+diikuti oleh gelombang arsitektur yang mendorong ekspresivitas dan
+kecepatan: <strong>GAMI-Net</strong> (Yang et al., 2021 — seleksi
+interaksi berpasangan bertahap di bawah <em>strong heredity</em>),
+<strong>NODE-GAM / NODE-GA2M</strong> (Chang et al., 2022 — pohon NODE
+terdiferensiasi dengan <em>feature gating</em>), <strong>NBM</strong>
+(Radenovic et al., 2022 — bank bersama basis neural yang dapat
+dipelajari), <strong>ScalPol-AM</strong> (Dubey et al., 2022) dan
+<strong>HONAM</strong> (Kim et al., 2022/2025 — tensor berpangkat rendah
+dan polinomial simetris berorde lebih tinggi), <strong>SIAN</strong>
+(Enouen &amp; Liu, 2022 — seleksi dua tahap untuk interaksi berorde
+lebih tinggi melalui aproksimasi sekan atas Hessian dan turunan lebih
+tinggi), <strong>G-SLAMIN</strong> (Ibrahim et al., 2023), dan
+<strong>AHOFM</strong> (Ruegamer, 2024). Secara paralel, kuantifikasi
+ketidakpastian dalam GAM maju melalui proses Gaussian aditif
+(<strong>Additive GP</strong> — Duvenaud et al., 2011;
+<strong>OAK</strong> — Lu et al., 2022; <strong>SKIM-FA</strong> —
+Agrawal &amp; Broderick, 2023) serta model distribusional
+(<strong>gamboostLSS</strong> — Mayr et al., 2012;
+<strong>NAM-LSS</strong> — Thielmann et al., 2024;
+<strong>LA-NAM</strong> — Bouchiat et al., 2024). Jembatan struktural
+yang penting adalah penyatuan GAM dengan <strong>mesin
+faktorisasi</strong> (<em>factorization machines</em>, FM — Rendle,
+2010; HOFM — Blondel et al., 2016): <strong>OptFeature</strong> (Lyu et
+al., 2023) memperlihatkan bahwa model aditif mengatur seleksi interaksi
+<em>berbutir kasar</em> (<em>coarse-grained</em>) pada tingkat medan
+(fitur), sedangkan FM memodelkan interaksi <em>berbutir halus</em>
+(<em>fine-grained</em>) pada tingkat nilai bagi fitur kategorikal
+berkardinalitas tinggi.</p>
+<h3
+id="33-generasi-20252026-optimasi-langsung-fondasi-tabular-dan-aditivitas-kondisional"><strong>3.3.
+Generasi 2025–2026: Optimasi Langsung, Fondasi Tabular, dan Aditivitas
+Kondisional</strong></h3>
+<p>Pada 2025–2026, riset arsitektur aditif berfokus menyembuhkan
+kelemahan kronis generasi sebelumnya—ketidakstabilan kurva bentuk, biaya
+komputasi pelatihan ulang, dan hilangnya keterbacaan saat menambahkan
+interaksi. <strong>ORSF</strong> (<em>Optimized Regularized Stump
+Forests</em>, Gabidolla &amp; Carreira-Perpiñán, ICML 2025) untuk
+pertama kalinya berhasil melatih hutan tunggul keputusan
+(<em>decision-stump forests</em>) <em>tanpa bagging maupun
+boosting</em>—melalui optimasi bergantian eksak atas ambang batas dan
+seluruh nilai daun (yang mereduksi menjadi regresi linier) di bawah
+penalti
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+global pada diskontinuitas fungsi bentuk, menghasilkan akurasi yang
+kompetitif atau lebih unggul di antara 1D-GAM dengan jumlah parameter
+lebih sedikit. Pada <strong>ANOVA-TPNN</strong> (Park et al., ICML
+2025), fungsi basis neural dipadukan dengan hasil kali tensor menyerupai
+<em>spline</em> di bawah penegakan ketat syarat purifikasi ortogonal
+Hooker (Hooker, 2007), yang secara signifikan meningkatkan stabilitas
+komponen terhadap variasi pemisahan data latih dan inisialisasi bobot.
+Paradigma yang secara fundamental berbeda dibuka oleh
+<strong>GAMformer</strong> (Mueller et al., 2024; edisi revisi Februari
+2026), yang memindahkan logika model fondasi tabular seperti TabPFN
+(Hollmann et al., 2023) ke dalam kelas GAM. Transformator 12 lapisannya
+dengan atensi ganda berurutan (pertama antarfitur, lalu antarsampel,
+yang menjamin ekuivariansi dan independensi terhadap jumlah kolom)
+dilatih <em>secara eksklusif pada tabel sintetis</em> dan mengestimasi
+fungsi bentuk terbin (<em>binned shape functions</em>) pada himpunan
+data baru dalam <strong>satu lintasan maju</strong> (<em>in-context
+learning</em>) tanpa optimasi iteratif maupun penyetelan hiperparameter.
+Menurut para penulisnya, GAMformer menyamai GAM terkemuka (seperti EBM)
+dan, dengan tambahan efek berpasangan pasca-hoc, mencapai akurasi setara
+XGBoost; biaya prapelatihannya mencapai titik impas dibandingkan
+pelatihan ulang EBM setelah sekitar 7,7 juta lintasan maju. Meski
+demikian, penelaah independen menyoroti catatan penting: prior sintetis
+cenderung menimbulkan penghalusan berlebih (<em>oversmoothing</em>,
+misalnya pada ketergantungan linier dan ambang tajam), dan perbandingan
+empiris pada data nyata sebagian besar masih terbatas pada EBM.
+Terakhir, model aditif kondisional hibrida menawarkan jawaban segar bagi
+persoalan interaksi. Tinjauan sistematis perbandingan empiris antara GAM
+dan jaringan saraf pada tugas tabular (Oktober 2025) menemukan bahwa,
+menurut penilaian penulis studi primer, jaringan saraf mengungguli GAM
+pada 27% himpunan data, GAM menang pada 19%, dan 9% imbang—menunjukkan
+bahwa kesenjangan tabular secara keseluruhan bersifat moderat, walau
+melebar di bawah interaksi kuat. Namun, GA2M klasik menyebarkan pengaruh
+satu fitur ke kurva utama dan berbagai peta panas (<em>heatmap</em>) 2D,
+mengikis kejelasan visualnya. Memperluas model aditif regional (RAM —
+Gkolemis et al., 2023), <strong>CALM</strong> (NeurIPS 2026)
+merepresentasikan interaksi melalui <em>beberapa kurva 1D</em> untuk
+satu fitur yang dipilih oleh kondisi ambang pada variabel yang
+berinteraksi (misalnya kurva penyewaan sepeda per jam yang terpisah
+antara hari kerja dan akhir pekan). Logika hibrida serupa dikembangkan
+pada <strong>Conditional GAM Trees</strong> (ICLR 2026) dan
+<strong>FlagGAM</strong> (2026).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model / famili</th>
+<th style="text-align: left;">Tahun</th>
+<th style="text-align: left;">Orde</th>
+<th style="text-align: left;">Mekanisme inti</th>
+<th style="text-align: left;">Kejarangan / purifikasi</th>
+<th style="text-align: left;">Keunggulan utama dan kompromi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>COSSO / SpAM</strong></td>
+<td style="text-align: left;">2006–2009</td>
+<td style="text-align: left;">1D</td>
+<td style="text-align: left;">RKHS / penghalusan kernel</td>
+<td style="text-align: left;">Norma
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>
+fungsional / Sobolev</td>
+<td style="text-align: left;">Seleksi fitur untuk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>;
+tidak memodelkan interaksi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EBM / GA2M</strong></td>
+<td style="text-align: left;">2012–2015</td>
+<td style="text-align: left;">1D–2D</td>
+<td style="text-align: left;"><em>Boosting</em> pohon siklik</td>
+<td style="text-align: left;">Seleksi pasangan bertahap FAST</td>
+<td style="text-align: left;">Tolok ukur industri tabular, kurva
+"bergerigi"; rentan terhadap <em>concurvity</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SALSA</strong></td>
+<td style="text-align: left;">2016</td>
+<td style="text-align: left;">kD</td>
+<td style="text-align: left;">Mesin kernel</td>
+<td style="text-align: left;">Seleksi
+orde-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td style="text-align: left;">Komputasi kernel dalam
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(k^2 d)</annotation></semantics></math>;
+tidak berskala dalam
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n^3)</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NAM / GAMI-Net</strong></td>
+<td style="text-align: left;">2021</td>
+<td style="text-align: left;">1D / 2D</td>
+<td style="text-align: left;">Subjaringan neural (MLP/ExU)</td>
+<td style="text-align: left;">Tidak ada (NAM) / <em>strong heredity</em>
+(GAMI-Net)</td>
+<td style="text-align: left;">Terdiferensiasi dan ramah GPU; ExU tidak
+stabil, ReLU terlalu halus</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NODE-GA2M / NBM</strong></td>
+<td style="text-align: left;">2022</td>
+<td style="text-align: left;">1D–2D / kD</td>
+<td style="text-align: left;">Pohon terdiferensiasi / bank basis</td>
+<td style="text-align: left;"><em>Gating</em> daring (NODE)</td>
+<td style="text-align: left;">Daya olah (<em>throughput</em>) dan
+akurasi tinggi pada tabel besar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SIAN / HONAM</strong></td>
+<td style="text-align: left;">2022 (2025)</td>
+<td style="text-align: left;">3D+</td>
+<td style="text-align: left;">Jaringan saraf / basis neural +
+polinomial</td>
+<td style="text-align: left;">Seleksi dua tahap (SIAN) / gaya FM
+(HONAM)</td>
+<td style="text-align: left;">Menangkap interaksi orde tinggi;
+keterbacaan menurun untuk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k \ge 3</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LA-NAM / NAM-LSS</strong></td>
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">1D–2D</td>
+<td style="text-align: left;">Jaringan saraf Bayesian / distribusi
+LSS</td>
+<td style="text-align: left;">Seleksi pasangan via informasi timbal
+balik (LA-NAM)</td>
+<td style="text-align: left;">Estimasi ketidakpastian terkalibrasi dan
+heteroskedastisitas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ORSF</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">1D</td>
+<td style="text-align: left;">Hutan tunggul (optimasi langsung)</td>
+<td style="text-align: left;">Penalti
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+pada diskontinuitas kurva</td>
+<td style="text-align: left;">Lebih akurat dan ringkas daripada 1D-GAM
+klasik tanpa <em>boosting</em>; hanya efek 1D</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ANOVA-TPNN</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">2D–3D+</td>
+<td style="text-align: left;">Basis neural tensor</td>
+<td style="text-align: left;">Purifikasi Hooker bawaan</td>
+<td style="text-align: left;">Stabilitas fungsi bentuk tinggi lintas
+penyampelan ulang dan inisialisasi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PatternGAM /
+InstaSHAP</strong></td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">1D–kD</td>
+<td style="text-align: left;">GAM terkoreksi / NAM</td>
+<td style="text-align: left;">Surogat generatif / <em>masking</em>
+Shapley</td>
+<td style="text-align: left;">Deteksi penekan (PatternGAM) dan
+penyelarasan SHAP (InstaSHAP)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAMformer</strong></td>
+<td style="text-align: left;">2024–2026</td>
+<td style="text-align: left;">1D (+2D)</td>
+<td style="text-align: left;">Transformator 12 lapisan (ICL)</td>
+<td style="text-align: left;">Pengelompokan (<em>binning</em>)
+nonparametrik</td>
+<td style="text-align: left;">Estimasi GAM 1 lintasan tanpa pelatihan;
+risiko penghalusan dari prior sintetis</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CALM</strong></td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">kD Kond.</td>
+<td style="text-align: left;">Kurva 1D kondisional berambang</td>
+<td style="text-align: left;">Kondisi ambang pada interaksi</td>
+<td style="text-align: left;">Menutup 83% kesenjangan ke GA2M dan
+mengunggulinya pada sakelar 3D sembari menjaga auditabilitas 1D</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="4-konvergensi-teoretis-dan-krisis-interpretabilitas-naif-20232026"><strong>4.
+Konvergensi Teoretis dan Krisis Interpretabilitas Naif
+(2023–2026)</strong></h2>
+<p>Hasil ilmiah paling menentukan pada 2023–2026 adalah pergeseran dari
+penciptaan heuristik baru menuju audit matematis yang ketat terhadap
+gagasan interpretabilitas itu sendiri. Penilaian ulang ini berlangsung
+di sepanjang empat jalur yang saling bertautan: generalisasi ANOVA
+fungsional, diagnosis ketidakdapatdiidentifikasian
+(<em>non-identifiability</em>) akibat korelasi, teorema ketidakmungkinan
+mengenai batas penjelasan pasca-hoc, serta analisis kompleksitas
+komputasi formal.</p>
+<h3
+id="41-dualitas-shapgam-amari-anova-dan-penguraian-korelasi-dip"><strong>4.1.
+Dualitas SHAP–GAM, Amari-ANOVA, dan Penguraian Korelasi
+(DIP)</strong></h3>
+<p>Di bawah variabel masukan yang independen, dekomposisi
+<strong>Sobol–Hoeffding</strong> klasik
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><msub><mover><mi>f</mi><mo accent="true">̃</mo></mover><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = \sum_{S \subseteq [d]} \tilde{f}_S(x_S)</annotation></semantics></math>
+secara serempak menghasilkan atribusi lokal (melalui identitas langsung
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>i</mi><mtext mathvariant="normal">SHAP</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msub><mover><mi>f</mi><mo accent="true">̃</mo></mover><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi_i^{\text{SHAP}}(x) = \sum_{S \ni i} \tilde{f}_S(x_S)/|S|</annotation></semantics></math>,
+Herren &amp; Hahn, 2022; Bordt &amp; von Luxburg, 2023) dan dekomposisi
+varians global
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝕍</mi><mtext mathvariant="normal">ar</mtext><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mo>∑</mo><mi>S</mi></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathbb{V}\text{ar}[f] = \sum_S \sigma_S^2</annotation></semantics></math>.
+Di sini penting membedakan <em>nilai Shapley dari varians</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sum_{S \ni i} \sigma_S^2 / |S|</annotation></semantics></math>
+(Owen, 2014) dari <em>varians dari nilai Shapley</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>S</mi><mo>∋</mo><mi>i</mi></mrow></msub><msubsup><mi>σ</mi><mi>S</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{S \ni i} \sigma_S^2 / |S|^2</annotation></semantics></math>,
+yang tidak berimpit bahkan untuk fitur independen. Akan tetapi, pada
+data berkorelasi, rumus dekomposisi varians Sobol runtuh. Sebagai
+respons, muncul tiga jenjang fANOVA tergeneralisasi. Pada jenjang
+pertama terdapat <strong>Sobol–Hoeffding kondisional (c-fANOVA)</strong>
+serta taksonomi terpadu permainan dan fANOVA (Fumagalli et al., AISTATS
+2025), yang mengklasifikasikan metode atribusi berdasarkan pilihan
+operator penghapusan dan indeks teori permainan sembari memperhitungkan
+secara eksplisit distorsi varians melalui suku silang kovarians
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>L</mi><mo>∪</mo><msup><mi>L</mi><mo>′</mo></msup><mo>=</mo><mi>S</mi><mo>,</mo><mi>L</mi><mo>≠</mo><msup><mi>L</mi><mo>′</mo></msup></mrow></msub><mtext mathvariant="normal">Cov</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>L</mi></msub><mo>,</mo><msub><mi>f</mi><msup><mi>L</mi><mo>′</mo></msup></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{L \cup L&#39; = S, L \ne L&#39;} \text{Cov}(f_L, f_{L&#39;})</annotation></semantics></math>.
+Jenjang kedua adalah <strong>dekomposisi Stone–Hooker</strong> (Stone,
+1994; Hooker, 2007; Chastaing et al., 2012–2015), yang memaksakan
+ortogonalitas hierarkis maksimal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi mathvariant="script">ℳ</mi><mrow><mi>S</mi><mo>−</mo><mi>s</mi></mrow></msub><mo>∘</mo><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Hooker</mtext></msubsup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>S</mi><mo>−</mo><mi>s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[\mathcal{M}_{S-s} \circ f_S^{\text{Hooker}}](x_{S-s}) = 0</annotation></semantics></math>
+untuk semua
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">s \in S</annotation></semantics></math>
+dan memperkenalkan indeks kovarians Hooker. Terakhir, jenjang ketiga
+adalah dekomposisi variasional <strong>Amari-ANOVA</strong> (dinamai
+melalui analogi geometri informasi S.-i. Amari, 2001; König, Günther
+&amp; von Luxburg, AISTATS 2025; Enouen &amp; Liu, ICLR 2025), di mana
+proyeksi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-aditif
+optimal itu sendiri mendefinisikan komponen-komponen dekomposisi:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Amari</mtext></msubsup><msub><mo stretchy="false" form="postfix">}</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow></munder><msub><mi mathvariant="double-struck">𝔼</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>k</mi></mrow></munder><msubsup><mi>f</mi><mi>S</mi><mtext mathvariant="normal">Amari</mtext></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi></mrow></munder><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\{f_S^{\text{Amari}}\}_{|S|=k} = \arg\min_{\{g_S\}} \mathbb{E}_X \left[ \left( f(X) - \sum_{|S|&lt;k} f_S^{\text{Amari}}(X_S) - \sum_{|S|=k} g_S(X_S) \right)^2 \right].</annotation></semantics></math></p>
+<p>Bertolak dari landasan ini, König, Günther, dan von Luxburg (AISTATS
+2025) mengembangkan dekomposisi unik <strong>DIP</strong>
+(<em>Disentangling Interactions and Dependencies</em>). Melalui contoh
+penyangkal sederhana, para penulis membuktikan bahwa fungsi
+karakteristik standar tidak dapat secara andal menyingkap kerja sama
+fitur: kontribusi interaksi positif dan kontribusi redundansi-korelasi
+negatif dapat saling meniadakan secara persis
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Psi(1, 2) = 0</annotation></semantics></math>).
+DIP secara unik memecah efek kooperatif menjadi <strong>surplus
+interaksi</strong> nonnegatif (varians komponen non-aditif murni
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mo>*</mo></msup><annotation encoding="application/x-tex">h^*</annotation></semantics></math>),
+<strong>prediktabilitas silang efek utama</strong>, dan
+<strong>kovarians efek utama</strong>—dengan estimasi DIP hanya
+membutuhkan pelatihan satu model aditif tergeneralisasi tambahan tanpa
+bergantung pada dimensi masalah.</p>
+<h3
+id="42-korelasi-berasal-dari-iblis-ketidakdapatdiidentifikasian-penekan-dan-himpunan-rashomon"><strong>4.2.
+"Korelasi Berasal dari Iblis": Ketidakdapatdiidentifikasian, Penekan,
+dan Himpunan Rashomon</strong></h3>
+<p>Sebagaimana diungkapkan Rich Caruana secara aforistis, <em>"saat
+memasuki riset model aditif, saya mengira interaksi akan menjadi bagian
+tersulit, hingga akhirnya menyadari bahwa korelasi berasal dari
+iblis."</em> Pada 2025, terkumpul tubuh kritik yang substansial yang
+membatasi klaim keterpercayaan otomatis GAM dalam aplikasi berisiko
+tinggi. Pertama, kurva bentuk sangat peka terhadap prosedur estimasi:
+aproksimator nonparametrik yang berbeda (<em>spline</em>,
+<em>boosting</em>, jaringan saraf) yang dicocokkan pada data yang sama
+menghasilkan fungsi bentuk yang menyimpang tajam, bahkan membalik tanda
+atribut sensitif (Chang et al., 2021), sementara GAM
+ber-<em>boosting</em> mengikuti lintasan terregularisasi secara implisit
+yang secara sistematis menyusutkan estimasi efek dibandingkan
+<em>spline</em> (Schulte &amp; Rügamer, AISTATS 2025). Dalam analisis
+kritis, Zhang, Martinelli, dan John (2025) mensistematisasi
+sumber-sumber ketidakdapatdiidentifikasian dalam model aditif (bermula
+dari pengamatan yang hanya mencakup jumlah
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_1(x_1) + f_2(x_2)</annotation></semantics></math>
+serta <em>concurvity</em> nonlinier) dan menyerukan kehati-hatian dalam
+mengklaim kelayakan GAM untuk sistem kritis keselamatan. Di bawah fitur
+berkorelasi, timbul konflik mendasar antara <strong>ketangguhan
+(<em>robustness</em>)</strong> (membagi bobot secara merata pada fitur
+duplikat) dan <strong>kejarangan (<em>sparsity</em>)</strong>
+(menetapkan seluruh bobot ke satu fitur untuk mengurangi beban kognitif,
+sebagaimana pada COGAM — Abdul et al., 2020). Perbaikan parsial mencakup
+algoritma <em>purifikasi</em> (Lengerich et al., 2020; pureGAM — Sun et
+al., 2022), penalti langsung pada korelasi fungsi bentuk (Siems et al.,
+NeurIPS 2023), serta <em>masking</em> kernel Shapley (InstaSHAP, 2025).
+Bahaya tersendiri ditimbulkan oleh <strong>variabel penekan
+(<em>suppressor variables</em>)</strong>: <strong>PatternGAM</strong>
+(Clark, Wilming, Haufe et al., NeurIPS 2025) membuktikan bahwa GAM
+standar dapat memberikan kurva bentuk yang mencolok pada fitur yang
+hanya digunakan model untuk meniadakan derau melalui korelasi, meskipun
+fitur tersebut tidak membawa informasi independen apa pun mengenai
+target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>.
+Bertumpu pada koreksi generatif (Haufe et al., 2014), PatternGAM
+memisahkan sinyal target sejati dari efek penekan pada himpunan data
+dunia nyata COMPAS dan MIMIC-IV. Tanggapan sistemik lain terhadap
+multiplisitas model di antara model-model yang sama akuratnya adalah
+kajian <strong>himpunan Rashomon</strong> (<em>Rashomon sets</em>).
+Zhong et al. (NeurIPS 2023) mengusulkan aproksimasi seluruh himpunan GAM
+jarang mendekati optimal menggunakan elipsoida guna pemilihan model
+secara interaktif oleh pakar. Pada 2026, jalur ini berlanjut dengan
+karya mengenai konstruksi himpunan Rashomon <em>representatif yang
+beragam</em> bagi GAM jarang (Babbar, Li, Zhong &amp; Rudin, NeurIPS
+2026) serta analisis <em>sifat bermata dua</em> multiplisitas model bagi
+AI yang tepercaya (Hsu, Chen, Zhong &amp; Semenova, ICML 2026
+Spotlight).</p>
+<h3
+id="43-teorema-ketidakmungkinan-dan-kompleksitas-komputasi-penjelasan-20252026"><strong>4.3.
+Teorema Ketidakmungkinan dan Kompleksitas Komputasi Penjelasan
+(2025–2026)</strong></h3>
+<p>Batas paling tajam bagi interpretabilitas ditetapkan pada 2025–2026
+melalui teori pembelajaran statistik dan teori kompleksitas komputasi.
+Günther, Sabadosh, Bhattacharjee, Bordt, dan von Luxburg (Agustus 2025,
+<em>"Informative Post-Hoc Explanations Only Exist for Simple
+Functions"</em>) memperkenalkan kriteria <em>keinformatifan</em> yang
+ketat: suatu penjelasan pasca-hoc bersifat informatif hanya sejauh ia
+memperkecil kompleksitas Rademacher dari ruang fungsi keputusan yang
+diizinkan (memungkinkan pembedaan antarmodel dalam kelas hipotesis).
+Analisis matematis membuktikan bahwa penjelasan lokal pasca-hoc yang
+informatif hanya eksis untuk fungsi yang sederhana secara
+struktural—untuk kotak hitam kompleks, penjelasan tersebut tidak mampu
+menyingkirkan model alternatif yang tak kompatibel, sehingga membatasi
+manfaatnya dalam audit dan regulasi AI berisiko tinggi. Secara paralel,
+serangkaian makalah oleh S. Bassan, G. Katz, dan rekan-rekan penulisnya
+(2025–2026) membingkai ulang transparansi GAM, ansambel, dan interaksi
+dalam kerangka <strong>interpretabilitas komputasional</strong>—yakni
+keterpecahan dalam waktu polinomial (<em>polynomial-time
+tractability</em>) bagi kueri eksplainabilitas formal (alasan cukup
+CSR/MSR, penjelasan kontrastif MCR, pencacahan penyebab CC, dan SHAP).
+Hasil mereka meruntuhkan mitos biner bahwa "model aditif selalu mudah
+dijelaskan dan ansambel selalu sulit." Secara spesifik, kompleksitas
+menjelaskan GAM sangat bergantung pada domain masukan (kontinu versus
+diskret); ansambel dari hanya <em>dua</em> model linier ternyata tidak
+terpecahkan secara komputasional (<em>intractable</em>) pada seluruh
+jenis penjelasan utama (sementara ansambel kecil pohon keputusan tetap
+dapat dipecahkan dalam waktu polinomial); dan penambahan interaksi
+berorde <em>konstan</em> sekalipun ke dalam NAM segera melonjakkan
+pencarian penjelasan cukup yang terbukti minimal kardinalitasnya dari
+jumlah kueri verifikator logaritmik menjadi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-hard,
+menyamai jaringan saraf dalam sembarang.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kelas model dan perumusan masalah</th>
+<th style="text-align: left;">Jenis penjelasan / kueri</th>
+<th style="text-align: left;">Kompleksitas komputasi</th>
+<th style="text-align: left;">Sumber (tahun)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GAM halus (domain
+kontinu)</strong></td>
+<td style="text-align: left;">Redundansi fitur global</td>
+<td style="text-align: left;">Waktu polinomial</td>
+<td style="text-align: left;">Bassan et al. (NeurIPS 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAM halus (domain
+diskret)</strong></td>
+<td style="text-align: left;">Redundansi fitur global</td>
+<td style="text-align: left;"><strong>coNP-complete</strong></td>
+<td style="text-align: left;">Bassan et al. (NeurIPS 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ansambel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+model linier (sudah pada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = 2</annotation></semantics></math>)</strong></td>
+<td style="text-align: left;">CSR / MCR / MSR / CC / SHAP</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">para-coNP</mtext><annotation encoding="application/x-tex">\text{para-coNP}</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">para-NP</mtext><annotation encoding="application/x-tex">\text{para-NP}</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">para-</mtext><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup></mrow><annotation encoding="application/x-tex">\text{para-}\Sigma_2^P</annotation></semantics></math>
+/
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">para-</mtext><mi>#</mi><mtext mathvariant="normal">P</mtext></mrow><annotation encoding="application/x-tex">\text{para-}\#\text{P}</annotation></semantics></math>-complete
+(atau hard)</strong></td>
+<td style="text-align: left;">Bassan et al. (ICML 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ansambel kecil pohon
+keputusan</strong></td>
+<td style="text-align: left;">Kueri eksplainabilitas inti</td>
+<td style="text-align: left;">Dapat dipecahkan dalam waktu polinomial
+untuk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+kecil</td>
+<td style="text-align: left;">Bassan et al. (ICML 2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NAM murni aditif (orde
+ke-1)</strong></td>
+<td style="text-align: left;">Penjelasan cukup terbukti minimal
+kardinalitasnya</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(\log n)</annotation></semantics></math>
+kueri</strong> ke verifikator (setelah prapemrosesan komponen)</td>
+<td style="text-align: left;">Bassan et al. (ICLR 2026)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NAM Orde-Sembarang (interaksi
+berorde konstan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k = O(1)</annotation></semantics></math>)</strong></td>
+<td style="text-align: left;">Penjelasan cukup terbukti minimal
+kardinalitasnya</td>
+<td
+style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-hard</strong>
+(setara jaringan saraf umum)</td>
+<td style="text-align: left;">Refaeli, Bassan et al. (NeurIPS 2026)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-kausalitas-dan-do-shapley-eksak"><strong>4.4. Kausalitas dan
+do-Shapley Eksak</strong></h3>
+<p>Karena para praktisi cenderung membaca kurva GAM dan atribusi SHAP
+sebagai klaim kausal sekalipun model prediktif
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{Y} = f_\theta(X)</annotation></semantics></math>
+tidak menyandikan graf kausal dunia nyata (Caruana, 2017; Enouen &amp;
+Liu, 2026), cabang SHAP kausal yang berlandaskan operator-<em>do</em>
+Pearl telah berkembang pesat sejak 2020 (Heskes et al., 2020; Jung et
+al., 2022; Biparva &amp; Materassi, 2024; Parafita et al., NeurIPS
+2025). Hambatan utamanya tetap berupa biaya eksponensial dalam
+mengevaluasi seluruh
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+intervensi pada model kausal struktural (SCM). Dalam <strong>Exactly
+Computing do-Shapley Values</strong> (Witter, Parafita, Muschalik,
+Fumagalli et al., ICML 2026), kendala ini diringankan secara mendasar:
+dengan memanfaatkan redundansi topologis intervensi dalam graf SCM, para
+penulis mereduksi komputasi <em>do</em>-Shapley eksak menjadi enumerasi
+<em>himpunan tak tereduksi</em> (<em>irreducible sets</em>) tertutup
+dalam waktu
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>e</mi><mo>+</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(r(d + e + T))</annotation></semantics></math>
+(linier terhadap cacahnya
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+yang pada graf jarang praktis beberapa orde besaran lebih kecil daripada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>),
+sekaligus membuktikan bahwa identifiabilitas nonparametrik
+<em>do</em>-Shapley hanya mensyaratkan identifikasi efek intervensional
+untuk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+koalisi tunggal alih-alih seluruh himpunan bagian.</p>
+<h2 id="5-domain-terapan-melampaui-data-tabular-20182026"><strong>5.
+Domain Terapan: Melampaui Data Tabular (2018–2026)</strong></h2>
+<p>Pemindahan model aditif dan interaksi fitur ke modalitas tak
+terstruktur dan berkorelasi menghadapi korelasi ekstrem di antara
+masukan "mentah" (piksel, token, langkah waktu). Kendati demikian, pada
+2025–2026 solusi terspesialisasi yang memperhitungkan geometri dan
+struktur data lokal telah terbentuk di setiap domain utama pembelajaran
+mesin.</p>
+<h3 id="51-visi-komputer-cv-dan-model-visi-bahasa-vlm"><strong>5.1. Visi
+Komputer (CV) dan Model Visi-Bahasa (VLM)</strong></h3>
+<p>Dalam visi komputer, peta saliensi berbasis gradien (GradCAM,
+Integrated Gradients) sebagian besar kehilangan statusnya sebagai alat
+penjelasan yang andal setelah uji kewarasan (<em>sanity checks</em>)
+Adebayo et al. (2018) serta audit empiris berskala besar oleh Zhang et
+al. (ACML 2025), yang mengonfirmasi bahwa peta saliensi menumbuhkan
+ilusi pemahaman yang semu. Lintasan utama bergeser ke <strong>arsitektur
+konseptual dan prototipe</strong> (ProtoPNet — 2019; CBM — 2020; PIP-Net
+— 2023; CRAFT — 2023; QPM dan CHiQPM hierarkis — Norrenbrock et al.,
+ICLR/NeurIPS 2025) serta <strong>jaringan kelompok swaatribusi</strong>
+(<em>self-attributing group networks</em>). Secara khusus,
+<strong>Sum-of-Parts (SOP)</strong> (You et al., ICML 2025) mengubah
+sembarang model terdiferensiasi menjadi jaringan aditif regional atas
+kelompok fitur yang dipelajari tanpa supervisi (anggaran tetap 20% fitur
+per kelompok, hingga 20 kelompok). Pada ImageNet-S (dengan ViT), SOP
+menurunkan galat klasifikasi menjadi 0,267 dibandingkan 0,306 untuk
+tolok ukur terbaik SHAP-F dan menaikkan IoU lokalisasi menjadi 0,630
+dibandingkan 0,511 (FG-F), sementara pada himpunan data kosmologi
+CosmoGrid (dengan CNN) ia memperbaiki MSE menjadi 0,025 (vs. 0,028) dan
+kemurnian (<em>purity</em>) menjadi 0,647 (vs. 0,529) tanpa membocorkan
+label ke dalam kelompok (akurasi <em>probing</em> 0,10% vs. 13,40% untuk
+FG-F); namun, pada tugas tekstual MultiRC (dengan BERT), keunggulan SOP
+bersifat campuran (galat 0,366 setara RISE-F, IoU 0,176 vs. 0,177 untuk
+LIME-F). Pada enkoder multimodal (CLIP, SigLIP-2) yang menghitung
+kemiripan citra–teks, fungsi prediktifnya sendiri diatur oleh
+<em>interaksi lintas-modal</em> antara petak citra dan token teks.
+Kerangka kerja <strong>FIxLIP</strong> (Baniecki, Muschalik, Fumagalli,
+Hammer, Hüllermeier &amp; Biecek, NeurIPS 2025) memformalisasi persoalan
+ini melalui interaksi Banzhaf orde kedua terbobot dengan
+<em>masking</em>
+berbobot-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+untuk meredam pergeseran di luar distribusi (<em>OOD</em>). Eksperimen
+pada MS COCO dan ImageNet-1k menyingkap kegagalan sistematis atribusi
+orde pertama pada adegan multiobjek serta mengungkap mode kegagalan
+tersembunyi (misalnya CLIP menautkan token teks "doll" ke petak citra
+berisi kata "dollar"—kasus "benar dengan alasan yang salah"). Pada 2026,
+<strong>ProxySHAP</strong> (NeurIPS 2026) memungkinkan penjelasan
+SigLIP-2 hanya dalam 2.048 pemanggilan model, sementara
+<strong>Meta-Attributions</strong> (NeurIPS 2026) memperluas analisis
+interaksi ke transformator lintas-modal dan multimodal.</p>
+<h3
+id="52-pemrosesan-bahasa-alami-nlp-dan-model-bahasa-besar-llm"><strong>5.2.
+Pemrosesan Bahasa Alami (NLP) dan Model Bahasa Besar (LLM)</strong></h3>
+<p>Dalam pemrosesan bahasa alami, token individual membawa makna
+semantik intrinsik, sehingga atribusi fitur dan metode interaksi
+hierarkis (L2X — 2018; CD — 2018; ACD — 2019; HEDGE — 2020; SCD/SOC —
+2020) mempertahankan nilai praktis lebih tinggi dibandingkan peta piksel
+dalam visi. Namun, dominasi LLM dekoder autoregresif dengan kosakata
+puluhan hingga ratusan ribu token menuntut peralihan menuju
+<strong>penjelasan kontrastif</strong> (mengapa token A dipilih
+alih-alih B — Jacovi et al., 2021; Yin &amp; Neubig, 2022; CELL — Luss
+et al., 2025) serta penskalaan atribusi ke keseluruhan urutan yang
+dibangkitkan dan dokumen RAG (Inseq — Sarti et al., 2023;
+<strong>TextGenSHAP</strong> — Enouen et al., ACL 2024). Secara
+bersamaan, meluasnya adopsi penjelasan berbahasa alami dan rantai
+penalaran (<em>Chain-of-Thought, CoT</em>) mempertajam persoalan
+<strong>kesetiaan (<em>faithfulness</em>)</strong>: sebagaimana
+ditegaskan dalam makalah posisi NeurIPS 2026 (<em>Chain-of-Thought
+Oversight Requires Separate Evidence for Faithfulness and
+Monitorability</em>), keteramatan penalaran dalam CoT dan kesetiaan
+kausalnya merupakan dua sifat berbeda yang menuntut verifikasi empiris
+terpisah.</p>
+<h3 id="53-deret-waktu-dan-analisis-kesintasan"><strong>5.3. Deret Waktu
+dan Analisis Kesintasan</strong></h3>
+<p>Pada data longitudinal dan pemodelan waktu-ke-kejadian (<em>survival
+analysis</em>), model Cox aditif klasik (1972) memperoleh perluasan
+neural dan jarang modern (SurvNAM — 2021; CoxNAM — 2022; Van Ness &amp;
+Udell, KDD 2025), dilengkapi arsitektur aditif untuk deret multivariat
+(NATM — 2023; GATSM — 2024). Di sisi pasca-hoc, menyusul TimeSHAP
+(2021), SurvSHAP(t) (2023), dan FDTempExplainer (2024), dua pergeseran
+kualitatif terjadi pada 2025–2026. Pertama, <strong>OrdShap</strong>
+(Hill et al., NeurIPS 2025), yang berlandaskan nilai teori permainan
+Sánchez–Bergantiños, untuk pertama kalinya memisahkan kontribusi
+<em>nilai</em> suatu fitur (<strong>OrdShap-VI</strong>) dari
+<em>posisinya</em> dalam urutan (<strong>OrdShap-PI</strong>), sehingga
+analisis lintasan klinis misalnya dapat membedakan pentingnya besaran
+hasil laboratorium dari waktu pencatatannya. Kendati demikian, para
+penelaah mencatat kompleksitas kombinatorial luar biasa dari formulasi
+eksaknya
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>!</mi><mo>⋅</mo><msup><mn>2</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">d! \cdot 2^d</annotation></semantics></math>,
+yang membatasi urutan panjang) serta penyederhanaan ketergantungan
+posisi dalam OrdShap-PI menjadi satu koefisien kemiringan linier. Kedua,
+<strong>SurvFD dan SurvSHAP-IQ</strong> (Langbein, Baniecki, Fumagalli,
+Koenen, Wright &amp; Herbinger, ICML 2026) menunjukkan bahwa sifat
+non-aditif inheren dari fungsi bahaya (<em>hazard</em>) dan kesintasan
+secara mendasar membatasi penjelasan aditif standar, lalu menyusun
+dekomposisi fungsional interaksi berorde lebih tinggi menjadi komponen
+<em>bergantung waktu</em> dan <em>tak bergantung waktu</em>, membuktikan
+manfaatnya pada prediksi kesintasan kanker payudara multimodal
+(histopatologi dan fitur klinis).</p>
+<h3 id="54-jaringan-saraf-graf-dan-ilmu-pengetahuan-alam"><strong>5.4.
+Jaringan Saraf Graf dan Ilmu Pengetahuan Alam</strong></h3>
+<p>Untuk data berstruktur graf (molekul, jejaring sosial, dan jejaring
+sensor), prinsip aditif diwujudkan dalam arsitektur
+<strong>GNAN</strong> (Bechler-Speicher et al., NeurIPS 2024) serta
+model kriging geoaditif. Di sisi permainan kooperatif, menyusul
+GNNExplainer (2019), GStarX (2022, nilai Hamiache–Navarro), SAME (2023),
+dan MAGE (2024, nilai Myerson–Taylor), terobosan komputasi yang
+menentukan hadir melalui <strong>GraphSHAP-IQ</strong> (Muschalik,
+Fumagalli et al., ICLR 2025). Dengan memanfaatkan medan reseptif
+terbatas dari lapisan GNN penerusan pesan (<em>message-passing</em>),
+para penulis membuktikan bahwa sebagian besar interaksi Möbius pada
+jaringan graf dangkal lenyap secara identik, membatasi cacah interaksi
+tak nol oleh
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">n \cdot 2^{|N(\ell)|}</annotation></semantics></math>.
+Alhasil, untuk molekul 30 atom, perhitungan eksak interaksi orde berapa
+pun hanya membutuhkan <strong>7.693</strong> pemanggilan model alih-alih
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>30</mn></msup><mo>≈</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">2^{30} \approx 10^9</annotation></semantics></math>.
+Secara independen dari XAI, bahasa interaksi berorde lebih tinggi
+(hipergraf dan kompleks simplisial) telah berakar kuat dalam fisika
+sistem kompleks, jejaring dinamis, epidemiologi, genetika, dan ilmu
+saraf.</p>
+<h2
+id="6-horizon-20262027-komposisionalitas-interpretabilitas-generatif-dan-penyelarasan-ai"><strong>6.
+Horizon 2026–2027: Komposisionalitas, Interpretabilitas Generatif, dan
+Penyelarasan AI</strong></h2>
+<p>Lintasan bidang ini pada 2026–2027 dibentuk oleh dua tantangan
+sistemik yang melampaui pembelajaran tersupervisi klasik:
+komposisionalitas modul yang dapat diinterpretasikan serta pemindahan
+interpretabilitas ke dalam sistem generatif dan pembelajaran penguatan
+(<em>reinforcement learning</em>).</p>
+<h3 id="61-persoalan-komposisionalitas-lintas-tiga-pilar"><strong>6.1.
+Persoalan Komposisionalitas Lintas Tiga Pilar</strong></h3>
+<p>Ketidakmampuan menggabungkan paradigma-paradigma interpretabilitas
+yang berbeda secara tangguh tetap menjadi penghalang utama perluasan
+jangkauan model transparan. Sebagaimana dikonfirmasi teorema
+kompleksitas 2025–2026, penggabungan pohon logis secara aditif merusak
+keintuitifan, pengansambelan dua model linier berujung pada
+ketakterpecahan komputasional, dan penambahan interaksi berorde konstan
+sekalipun ke NAM mendorong penjelasan formal ke wilayah
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mn>2</mn><mi>P</mi></msubsup><annotation encoding="application/x-tex">\Sigma_2^P</annotation></semantics></math>-hard.
+Peran khusus dimiliki oleh pilar konseptual yang bertindak sebagai
+"perekat komposisional": jalur berurutan
+"<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">konsep</mtext><mo>→</mo><mtext mathvariant="normal">logika</mtext></mrow><annotation encoding="application/x-tex">\text{konsep} \to \text{logika}</annotation></semantics></math>"
+(model neuro-simbolik) dan
+"<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">konsep</mtext><mo>→</mo><mtext mathvariant="normal">aditivitas</mtext></mrow><annotation encoding="application/x-tex">\text{konsep} \to \text{aditivitas}</annotation></semantics></math>"
+(CBM, GAM regional dan kondisional seperti RAM dan CALM) mempertahankan
+transparansi yang terkendali selama konsep-konsep perantara menjalani
+kendali mutu yang ketat. Membangun teori formal tentang konsep—dengan
+memanfaatkan teori informasi dan keterkompresian algoritmik—tetap
+menjadi salah satu masalah terbuka sentral pada horizon 2027.</p>
+<h3
+id="62-sisi-lain-peta-interpretabilitas-generatif-dan-rlhf"><strong>6.2.
+"Sisi Lain Peta": Interpretabilitas Generatif dan RLHF</strong></h3>
+<p>Sementara interpretabilitas tradisional pada 2006–2024 dibangun untuk
+tugas diskriminatif
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \to Y</annotation></semantics></math>,
+ekspansi AI generatif dan model penalaran menuntut pemetaan
+<strong>"sisi lain peta"</strong>—memindahkan ketiga pilar secara
+simetris ke pemodelan generatif dan pembelajaran penguatan. Pada
+2025–2027, tiga klaster yang kokoh telah terbentuk di garis depan ini.
+Dari sisi <strong>model berbasis energi aditif dan sirkuit
+probabilistik</strong>, struktur aditif dibawa ke pemodelan densitas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x) \propto \exp(-E(x))</annotation></semantics></math>:
+Enouen dan Sugiyama (<em>TMLR</em>, April 2026) menyajikan dekomposisi
+galat divergensi-KL penuh dengan seleksi interaksi moda, memungkinkan
+analisis langsung terhadap struktur korelasi suatu distribusi. Sirkuit
+logis dalam rezim generatif digeneralisasi menjadi <strong>Sirkuit
+Probabilistik (Probabilistic Circuits, PC)</strong> dengan inferensi
+yang dapat dipecahkan (penskalaan melalui matriks Monarch — ICML 2025;
+PC geometris dan PC untuk deret waktu tak beraturan — ICML/NeurIPS
+2026), sementara pengiriman awal ke <strong>ICLR 2027</strong>
+mengembangkan <em>Causal Probabilistic Circuits (CPC)</em> yang mampu
+merambatkan intervensi atas konsep secara sahih di sepanjang graf
+kausal. Dari sisi <strong>model konsep generatif</strong>, pendekatan
+pasca-hoc yang efektif bermunculan: <strong>CB-LLM</strong> (Sun et al.,
+ICLR 2025) menyematkan lapisan konsep yang dapat diinterpretasikan ke
+dalam model bahasa pralatih (menghasilkan akurasi klasifikasi tinggi dan
+keterarahan pembangkitan, kendati para penelaah mencatat penurunan
+mencolok pada perpleksitas model bahasa), sedangkan <strong>CB-AE dan
+Concept Controller</strong> (Kulkarni et al., CVPR 2025; diperluas
+menuju CVPR 2026 dalam <em>Concept Bottleneck Sparse Autoencoders</em>)
+mengubah GAN dan model difusi yang <em>dibekukan</em> menjadi generator
+yang dapat diinterpretasikan tanpa anotasi manual citra nyata,
+meningkatkan keterarahan konsep rata-rata sebesar +31% (GAN) dan +28%
+(model difusi) dibanding pendekatan CBGM sebelumnya sembari mempercepat
+pelatihan 4–15×. Akhirnya, <strong>model imbalan (<em>reward
+models</em>) yang dapat diinterpretasikan dalam RLHF, DPO, dan
+GRPO</strong> menjadi ajang pembuktian krusial pada 2025–2026. Karena
+model imbalan skalar yang buram rentan terhadap peretasan imbalan
+(<em>reward hacking</em>) pada metrik proksi dan bias tersembunyi,
+dekomposisi transparan berkembang pesat: <strong>SARM</strong> (Zhang,
+Shi et al., AAAI 2026) memproyeksikan aktivasi tersembunyi model imbalan
+melalui autoenkoder jarang (SAE) pralatih ke dalam ruang monosemantik
+dengan kepala skalar aditif, memungkinkan atribusi imbalan langsung
+serta adaptasi terhadap pergeseran preferensi; <strong>SHAP-RM</strong>
+(April 2026) memindahkan SHAP ke evaluasi model imbalan percakapan; dan
+sistem berbasis rubrik (<em>Auto-Rubric</em>,
+<em>Rubrics-as-Rewards</em>, 2025–2026) menyusun imbalan aditif terbobot
+secara eksplisit atas kriteria perilaku yang dapat diverifikasi—meski
+sifat statis rubrik pradefinisi di bawah pergeseran preferensi masih
+menjadi keterbatasan terbuka.</p>
+<h2
+id="7-sintesis-praktis-dan-pelajaran-bagi-peneliti-dan-insinyur"><strong>7.
+Sintesis Praktis dan Pelajaran bagi Peneliti dan Insinyur</strong></h2>
+<p>Rekam jejak dua puluh tahun 2006–2026 dan agenda 2027 mengkristal
+menjadi lima kaidah praktis untuk membangun dan mengaudit sistem
+pembelajaran mesin:</p>
+<blockquote>
+<ol type="1">
+<li><strong>Gunakan dualitas SHAP–GAM sebagai uji diagnostik
+bawaan.</strong> <em>GAM accuracy check</em> (InstaSHAP, 2025) seketika
+menyingkap apakah aproksimasi aditif memadai: jika kesenjangan akurasi
+antara kotak hitam dan proyeksi aditifnya besar, SHAP orde pertama
+standar pasti menyembunyikan logika inti model dan menuntut peralihan ke
+indeks interaksi (k-SII, Faith-SHAP, ProxySHAP).</li>
+<li><strong>Jangan menyamakan kurva GAM atau SHAP marginal dengan klaim
+kausal.</strong> Di bawah fitur berkorelasi, kurva EBM/NAM "mentah"
+rentan terhadap <em>concurvity</em> dan variabel penekan; audit yang
+andal diuntungkan oleh penggabungan arsitektur terpurifikasi
+(ANOVA-TPNN, PatternGAM), dekomposisi DIP untuk memisahkan sinergi dari
+redundansi, serta eksplorasi himpunan Rashomon.</li>
+<li><strong>Perhitungkan transisi fase kompleksitas saat menambahkan
+interaksi.</strong> Pada tugas tabular, kurva 1D kondisional (CALM,
+2026) dan model pralatih (GAMformer, 2026) menghadirkan keseimbangan
+akurasi dan keterbacaan yang lebih bersih daripada peta panas GA2M yang
+sarat; namun pada aplikasi yang menuntut <em>jaminan formal
+terbuktikan</em>, ingatlah bahwa interaksi berorde konstan sekalipun
+menghancurkan keterpecahan waktu polinomial untuk memverifikasi
+penjelasan minimal (NeurIPS 2026).</li>
+<li><strong>Di luar data tabel, terapkan estimator interaksi yang sadar
+struktur.</strong> Pada tugas multimodal, graf, dan sekuensial, atribusi
+orde pertama secara sistematis kehilangan kesetiaan (sebagaimana
+dibuktikan oleh FIxLIP dan OrdShap); skalabilitas praktis diperoleh
+dengan memanfaatkan geometri model—lokalitas medan reseptif
+(GraphSHAP-IQ), proksi pohon (ProxySHAP), basis Fourier ganjil
+(OddSHAP), atau surogat tensor (TN-SHAP).</li>
+<li><strong>Pisahkan kewajaran (<em>plausibility</em>) penjelasan-diri
+generatif dari kesetiaan (<em>faithfulness</em>).</strong> Di era LLM
+dan RLHF, audit yang andal bergeser dari pembacaan informal atas Rantai
+Penalaran (CoT) menuju lapisan yang dapat diverifikasi secara
+struktural—rubrik aditif dan model imbalan SAE (SARM), sirkuit
+probabilistik kausal, serta pengontrol konsep pasca-hoc.</li>
+</ol>
+</blockquote>
+<h2
+id="lampiran-c-matriks-dukungan-metode-interpretabilitas-interaksi-fitur-dan-model-aditif-dalam-basalt"><strong>Lampiran
+C: Matriks Dukungan Metode Interpretabilitas, Interaksi Fitur, dan Model
+Aditif dalam <code>basalt</code></strong></h2>
+<p>Lampiran ini memetakan mekanisme interpretabilitas, estimasi
+interaksi fitur, dan pemodelan aditif yang dibahas dalam monograf ini
+(2006–2027) terhadap status <code>basalt</code> (<code>main</code>,
+<code>v0.16.0+</code> / Gelombang 11–17 per 9 Desember 2026) di bawah
+penamaan terpadu <strong><code>Model X-Ray (Glass-Box)</code></strong> /
+<strong><code>xray</code> (<code>glassbox</code>)</strong>. Status
+"<strong>didukung</strong>" hanya diberikan apabila mekanisme tersebut
+dapat dijangkau melalui perintah CLI terdaftar, flag, rute REST, target
+<code>QuantizationTarget</code>, atau perkakas MCP dengan bobot/data
+nyata; primitif internal, modul MLX yang belum dirutekan ke CLI/REST,
+atau cakupan parsial ditandai "<strong>sebagian</strong>".</p>
+<p>Daftar periksa baris-baris ini untuk buku soal monograf ketiga
+dilacak pada isu <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>
+(berdampingan dengan buku soal <a
+href="https://github.com/goodmai/basalt/blob/main/docs/id.html">Monograf
+1</a> pada <a
+href="https://github.com/goodmai/basalt/issues/816">#816</a> dan <a
+href="https://github.com/goodmai/basalt/blob/main/docs/finetune/id.html">Monograf
+2</a> pada <a
+href="https://github.com/goodmai/basalt/issues/1075">#1075</a>).</p>
+<h3
+id="1-eksplainabilitas-aditif-shap-dan-interaksi-berorde-lebih-tinggi-20062026">1.
+Eksplainabilitas Aditif, SHAP, dan Interaksi Berorde Lebih Tinggi
+(2006–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Metode / mekanisme</th>
+<th>Bagian (tahun)</th>
+<th>Status di <code>basalt</code></th>
+<th>Lokasi di <code>basalt</code> (simbol, berkas, isu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deteksi dan penyaringan interaksi nonparametrik
+(<code>RuleFit</code>, <code>Additive Groves</code>, Hierarchical LASSO,
+<code>iFOR</code>, <code>SIRI</code>)</td>
+<td>2.1 (2008–2017)</td>
+<td>didukung</td>
+<td><code>basalt xray screen</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayScreeningCommand1196.swift"><code>XrayScreeningCommand1196.swift</code></a>),
+REST <code>/v1/explain/*</code>, dan MCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1196">#1196</a>).</td>
+</tr>
+<tr>
+<td><code>SHAP</code>, <code>KernelSHAP</code>, dan semantik penghapusan
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup></mrow><annotation encoding="application/x-tex">v^{\text{base}} / v^{\text{marg}} / v^{\text{cond}}</annotation></semantics></math>,
+<code>TreeSHAP</code>)</td>
+<td>2.1 (2017–2024)</td>
+<td>didukung</td>
+<td><code>basalt xray explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayExplainCommand.swift"><code>XrayExplainCommand.swift</code></a>)
+dan tumpukan atribusi <code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1180">#1180</a>).</td>
+</tr>
+<tr>
+<td>Kepentingan fitur global dan valuasi data (<code>LOCO</code>,
+<code>SAGE</code>, <code>SPVIM</code>, <code>Data SHAP</code>,
+<code>Beta Shapley</code>, <code>Data Banzhaf</code>)</td>
+<td>2.1 (2018–2025)</td>
+<td>didukung</td>
+<td><code>basalt models train --data-valuation</code> dan metrik
+atribusi global dalam <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1194">#1194</a>).</td>
+</tr>
+<tr>
+<td>Indeks interaksi Shapley dan Banzhaf (Möbius, <code>SII</code>,
+<code>STII</code>, <code>Faith-SHAP</code>, <code>k-SII</code>,
+<code>Archipelago</code>, <code>BII</code>, <code>shapiq</code>)</td>
+<td>2.2 (2020–2025)</td>
+<td>didukung</td>
+<td><code>basalt xray screen</code> dan perhitungan indeks
+<code>shapiq</code> lintas CLI, REST, dan MCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1196">#1196</a>).</td>
+</tr>
+<tr>
+<td>Estimator teramortisasi dan diagnostik (<code>FastSHAP</code>,
+<code>KernelSHAP-IQ</code>, <code>InstaSHAP</code> + pemeriksaan
+GAM)</td>
+<td>2.3 (2022–2025)</td>
+<td>didukung</td>
+<td><code>basalt xray amortized</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>),
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1197">#1197</a>).</td>
+</tr>
+<tr>
+<td>Estimator regresi terstruktur dan spektral (<code>PolySHAP</code>,
+<code>OddSHAP</code>, <code>ProxySHAP</code> + MSR)</td>
+<td>2.3 (2026)</td>
+<td>didukung</td>
+<td><code>basalt xray explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayExplainCommand.swift"><code>XrayExplainCommand.swift</code></a>),
+REST <code>/v1/xray/*</code>, dan MCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1180">#1180</a>).</td>
+</tr>
+<tr>
+<td>Jaringan tensor dan meta-atribusi (<code>TN-SHAP</code>,
+<code>The Metagame</code> / Meta-Attributions)</td>
+<td>2.3 (2025–2026)</td>
+<td>didukung</td>
+<td><code>basalt xray amortized</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>)
+dalam <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>), mendukung surogat <code>TN-SHAP</code> dan
+dekomposisi berarah <code>Metagame</code> (<a
+href="https://github.com/goodmai/basalt/issues/1197">#1197</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="2-evolusi-model-aditif-spline-boosting-gam-neural-dan-fm-tabular-20062026">2.
+Evolusi Model Aditif: <em>Spline</em>, <em>Boosting</em>, GAM Neural,
+dan FM Tabular (2006–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Metode / mekanisme</th>
+<th>Bagian (tahun)</th>
+<th>Status di <code>basalt</code></th>
+<th>Lokasi di <code>basalt</code> (simbol, berkas, isu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAM <em>spline</em> jarang dan kernel (<code>mgcv</code>,
+<code>COSSO</code>, <code>SpAM</code>, <code>HDAM</code>)</td>
+<td>3.1 (2006–2012)</td>
+<td>didukung</td>
+<td><code>basalt additive</code>
+(<code>--method spline | cosso | spam | hdam</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdditiveCommand1203.swift"><code>AdditiveCommand1203.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/SplineGAMCore.swift"><code>SplineGAMCore.swift</code></a>,
+REST <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/AdditiveController1203.swift"><code>AdditiveController1203.swift</code></a>,
+dan MCP <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+Additive1203.swift"><code>MCPToolCatalog+Additive1203.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1203">#1203</a>, <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
+</tr>
+<tr>
+<td>GAM ber-<em>boosting</em> (<code>GA2M</code> / <code>EBM</code> +
+<code>FAST</code>)</td>
+<td>3.1 (2012–2015)</td>
+<td>didukung</td>
+<td><code>basalt additive</code> (<code>--method ebm | ga2m</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/BoostedEBMCore.swift"><code>BoostedEBMCore.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/AdditiveDispatcher.swift"><code>AdditiveDispatcher.swift</code></a>),
+REST, dan MCP (<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>, <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
+</tr>
+<tr>
+<td>GAM neural dan berorde lebih tinggi (<code>SALSA</code>,
+<code>NIT</code>, <code>NAM</code>, <code>GAMI-Net</code>,
+<code>NODE-GA2M</code>, <code>NBM</code>, <code>HONAM</code>,
+<code>SIAN</code>, <code>OptFeature</code>)</td>
+<td>3.2 (2016–2024)</td>
+<td>didukung</td>
+<td><code>basalt additive neural</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdditiveNeuralCommand1204.swift"><code>AdditiveNeuralCommand1204.swift</code></a>),
+REST <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/AdditiveNeuralController1204.swift"><code>AdditiveNeuralController1204.swift</code></a>,
+MCP <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+Additive1204.swift"><code>MCPToolCatalog+Additive1204.swift</code></a>,
+dan <code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/AdditiveMLXDispatcher.swift"><code>AdditiveMLXDispatcher.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/NeuralGAMModules.swift"><code>NeuralGAMModules.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/HigherOrderGAMMLX.swift"><code>HigherOrderGAMMLX.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
+</tr>
+<tr>
+<td>Kuantifikasi ketidakpastian dan GAM distribusional
+(<code>Additive GP</code>, <code>OAK</code>, <code>SKIM-FA</code>,
+<code>gamboostLSS</code>, <code>NAM-LSS</code>,
+<code>LA-NAM</code>)</td>
+<td>3.2 (2011–2024)</td>
+<td>didukung</td>
+<td><code>basalt additive</code>
+(<code>--method oak | additive_gp | skim_fa | gamboostlss | nam_lss | la_nam</code>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/DistributionalGAMCore.swift"><code>DistributionalGAMCore.swift</code></a>),
+REST, dan MCP (<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>, <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
+</tr>
+<tr>
+<td>Optimasi langsung dan purifikasi ortogonal (<code>ORSF</code>,
+<code>ANOVA-TPNN</code>)</td>
+<td>3.3 (2025)</td>
+<td>didukung</td>
+<td><code>basalt additive neural</code>
+(<code>--method orsf | anova_tpnn</code>), REST
+<code>/v1/additive/neural</code>, MCP <code>additive_neural</code>, dan
+<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/PurifiedAndRegionalGAM.swift"><code>PurifiedAndRegionalGAM.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/NeuralGAMTypes.swift"><code>NeuralGAMTypes.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
+</tr>
+<tr>
+<td>Model fondasi tabular untuk GAM (<code>GAMformer</code> / ICL
+GAM)</td>
+<td>3.3 (2024–2026)</td>
+<td>didukung</td>
+<td><code>basalt additive neural</code>
+(<code>--method gamformer</code>), REST
+<code>/v1/additive/neural</code>, MCP <code>additive_neural</code>, dan
+<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/GAMformerInContext.swift"><code>GAMformerInContext.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
+</tr>
+<tr>
+<td>Model aditif kondisional dan regional (<code>RAM</code>,
+<code>CALM</code>, <code>Conditional GAM Trees</code>,
+<code>FlagGAM</code>)</td>
+<td>3.3 (2023–2026)</td>
+<td>didukung</td>
+<td><code>basalt additive neural</code>
+(<code>--method ram | calm | cgt | flaggam</code>), REST
+<code>/v1/additive/neural</code>, MCP <code>additive_neural</code>, dan
+<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/PurifiedAndRegionalGAM.swift"><code>PurifiedAndRegionalGAM.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="3-teori-fanova-korelasi-kompleksitas-komputasi-dan-kausalitas-20232026">3.
+Teori fANOVA, Korelasi, Kompleksitas Komputasi, dan Kausalitas
+(2023–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Metode / mekanisme</th>
+<th>Bagian (tahun)</th>
+<th>Status di <code>basalt</code></th>
+<th>Lokasi di <code>basalt</code> (simbol, berkas, isu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fANOVA tergeneralisasi dan penguraian korelasi (Sobol–Hoeffding,
+<code>c-fANOVA</code>, Stone–Hooker, <code>Amari-ANOVA</code>,
+<code>DIP</code>)</td>
+<td>4.1 (2022–2025)</td>
+<td>didukung</td>
+<td><code>basalt xray fanova</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>),
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
+</tr>
+<tr>
+<td>Koreksi penekan dan himpunan Rashomon (<code>pureGAM</code>,
+<code>PatternGAM</code>, Diverse Representative Rashomon Sets)</td>
+<td>4.2 (2022–2026)</td>
+<td>didukung</td>
+<td><code>basalt xray fanova</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>)
+dalam <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>), mencakup koreksi penekan dan enumerasi himpunan
+Rashomon (<a
+href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
+</tr>
+<tr>
+<td>Eksplainabilitas komputasional formal (<code>CSR</code> /
+<code>MSR</code> / <code>MCR</code> / <code>CC</code> untuk GAM,
+ansambel, dan NAM)</td>
+<td>4.3 (2025–2026)</td>
+<td>didukung</td>
+<td><code>basalt xray causal-explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>),
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
+</tr>
+<tr>
+<td>SHAP kausal dan <code>do-Shapley</code> eksak (SCM, himpunan
+intervensi tak tereduksi)</td>
+<td>4.4 (2020–2026)</td>
+<td>didukung</td>
+<td><code>basalt xray causal-explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>)
+dalam <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) untuk graf kausal struktural dan
+<code>do-Shapley</code> (<a
+href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-domain-terapan-di-luar-tabel-20182026">4. Domain Terapan di
+Luar Tabel (2018–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Metode / mekanisme</th>
+<th>Bagian (tahun)</th>
+<th>Status di <code>basalt</code></th>
+<th>Lokasi di <code>basalt</code> (simbol, berkas, isu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visi: jaringan konsep, prototipe, dan swaatribusi
+(<code>ProtoPNet</code>, <code>CBM</code>, <code>PIP-Net</code>,
+<code>CRAFT</code>, <code>QPM</code>/<code>CHiQPM</code>,
+<code>Sum-of-Parts</code> <code>SOP</code>)</td>
+<td>5.1 (2019–2025)</td>
+<td>didukung</td>
+<td><code>basalt xray vision-concepts</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayVisionConceptsCommand1201.swift"><code>XrayVisionConceptsCommand1201.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/VisionConcept1201Tests.swift"><code>VisionConcept1201Tests.swift</code></a>,
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1201">#1201</a>).</td>
+</tr>
+<tr>
+<td>Enkoder multimodal: interaksi lintas-modal (<code>FIxLIP</code>
+Banzhaf orde ke-2, <code>ProxySHAP</code> pada
+<code>SigLIP-2</code>)</td>
+<td>5.1 (2025–2026)</td>
+<td>didukung</td>
+<td><code>basalt xray vlm-attr</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+VLMAttr.swift"><code>XrayCommand+VLMAttr.swift</code></a>),
+enkoder SigLIP-2 (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>),
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/827">#827</a>, <a
+href="https://github.com/goodmai/basalt/issues/1193">#1193</a>).</td>
+</tr>
+<tr>
+<td>LLM dan NLP: atribusi token/urutan, penjelasan kontrastif, dan
+kesetiaan CoT (<code>Inseq</code>, <code>TextGenSHAP</code>,
+<code>CELL</code>)</td>
+<td>5.2 (2018–2026)</td>
+<td>didukung</td>
+<td><code>basalt xray faithfulness</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+Faithfulness.swift"><code>XrayCommand+Faithfulness.swift</code></a>),
+<code>basalt xray causal</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/TextGenSHAPFaithfulnessTests.swift"><code>TextGenSHAPFaithfulnessTests.swift</code></a>,
+dan perkakas MCP <code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code> (<code>glassbox</code>) <code>causal_sweep</code>,
+<code>trace_tokens</code>, serta <code>activation_contrast</code> (<a
+href="https://github.com/goodmai/basalt/issues/1192">#1192</a>).</td>
+</tr>
+<tr>
+<td>Deret waktu dan analisis kesintasan (<code>SurvNAM</code>,
+<code>CoxNAM</code>, <code>NATM</code>, <code>GATSM</code>,
+<code>OrdShap</code>, <code>SurvFD</code>,
+<code>SurvSHAP-IQ</code>)</td>
+<td>5.3 (2021–2026)</td>
+<td>didukung</td>
+<td><code>basalt xray survival</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XraySurvivalCommand1202.swift"><code>XraySurvivalCommand1202.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SurvivalAdditive1202Tests.swift"><code>SurvivalAdditive1202Tests.swift</code></a>,
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1202">#1202</a>).</td>
+</tr>
+<tr>
+<td>Jaringan graf dan ilmu pengetahuan alam (<code>GNAN</code>,
+<code>GraphSHAP-IQ</code>)</td>
+<td>5.4 (2024–2025)</td>
+<td>didukung</td>
+<td><code>basalt xray explain-graph</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayGraphCommand1200.swift"><code>XrayGraphCommand1200.swift</code></a>),
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1200">#1200</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="5-horizon-20262027-interpretabilitas-generatif-dan-penyelarasan-ai-rlhf--dpo--grpo">5.
+Horizon 2026–2027: Interpretabilitas Generatif dan Penyelarasan AI (RLHF
+/ DPO / GRPO)</h3>
+<table>
+<thead>
+<tr>
+<th>Metode / mekanisme</th>
+<th>Bagian (tahun)</th>
+<th>Status di <code>basalt</code></th>
+<th>Lokasi di <code>basalt</code> (simbol, berkas, isu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model berbasis energi aditif dan sirkuit probabilistik (dekomposisi
+moda <code>KL</code>, <code>PC</code>, <code>CPC</code>)</td>
+<td>6.2 (2025–2027)</td>
+<td>didukung</td>
+<td><code>basalt models circuit</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsCircuitCommand.swift"><code>ModelsCircuitCommand.swift</code></a>),
+REST <code>/v1/explain/*</code>, dan MCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1181">#1181</a>).</td>
+</tr>
+<tr>
+<td>Lapisan dan pengontrol konsep generatif (<code>CB-LLM</code>,
+<code>CB-AE</code>, <code>Concept Controller</code>)</td>
+<td>6.2 (2025–2026)</td>
+<td>didukung</td>
+<td><code>basalt xray concept-ctrl</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+ConceptCtrl.swift"><code>XrayCommand+ConceptCtrl.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>,
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1195">#1195</a>).</td>
+</tr>
+<tr>
+<td><strong>SARM</strong> — Sparse Autoencoder Reward Models (SAE +
+kepala imbalan aditif)</td>
+<td>6.2 (AAAI 2026)</td>
+<td>didukung</td>
+<td><code>basalt xray reward-sarm</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+SARM.swift"><code>XrayCommand+SARM.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SARMRewardModelTests.swift"><code>SARMRewardModelTests.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>,
+REST, dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1178">#1178</a>).</td>
+</tr>
+<tr>
+<td><strong>SHAP-RM</strong> — evaluasi SHAP atas model imbalan
+percakapan</td>
+<td>6.2 (2026)</td>
+<td>didukung</td>
+<td><code>basalt xray reward-shap</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+RewardSHAP.swift"><code>XrayCommand+RewardSHAP.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SHAPRMExplainerTests.swift"><code>SHAPRMExplainerTests.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>,
+dan MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1179">#1179</a>).</td>
+</tr>
+<tr>
+<td><strong>Auto-Rubric / Rubrics-as-Rewards</strong> — kriteria
+terverifikasi aditif terbobot dalam RLHF/GRPO</td>
+<td>6.2 (2025–2026)</td>
+<td>didukung</td>
+<td>Kriteria terbobot <code>Auto-Rubric</code> &amp; rekalibrasi
+pergeseran dalam <a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/RubricAndAutoRubricTests.swift"><code>RubricAndAutoRubricTests.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRAdvantage.swift</code></a>,
+dan <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1177">#1177</a>, <a
+href="https://github.com/goodmai/basalt/pull/1206">#1206</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="6-gelombang-1217--observabilitas-glass-box-v0180-runtime-adaptif-dan-paritas-model-bsl-101402">6.
+Gelombang 12–17 &amp; Observabilitas Glass-Box <code>v0.18.0</code>,
+Runtime Adaptif, dan Paritas Model (<code>BSL-101..402</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Metode / mekanisme</th>
+<th>Bagian (tahun)</th>
+<th>Status di <code>basalt</code></th>
+<th>Lokasi di <code>basalt</code> (simbol, berkas, isu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introspeksi topologi deklaratif, runtime adaptif, dan
+<code>.bslt</code> RFC-001 (<code>BSL-101..402</code>)</td>
+<td>2026–2027</td>
+<td>didukung</td>
+<td><code>BSL-101</code> (<code>TensorTopologyScanner</code>,
+<code>ArchitectureIntrospector</code>, <code>BSL-401</code> exotic IR),
+<code>BSL-103</code> (<code>UMACapacityPlanner</code>,
+<code>MemoryGovernor</code>), <code>BSL-201</code>
+(<code>DynamicGraphAssembler</code>), <code>BSL-202</code>
+(<code>AdaptiveKVScheduler</code>),
+<code>BSL-301</code>/<code>BSL-302</code> (<code>basalt explain</code>,
+<code>basalt lock</code>, <code>ExecutionPlanManifest</code>,
+<code>BasaltLockfile</code>), dan <code>BSL-303</code>
+(<code>.bslt</code> <a
+href="https://github.com/goodmai/basalt/blob/main/docs/rfc/RFC-001.md">RFC-001</a>
+dalam <code>BSLTFormat</code>/<code>BSLTContainerIO</code>, <a
+href="https://github.com/goodmai/basalt/issues/1217">#1217</a>, <a
+href="https://github.com/goodmai/basalt/pull/1235">#1235</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>Pareto Kuantisasi Empiris &amp; Zero-Swap Watchdog
+(<code>#1214</code>)</td>
+<td>2026</td>
+<td>didukung</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationParetoCore.swift"><code>QuantizationParetoCore.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationPolicyCore.swift"><code>QuantizationPolicyCore.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/OutlierCalibrationPass.swift"><code>OutlierCalibrationPass.swift</code></a>,
+dan <a
+href="https://github.com/goodmai/basalt/blob/main/scripts/quant_pareto_runner.swift"><code>quant_pareto_runner.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1214">#1214</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>Cakupan <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) lintas famili Gelombang 12–17
+(<code>Qwen4</code>, <code>Gemma 4</code>, <code>Inkling 2</code>,
+<code>GigaChat4</code>, <code>Granite Docling V2</code>,
+<code>Unlimited-SVG</code>)</td>
+<td>2026</td>
+<td>didukung</td>
+<td>Sapuan kausal, kait probe, dan inspeksi topologi lintas
+<code>Qwen4</code> (MACaQ/MTP/PLE, <code>#1205</code>,
+<code>#1232</code>), <code>Gemma 4</code>, <code>Inkling 2</code> P1–P3
+(<code>#650</code>), <code>GigaChat4</code> (<code>#894</code>),
+<code>Granite Docling V2</code> (<code>granite_docling_v2</code>), serta
+<code>DeepSeek-VL2</code> + <code>Unlimited-SVG</code>
+(<code>SVGStreamSanityHarness</code>, <code>#1235</code>,
+<code>#1239</code>).</td>
+</tr>
+<tr>
+<td>PromptCache <code>Qwen4-35B-A3B</code> + <code>ForwardProbe</code>
+<code>Model X-Ray (Glass-Box)</code> &amp; armada bobot nyata
+<code>v0.18.0</code> (<code>Ideogram-4.6-dev</code>,
+<code>LTX-2.5</code>, <code>Mirage</code>,
+<code>Kandinsky-ImageSR-2.0</code>, <code>Magenta-RT3</code>,
+<code>SAM3</code>, <code>SAM3DBody</code>, <code>UniversalBrain</code>,
+<code>Theta-3B</code>, <code>PHOTON</code>)</td>
+<td>2026</td>
+<td>didukung</td>
+<td>Penggunaan ulang PromptCache dan <code>ForwardProbe</code>
+<code>Model X-Ray (Glass-Box)</code> (<code>xray</code> /
+<code>glassbox</code>) pada <code>Qwen4-35B-A3B</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1284">#1284</a>, <a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>), ditambah
+paritas topologi dan probe bobot nyata lintas
+<code>Ideogram-4.6-dev</code>, <code>LTX-2.5</code>,
+<code>Mirage</code>, <code>Kandinsky-ImageSR-2.0</code>,
+<code>Magenta-RT3</code>, <code>SAM3</code>, <code>SAM3DBody</code>,
+<code>UniversalBrain</code>, <code>Theta-3B</code>, dan
+<code>PHOTON</code> (<a
+href="https://github.com/goodmai/basalt/issues/1254">#1254</a>–<a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>).</td>
+</tr>
+<tr>
+<td>Kernel balik Metal terfusi <code>MACaQ</code> &amp; penguasaan
+terverifikasi <code>TS Solver v3 95%</code> (<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>didukung</td>
+<td>Kernel balik Metal terfusi <code>MACaQ</code>, penerimaan invarian
+skala, pemecahan seri E2M1, dan mundur W4A4/W4A8 (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1281">#1281</a>, <a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>) serta
+<strong>TS Solver v3 95%</strong> (penguasaan 7-ember 95,00%
+<code>ckpt-95</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>, <a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total (diperbarui melalui Gelombang 11–21 &amp;
+<code>v0.18.0</code>, 2026-12-11): 33 baris — 33 didukung, 0 sebagian, 0
+belum (28/28 dalam <code>#1175</code>).</strong></p>
+<h2 id="daftar-pustaka"><strong>Daftar Pustaka</strong></h2>
+<p>Indeks bibliografi ini memuat <strong>74 sumber primer</strong>
+(makalah ilmiah, survei sistematis, monograf, dan pracetak dari
+2006–2027) yang menjadi acuan teks survei:</p>
+<blockquote>
+<ol type="1">
+<li>InstaSHAP: Interpretable Additive Models Explain Shapley Values — <a
+href="https://www.alphaxiv.org/abs/2502.14177"><span>https://www.alphaxiv.org/abs/2502.14177</span></a></li>
+<li>Unifying Feature-Based Explanations with Functional ANOVA and — <a
+href="https://raw.githubusercontent.com/mlresearch/v258/main/assets/fumagalli25a/fumagalli25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v258/main/assets/fumagalli25a/fumagalli25a.pdf</span></a></li>
+<li>[2504.10169] Challenges in interpretability of additive models -
+arXiv — <a
+href="https://arxiv.org/abs/2504.10169"><span>https://arxiv.org/abs/2504.10169</span></a></li>
+<li>Informative Post-Hoc Explanations Only Exist for Simple Functions —
+<a
+href="https://arxiv.org/abs/2508.11441"><span>https://arxiv.org/abs/2508.11441</span></a></li>
+<li>Additive Models Explained: A Computational Complexity Approach — <a
+href="https://www.alphaxiv.org/abs/2510.21292"><span>https://www.alphaxiv.org/abs/2510.21292</span></a></li>
+<li>Post-hoc Explanation Methods - Emergent Mind — <a
+href="https://www.emergentmind.com/topics/post-hoc-explanation-methods-83c711c4-cc2f-42a1-b8b7-98bea0dee8de"><span>https://www.emergentmind.com/topics/post-hoc-explanation-methods-83c711c4-cc2f-42a1-b8b7-98bea0dee8de</span></a></li>
+<li>Correcting misinterpretations of additive models — <a
+href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/31888563b194f9bb33ce1aebc7e1551c-Abstract-Conference.html"><span>https://proceedings.neurips.cc/paper_files/paper/2025/hash/31888563b194f9bb33ce1aebc7e1551c-Abstract-Conference.html</span></a></li>
+<li>Do Feature Interactions Break Explainability? Provable Explanations
+— <a
+href="https://openreview.net/pdf/623304d6e7ada261405229e9539d63d144884495.pdf"><span>https://openreview.net/pdf/623304d6e7ada261405229e9539d63d144884495.pdf</span></a></li>
+<li>GAMformer: Bridging Tabular Foundation Models and Interpretable — <a
+href="https://arxiv.org/html/2410.04560v2"><span>https://arxiv.org/html/2410.04560v2</span></a></li>
+<li>Interpretability-by-Design with Accurate Locally Additive Models and
+— <a
+href="https://arxiv.org/html/2602.16503v2"><span>https://arxiv.org/html/2602.16503v2</span></a></li>
+<li>An Odd Estimator for Shapley Values - GitHub — <a
+href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/fumagalli26a/fumagalli26a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v306/main/assets/fumagalli26a/fumagalli26a.pdf</span></a></li>
+<li>publications - Hubert Baniecki — <a
+href="https://hbaniecki.com/publications/"><span>https://hbaniecki.com/publications/</span></a></li>
+<li>Tractable Shapley Values and Interactions via Tensor Networks -
+arXiv — <a
+href="https://arxiv.org/html/2510.22138v1"><span>https://arxiv.org/html/2510.22138v1</span></a></li>
+<li>CAUSAL NEURAL PROBABILISTIC CIRCUITS - OpenReview — <a
+href="https://openreview.net/pdf/3f606d55271593e1bb5df31e29413cc49d6563aa.pdf"><span>https://openreview.net/pdf/3f606d55271593e1bb5df31e29413cc49d6563aa.pdf</span></a></li>
+<li>Fabian Fumagalli — <a
+href="https://fabianfumagalli.com/"><span>https://fabianfumagalli.com/</span></a></li>
+<li>Shahaf Bassan — <a
+href="https://bassanshahaf.github.io/"><span>https://bassanshahaf.github.io/</span></a></li>
+<li>ICML Poster What makes an Ensemble (Un) Interpretable? — <a
+href="https://icml.cc/virtual/2025/poster/44253"><span>https://icml.cc/virtual/2025/poster/44253</span></a></li>
+<li>shapiq: Shapley Interactions for Machine Learning - Semantic Scholar
+— <a
+href="https://www.semanticscholar.org/paper/shapiq%3A-Shapley-Interactions-for-Machine-Learning-Muschalik-Baniecki/d465dfc032ab0683515bc3a175be094fe16c6f2c"><span>https://www.semanticscholar.org/paper/shapiq%3A-Shapley-Interactions-for-Machine-Learning-Muschalik-Baniecki/d465dfc032ab0683515bc3a175be094fe16c6f2c</span></a></li>
+<li>shapiq: Shapley Interactions for Machine Learning — <a
+href="https://proceedings.neurips.cc/paper_files/paper/2024/file/eb3a9313405e2d4175a5a3cfcd49999b-Paper-Datasets_and_Benchmarks_Track.pdf"><span>https://proceedings.neurips.cc/paper_files/paper/2024/file/eb3a9313405e2d4175a5a3cfcd49999b-Paper-Datasets_and_Benchmarks_Track.pdf</span></a></li>
+<li>Explaining Similarity in Vision-Language Encoders with Weighted — <a
+href="https://arxiv.org/abs/2508.05430"><span>https://arxiv.org/abs/2508.05430</span></a></li>
+<li>[2410.01649] shapiq: Shapley Interactions for Machine Learning — <a
+href="https://arxiv.org/abs/2410.01649"><span>https://arxiv.org/abs/2410.01649</span></a></li>
+<li>shapiq · PyPI — <a
+href="https://pypi.org/project/shapiq/"><span>https://pypi.org/project/shapiq/</span></a></li>
+<li>POLYSHAP: EXTENDING KERNELSHAP WITH INTERACTION — <a
+href="https://proceedings.iclr.cc/paper_files/paper/2026/file/dc4db30d695c08219a6b904c39dd605a-Paper-Conference.pdf"><span>https://proceedings.iclr.cc/paper_files/paper/2026/file/dc4db30d695c08219a6b904c39dd605a-Paper-Conference.pdf</span></a></li>
+<li>KernelSHAP-IQ: Weighted Least Square Optimization for Shapley — <a
+href="https://proceedings.mlr.press/v235/fumagalli24a.html"><span>https://proceedings.mlr.press/v235/fumagalli24a.html</span></a></li>
+<li>PolySHAP: Extending KernelSHAP with Interaction-Informed ... - arXiv
+— <a
+href="https://arxiv.org/abs/2601.18608"><span>https://arxiv.org/abs/2601.18608</span></a></li>
+<li>An Odd Estimator for Shapley Values - arXiv — <a
+href="https://arxiv.org/html/2602.01399v1"><span>https://arxiv.org/html/2602.01399v1</span></a></li>
+<li>Proxy-Based Approximation of Shapley and Banzhaf Interactions — <a
+href="https://openreview.net/pdf/a5c9c8790c5ff33a2bcee0248c7ee4f7b683ae8f.pdf"><span>https://openreview.net/pdf/a5c9c8790c5ff33a2bcee0248c7ee4f7b683ae8f.pdf</span></a></li>
+<li>‪Farzaneh Heidari‬ - ‪Google Scholar‬ — <a
+href="https://scholar.google.fi/citations?user=YQcX-lwAAAAJ&amp;hl=ja"><span>https://scholar.google.fi/citations?user=YQcX-lwAAAAJ&amp;hl=ja</span></a></li>
+<li>Tractable Shapley Values and Interactions via Tensor Networks — <a
+href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/heidari26a/heidari26a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v300/main/assets/heidari26a/heidari26a.pdf</span></a></li>
+<li>The Metagame of Interpretability and Meta-Attributions - arXiv — <a
+href="https://arxiv.org/html/2605.06295v2"><span>https://arxiv.org/html/2605.06295v2</span></a></li>
+<li>Comparison of generalised additive models and neural networks in —
+<a
+href="https://arxiv.org/html/2510.24601v1"><span>https://arxiv.org/html/2510.24601v1</span></a></li>
+<li>Challenges in interpretability of additive models - arXiv — <a
+href="https://arxiv.org/html/2504.10169v1"><span>https://arxiv.org/html/2504.10169v1</span></a></li>
+<li>Generalized additive models via direct optimization of regularized —
+<a
+href="https://icml.cc/virtual/2025/poster/46531"><span>https://icml.cc/virtual/2025/poster/46531</span></a></li>
+<li>Generalized Additive Models via Direct Optimization of Regularized —
+<a
+href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/gabidolla25a/gabidolla25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v267/main/assets/gabidolla25a/gabidolla25a.pdf</span></a></li>
+<li>Tensor Product Neural Networks for Functional ANOVA Model - arXiv —
+<a
+href="https://arxiv.org/abs/2502.15215"><span>https://arxiv.org/abs/2502.15215</span></a></li>
+<li>GAMformer: In-Context Learning for Generalized Additive Models — <a
+href="https://www.researchgate.net/publication/384700265_GAMformer_In-Context_Learning_for_Generalized_Additive_Models"><span>https://www.researchgate.net/publication/384700265_GAMformer_In-Context_Learning_for_Generalized_Additive_Models</span></a></li>
+<li>MAKING MODELS TO IMPROVE AI ALIGNMENT - ICLR Proceedings — <a
+href="https://proceedings.iclr.cc/paper_files/paper/2026/file/529a539dd01a5a18184a960023932c4b-Supplemental-Conference.pdf"><span>https://proceedings.iclr.cc/paper_files/paper/2026/file/529a539dd01a5a18184a960023932c4b-Supplemental-Conference.pdf</span></a></li>
+<li>GAMI-Net: An Explainable Neural Network based on Generalized — <a
+href="https://www.researchgate.net/publication/353507531_GAMI-Net_An_Explainable_Neural_Network_based_on_Generalized_Additive_Models_with_Structured_Interactions"><span>https://www.researchgate.net/publication/353507531_GAMI-Net_An_Explainable_Neural_Network_based_on_Generalized_Additive_Models_with_Structured_Interactions</span></a></li>
+<li>Disentangling Interactions and Dependencies in Feature Attributions
+— <a
+href="https://proceedings.mlr.press/v258/konig25a.html"><span>https://proceedings.mlr.press/v258/konig25a.html</span></a></li>
+<li>Disentangling Interactions and Dependencies in Feature Attribution —
+<a
+href="https://raw.githubusercontent.com/mlresearch/v258/main/assets/konig25a/konig25a.pdf"><span>https://raw.githubusercontent.com/mlresearch/v258/main/assets/konig25a/konig25a.pdf</span></a></li>
+<li>arXiv:2410.23772v1 [cs.LG] 31 Oct 2024 — <a
+href="https://arxiv.org/pdf/2410.23772?"><span>https://arxiv.org/pdf/2410.23772</span>?</a></li>
+<li>Correcting misinterpretations of additive models - NIPS — <a
+href="https://papers.nips.cc/paper_files/paper/2025/file/31888563b194f9bb33ce1aebc7e1551c-Paper-Conference.pdf"><span>https://papers.nips.cc/paper_files/paper/2025/file/31888563b194f9bb33ce1aebc7e1551c-Paper-Conference.pdf</span></a></li>
+<li>[2303.16047] Exploring and Interacting with the Set of Good Sparse —
+<a
+href="https://arxiv.org/abs/2303.16047"><span>https://arxiv.org/abs/2303.16047</span></a></li>
+<li>(PDF) From Rashomon Theory to PRAXIS: Efficient Decision Tree — <a
+href="https://www.researchgate.net/publication/405682621_From_Rashomon_Theory_to_PRAXIS_Efficient_Decision_Tree_Rashomon_Sets"><span>https://www.researchgate.net/publication/405682621_From_Rashomon_Theory_to_PRAXIS_Efficient_Decision_Tree_Rashomon_Sets</span></a></li>
+<li>Publications - Chudi Zhong — <a
+href="https://chudizhong.github.io/research.html"><span>https://chudizhong.github.io/research.html</span></a></li>
+<li>Diverse Representative Rashomon Sets for Sparse Generalized — <a
+href="https://neurips.cc/virtual/2026/poster/149888"><span>https://neurips.cc/virtual/2026/poster/149888</span></a></li>
+<li>Chudi Zhong | OpenReview — <a
+href="https://openreview.net/profile?id=~Chudi_Zhong1"><span>https://openreview.net/profile?id=~Chudi_Zhong1</span></a></li>
+<li>What makes an Ensemble (Un) Interpretable? - arXiv — <a
+href="https://arxiv.org/html/2506.08216v1"><span>https://arxiv.org/html/2506.08216v1</span></a></li>
+<li>(PDF) Provably Explaining Neural Additive Models - ResearchGate — <a
+href="https://www.researchgate.net/publication/400971241_Provably_Explaining_Neural_Additive_Models"><span>https://www.researchgate.net/publication/400971241_Provably_Explaining_Neural_Additive_Models</span></a></li>
+<li>ICML Poster Exactly Computing do-Shapley Values — <a
+href="https://icml.cc/virtual/2026/poster/64239"><span>https://icml.cc/virtual/2026/poster/64239</span></a></li>
+<li>Exactly Computing do-Shapley Values - OpenReview — [<a
+href="https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1)](https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1))">https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1)](https://openreview.net/forum?id=Peim0KY6ty&amp;referrer=%5Bthe%20profile%20of%20%C3%81lvaro%20Parafita%5D(%2Fprofile%3Fid%3D~%C3%81lvaro_Parafita1))</a></li>
+<li>(PDF) Exactly Computing do-Shapley Values - ResearchGate — <a
+href="https://www.researchgate.net/publication/400603129_Exactly_Computing_do-Shapley_Values"><span>https://www.researchgate.net/publication/400603129_Exactly_Computing_do-Shapley_Values</span></a></li>
+<li>Sum-of-Parts: Self-Attributing Neural Networks with End-to-End — <a
+href="https://atlas.scime.ai/paper/48715/sum-of-parts-self-attributing-neural-networks-with-end-to-end-learning-of"><span>https://atlas.scime.ai/paper/48715/sum-of-parts-self-attributing-neural-networks-with-end-to-end-learning-of</span></a></li>
+<li>Explaining Similarity in Vision–Language Encoders with Weighted — <a
+href="https://arxiv.org/html/2508.05430v1"><span>https://arxiv.org/html/2508.05430v1</span></a></li>
+<li>Chain-of-Thought Oversight Requires Separate Evidence for ... -
+arXiv — <a
+href="https://arxiv.org/abs/2611.01620"><span>https://arxiv.org/abs/2611.01620</span></a></li>
+<li>OrdShap: Feature Position Importance for Sequential Black-Box — <a
+href="https://neurips.cc/virtual/2025/poster/116483"><span>https://neurips.cc/virtual/2025/poster/116483</span></a></li>
+<li>Functional Decomposition and Shapley Interactions for Interpreting —
+<a
+href="https://www.researchgate.net/publication/400930363_Functional_Decomposition_and_Shapley_Interactions_for_Interpreting_Survival_Models"><span>https://www.researchgate.net/publication/400930363_Functional_Decomposition_and_Shapley_Interactions_for_Interpreting_Survival_Models</span></a></li>
+<li>Exact Computation of Any-Order Shapley Interactions for Graph — <a
+href="https://maxmuschalik.com/assets/pdf/2025_ICLR_Poster_graphshapiq.pdf"><span>https://maxmuschalik.com/assets/pdf/2025_ICLR_Poster_graphshapiq.pdf</span></a></li>
+<li>[Literature Review] Exact Computation of Any-Order Shapley — <a
+href="https://www.themoonlight.io/en/review/exact-computation-of-any-order-shapley-interactions-for-graph-neural-networks"><span>https://www.themoonlight.io/en/review/exact-computation-of-any-order-shapley-interactions-for-graph-neural-networks</span></a></li>
+<li>Accepted Papers - Transactions on Machine Learning Research — <a
+href="https://jmlr.org/tmlr/papers/"><span>https://jmlr.org/tmlr/papers/</span></a></li>
+<li>News | Sugiyama Lab, NII — <a
+href="https://mahito.nii.ac.jp/news/"><span>https://mahito.nii.ac.jp/news/</span></a></li>
+<li>ICML 2026 Papers — <a
+href="https://icml.cc/virtual/2026/papers.html"><span>https://icml.cc/virtual/2026/papers.html</span></a></li>
+<li>Research | Benjie Wang — <a
+href="https://www.benjiewang.com/research/"><span>https://www.benjiewang.com/research/</span></a></li>
+<li>NeurIPS 2026 Papers — <a
+href="https://neurips.cc/virtual/2026/papers.html"><span>https://neurips.cc/virtual/2026/papers.html</span></a></li>
+<li>(PDF) Concept Bottleneck Large Language Models - ResearchGate — <a
+href="https://www.researchgate.net/publication/398852135_Concept_Bottleneck_Large_Language_Models"><span>https://www.researchgate.net/publication/398852135_Concept_Bottleneck_Large_Language_Models</span></a></li>
+<li>Concept Bottleneck Large Language Models - OpenReview — <a
+href="https://openreview.net/forum?id=RC5FPYVQaH"><span>https://openreview.net/forum?id=RC5FPYVQaH</span></a></li>
+<li>Interpretable Generative Models through Post-hoc Concept — <a
+href="https://lilywenglab.github.io/posthoc-generative-cbm/"><span>https://lilywenglab.github.io/posthoc-generative-cbm/</span></a></li>
+<li>Trustworthy-ML-Lab/posthoc-generative-cbm: [CVPR 2025] Concept — <a
+href="https://github.com/Trustworthy-ML-Lab/posthoc-generative-cbm"><span>https://github.com/Trustworthy-ML-Lab/posthoc-generative-cbm</span></a></li>
+<li>Akshay R. Kulkarni | OpenReview — <a
+href="https://openreview.net/profile?id=~Akshay_R._Kulkarni1"><span>https://openreview.net/profile?id=~Akshay_R._Kulkarni1</span></a></li>
+<li>A Multi-Agent Framework for Interpretable and Configurable Alignment
+— <a
+href="https://openreview.net/pdf?id=zzoOdhywvk"><span>https://openreview.net/pdf?id=zzoOdhywvk</span></a></li>
+<li>Interpretable Reward Model via Sparse Autoencoder | Request PDF — <a
+href="https://www.researchgate.net/publication/402627255_Interpretable_Reward_Model_via_Sparse_Autoencoder"><span>https://www.researchgate.net/publication/402627255_Interpretable_Reward_Model_via_Sparse_Autoencoder</span></a></li>
+<li>Wei Shi | alphaXiv — <a
+href="https://www.alphaxiv.org/@wei-shi-2"><span>https://www.alphaxiv.org/@wei-shi-2</span></a></li>
+<li>SHAP-RM: Interpretable Reward Model Evaluation for Text — <a
+href="https://www.researchgate.net/publication/403357392_SHAP-RM_Interpretable_Reward_Model_Evaluation_for_Text_Generation_Quality_Assessment_in_Role-Playing_Dialogue_Systems"><span>https://www.researchgate.net/publication/403357392_SHAP-RM_Interpretable_Reward_Model_Evaluation_for_Text_Generation_Quality_Assessment_in_Role-Playing_Dialogue_Systems</span></a></li>
+<li>Interpretable Rewards for Aligning Language Models - arXiv — <a
+href="https://arxiv.org/html/2609.33086v1"><span>https://arxiv.org/html/2609.33086v1</span></a></li>
+</ol>
+</blockquote>
+</body>
+</html>

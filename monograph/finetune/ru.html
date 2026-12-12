@@ -91,7 +91,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="./">Monograph II</a> · <a href="../additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="./">Monograph II</a> · <a href="../additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
 <header id="title-block-header">
 <h1 class="title">Хронологическая эволюция методов дообучения больших
 нейросетей (2018–2027): таксономия, математические механизмы, бенчмарки
@@ -166,10 +166,12 @@ href="https://github.com/goodmai/basalt">basalt</a>, 3 декабря 2026 г. �
 Часть II (продолжение <a
 href="https://github.com/goodmai/basalt/blob/main/docs/ru.html">Монографии
 1</a>) · Задачник: issue <a
-href="https://github.com/goodmai/basalt/issues/1075">#1075</a> ·
-Переводы: <a href="en.html">English</a> · <a href="fr.html">Français</a>
-· <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a
-href="ar.html">العربية</a></p>
+href="https://github.com/goodmai/basalt/issues/1075">#1075</a> · Языки:
+<strong>Русский</strong> · <a href="en.html">English</a> · <a
+href="fr.html">Français</a> · <a href="es.html">Español</a> · <a
+href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a
+href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a
+href="sw.html">Kiswahili</a></p>
 <h2 id="введение"><strong>Введение</strong></h2>
 <p>Эволюция дообучения (fine-tuning) больших нейронных сетей в период с
 2018 по 2027 год представляет собой последовательный переход от
@@ -3339,9 +3341,9 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Distri
 </tbody>
 </table>
 <h3
-id="5-парето-квантования-прослеживаемость-артефактов-и-интеграция-волн-1217-20262027">5.
-Парето квантования, прослеживаемость артефактов и интеграция волн 12–17
-(2026–2027)</h3>
+id="5-парето-квантования-macaq-upcycling-прослеживаемость-артефактов-и-паритет-волн-1217-и-v0180-20262027">5.
+Парето квантования, MACaQ, upcycling, прослеживаемость артефактов и
+паритет волн 12–17 и <code>v0.18.0</code> (2026–2027)</h3>
 <table>
 <thead>
 <tr>
@@ -3429,10 +3431,70 @@ href="https://github.com/goodmai/basalt/issues/1217">#1217</a>, <a
 href="https://github.com/goodmai/basalt/pull/1235">#1235</a>, <a
 href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
 </tr>
+<tr>
+<td>Слитное Metal-ядро флипов <code>MACaQ</code> и квантование 3D MoE /
+W4A4–W4A8 на реальных весах (<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>поддержано</td>
+<td>Слитное Metal-ядро флипов, масштабно-инвариантное принятие,
+разрешение ничьих E2M1, обратное преобразование 3D MoE MACaQ GGUF, флаг
+<code>screenMXFP4</code>, выравнивание DiT BF16 <code>preScale</code> и
+fallback W4A4/W4A8 (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1281">#1281</a>, <a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>).</td>
+</tr>
+<tr>
+<td>Upcycling <code>PHOTON</code> из Qwen3 с QK-Norm и верифицируемое
+мастерство <code>TS Solver v3 95%</code> (<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>поддержано</td>
+<td>Опциональная QK-Norm для upcycling Qwen3 в <code>PHOTON</code>,
+исправление <code>L=1</code> <code>recGen</code>, round-trip
+разреженного кэша, порядок слоёв U-Net и инициализация мостов (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/PHOTON/PHOTONModel.swift"><code>PHOTONModel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/PHOTON/PHOTONLevelCache.swift"><code>PHOTONLevelCache.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1273">#1273</a>, <a
+href="https://github.com/goodmai/basalt/pull/1280">#1280</a>), плюс
+<strong>TS Solver v3 95%</strong> (95.00% мастерство на 7 бакетах
+<code>ckpt-95</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>, <a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>).</td>
+</tr>
+<tr>
+<td>Закрытия на реальных весах <code>v0.18.0</code> и
+<code>Qwen4-35B-A3B</code> PromptCache +
+<code>Model X-Ray (Glass-Box)</code></td>
+<td>2026</td>
+<td>поддержано</td>
+<td>Закрытия на реальных весах для <code>Ideogram-4.6-dev</code>,
+<code>LTX-2.5</code> (48L DiT + 3D VAE), <code>Mirage</code>,
+<code>Kandinsky-ImageSR-2.0</code>, <code>Magenta-RT3</code>,
+<code>SAM3</code>, <code>SAM3DBody</code>, <code>UniversalBrain</code> и
+<code>Theta-3B</code>, а также повторное использование PromptCache и
+<code>ForwardProbe</code> <code>Model X-Ray (Glass-Box)</code>
+(<code>xray</code> / <code>glassbox</code>) для
+<code>Qwen4-35B-A3B</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1254">#1254</a>, <a
+href="https://github.com/goodmai/basalt/issues/1258">#1258</a>, <a
+href="https://github.com/goodmai/basalt/issues/1260">#1260</a>, <a
+href="https://github.com/goodmai/basalt/issues/1284">#1284</a>, <a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>, <a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>).</td>
+</tr>
 </tbody>
 </table>
-<p><strong>Итого (обновлено по волнам 12–17, 2026-12-09): 37 строк —
-поддержано 25, частично 5, пока нет 7.</strong></p>
+<p><strong>Итого (обновлено по волнам 12–17 и <code>v0.18.0</code>,
+2026-12-11): 40 строк — поддержано 28, частично 5, пока нет
+7.</strong></p>
 <h2 id="библиография"><strong>Библиография</strong></h2>
 <p>В библиографический указатель включён <strong>141
 первоисточник</strong> (научные статьи, систематические обзоры,

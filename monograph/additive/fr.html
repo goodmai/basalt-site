@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
 <header id="title-block-header">
 <h1 class="title">Revue analytique : l'interprétabilité en apprentissage
 automatique par les interactions de variables et les modèles additifs
@@ -93,7 +93,9 @@ de l'original russe avec l'aide de l'IA ; la <a href="ru.html">version
 russe</a> fait foi. · Langues : <a href="ru.html">Русский</a> · <a
 href="en.html">English</a> · <strong>Français</strong> · <a
 href="es.html">Español</a> · <a href="zh.html">中文</a> · <a
-href="ar.html">العربية</a></p>
+href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a
+href="id.html">Bahasa Indonesia</a> · <a
+href="sw.html">Kiswahili</a></p>
 <p>Au cours de la période 2006–2027, l'apprentissage automatique
 interprétable est passé d'un ensemble d'heuristiques disparates à une
 théorie mathématique unifiée reliant deux traditions autrefois
@@ -1256,19 +1258,22 @@ C : Matrice de prise en charge des méthodes d'interprétabilité, des
 interactions de variables et des modèles additifs dans
 <code>basalt</code></strong></h2>
 <p>Cette annexe met en correspondance les mécanismes d'interprétabilité,
-d'estimation des interactions de variables et des modèles additifs
+d'estimation des interactions de variables et de modélisation additive
 présentés dans cette monographie (2006–2027) avec l'état de
-<code>basalt</code> (<code>main</code>, <code>v0.16.0+</code>) au 7
-décembre 2026. Le statut « <strong>pris en charge</strong> » n'est
-attribué que si le mécanisme est accessible via une commande CLI
-enregistrée, un drapeau, une route REST, une cible
-<code>QuantizationTarget</code> ou un outil MCP avec de vrais poids ;
-les primitives internes ou une couverture partielle sont indiquées comme
-« <strong>partiel</strong> ».</p>
+<code>basalt</code> (<code>main</code>, <code>v0.18.0</code> / vagues
+11–21 au 11 décembre 2026) sous la dénomination unifiée
+<strong><code>Model X-Ray (Glass-Box)</code></strong> /
+<strong><code>xray</code> (<code>glassbox</code>)</strong>. Le statut «
+<strong>pris en charge</strong> » n'est attribué que si le mécanisme est
+accessible via une commande CLI enregistrée, un drapeau, une route REST,
+une cible <code>QuantizationTarget</code> ou un outil MCP avec de vrais
+poids/données ; les primitives internes, les modules MLX non encore
+reliés au CLI/REST ou la couverture partielle sont marqués «
+<strong>partiel</strong> ».</p>
 <p>La liste de contrôle de ces lignes pour le recueil d'exercices de la
 troisième monographie est suivie dans l'issue <a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a> (en
-complément des recueils de la <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> (aux
+côtés des recueils de la <a
 href="https://github.com/goodmai/basalt/blob/main/docs/fr.html">Monographie
 1</a> dans <a
 href="https://github.com/goodmai/basalt/issues/816">#816</a> et de la <a
@@ -1290,38 +1295,39 @@ Explicabilité additive, SHAP et interactions d'ordre supérieur
 </thead>
 <tbody>
 <tr>
-<td>Détection non paramétrique d'interactions et criblage
-(<code>RuleFit</code>, <code>Additive Groves</code>, Hierarchical LASSO,
+<td>Détection et criblage non paramétriques d'interactions
+(<code>RuleFit</code>, <code>Additive Groves</code>, LASSO hiérarchique,
 <code>iFOR</code>, <code>SIRI</code>)</td>
 <td>2.1 (2008–2017)</td>
-<td>pas encore</td>
-<td>Les statistiques d'interaction pour ensembles d'arbres et le
-criblage en haute dimension ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray screen</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayScreeningCommand1196.swift"><code>XrayScreeningCommand1196.swift</code></a>),
+REST <code>/v1/explain/*</code> et MCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1196">#1196</a>).</td>
 </tr>
 <tr>
-<td><code>SHAP</code>, <code>KernelSHAP</code> et sémantique de
-suppression
+<td><code>SHAP</code>, <code>KernelSHAP</code> et sémantiques de retrait
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup></mrow><annotation encoding="application/x-tex">v^{\text{base}} / v^{\text{marg}} / v^{\text{cond}}</annotation></semantics></math>,
 <code>TreeSHAP</code>)</td>
 <td>2.1 (2017–2024)</td>
-<td>pas encore</td>
-<td>L'attribution de Shapley par moindres carrés pondérés et la
-suppression conditionnelle/marginale de variables pour tables et arbres
-ne sont pas encore implémentées (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayExplainCommand.swift"><code>XrayExplainCommand.swift</code></a>)
+et pile d'attribution <code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1180">#1180</a>).</td>
 </tr>
 <tr>
-<td>Importance globale des variables et évaluation des données
+<td>Importance globale des variables et valorisation des données
 (<code>LOCO</code>, <code>SAGE</code>, <code>SPVIM</code>,
 <code>Data SHAP</code>, <code>Beta Shapley</code>,
 <code>Data Banzhaf</code>)</td>
 <td>2.1 (2018–2025)</td>
-<td>pas encore</td>
-<td>Les indices globaux d'importance par variance et l'estimation de la
-valeur des échantillons d'entraînement ne sont pas encore implémentés
-(<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt models train --data-valuation</code> et métriques
+d'attribution globale dans <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1194">#1194</a>).</td>
 </tr>
 <tr>
 <td>Indices d'interaction de Shapley et Banzhaf (Möbius,
@@ -1329,48 +1335,53 @@ href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
 <code>k-SII</code>, <code>Archipelago</code>, <code>BII</code>,
 <code>shapiq</code>)</td>
 <td>2.2 (2020–2025)</td>
-<td>pas encore</td>
-<td>Les indices d'interaction
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-additifs
-d'ordre supérieur agnostiques au modèle ne sont pas encore implémentés
-(<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray screen</code> et calcul des indices
+<code>shapiq</code> via CLI, REST et MCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1196">#1196</a>).</td>
 </tr>
 <tr>
 <td>Estimateurs amortis et diagnostiques (<code>FastSHAP</code>,
-<code>KernelSHAP-IQ</code>, <code>InstaSHAP</code> + GAM check)</td>
+<code>KernelSHAP-IQ</code>, <code>InstaSHAP</code> + test GAM)</td>
 <td>2.3 (2022–2025)</td>
-<td>pas encore</td>
-<td>Les explicateurs SHAP amortis en une passe et le test d'écart entre
-boîte noire et GAM ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray amortized</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>),
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1197">#1197</a>).</td>
 </tr>
 <tr>
-<td>Régression structurée et estimateurs spectraux
+<td>Estimateurs de régression structurée et spectraux
 (<code>PolySHAP</code>, <code>OddSHAP</code>, <code>ProxySHAP</code> +
 MSR)</td>
 <td>2.3 (2026)</td>
-<td>pas encore</td>
-<td>Les estimateurs de Shapley polynomiaux, en base de Fourier impaire
-et les proxies par arbres avec <code>MSR</code> ne sont pas encore
-implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayExplainCommand.swift"><code>XrayExplainCommand.swift</code></a>),
+REST <code>/v1/xray/*</code> et MCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1180">#1180</a>).</td>
 </tr>
 <tr>
-<td>Réseaux tensoriels et méta-attributions (<code>TN-SHAP</code>,
+<td>Réseaux de tenseurs et méta-attributions (<code>TN-SHAP</code>,
 <code>The Metagame</code> / Meta-Attributions)</td>
 <td>2.3 (2025–2026)</td>
-<td>pas encore</td>
-<td>Les substituts par réseaux tensoriels et la décomposition dirigée
-des attributions du 2e ordre ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray amortized</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>)
+dans <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>), prenant en charge les substituts
+<code>TN-SHAP</code> et les décompositions dirigées
+<code>Metagame</code> (<a
+href="https://github.com/goodmai/basalt/issues/1197">#1197</a>).</td>
 </tr>
 </tbody>
 </table>
 <h3
-id="2-évolution-des-modèles-additifs--splines-boosting-neuro-gam-et-fm-tabulaires-20062026">2.
-Évolution des modèles additifs : splines, boosting, neuro-GAM et FM
-tabulaires (2006–2026)</h3>
+id="2-évolution-des-modèles-additifs--splines-boosting-gam-neuronaux-et-modèles-fondation-tabulaires-20062026">2.
+Évolution des modèles additifs : splines, boosting, GAM neuronaux et
+modèles fondation tabulaires (2006–2026)</h3>
 <table>
 <thead>
 <tr>
@@ -1382,24 +1393,34 @@ tabulaires (2006–2026)</h3>
 </thead>
 <tbody>
 <tr>
-<td>GAM parcimonieux à splines et à noyaux (<code>mgcv</code>,
+<td>GAM épars à splines et noyaux (<code>mgcv</code>,
 <code>COSSO</code>, <code>SpAM</code>, <code>HDAM</code>)</td>
 <td>3.1 (2006–2012)</td>
-<td>pas encore</td>
-<td>Les splines de lissage multidimensionnelles et la sélection non
-linéaire de variables en RKHS pour
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>
-ne sont pas encore implémentées (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt additive</code>
+(<code>--method spline | cosso | spam | hdam</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdditiveCommand1203.swift"><code>AdditiveCommand1203.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/SplineGAMCore.swift"><code>SplineGAMCore.swift</code></a>,
+REST <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/AdditiveController1203.swift"><code>AdditiveController1203.swift</code></a>
+et MCP <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+Additive1203.swift"><code>MCPToolCatalog+Additive1203.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1203">#1203</a>, <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
 </tr>
 <tr>
 <td>GAM par boosting (<code>GA2M</code> / <code>EBM</code> +
 <code>FAST</code>)</td>
 <td>3.1 (2012–2015)</td>
-<td>pas encore</td>
-<td>Le boosting cyclique d'arbres par variable et la sélection gloutonne
-de paires <code>FAST</code> ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt additive</code> (<code>--method ebm | ga2m</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/BoostedEBMCore.swift"><code>BoostedEBMCore.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/AdditiveDispatcher.swift"><code>AdditiveDispatcher.swift</code></a>),
+REST et MCP (<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>, <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
 </tr>
 <tr>
 <td>GAM neuronaux et d'ordre supérieur (<code>SALSA</code>,
@@ -1407,58 +1428,80 @@ href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
 <code>NODE-GA2M</code>, <code>NBM</code>, <code>HONAM</code>,
 <code>SIAN</code>, <code>OptFeature</code>)</td>
 <td>3.2 (2016–2024)</td>
-<td>pas encore</td>
-<td>Les neuro-GAM tabulaires (ExU/ReLU, banques de bases, arbres
-différentiables,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-interactions
-de faible rang) ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt additive neural</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdditiveNeuralCommand1204.swift"><code>AdditiveNeuralCommand1204.swift</code></a>),
+REST <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/AdditiveNeuralController1204.swift"><code>AdditiveNeuralController1204.swift</code></a>,
+MCP <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+Additive1204.swift"><code>MCPToolCatalog+Additive1204.swift</code></a>
+et <code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/AdditiveMLXDispatcher.swift"><code>AdditiveMLXDispatcher.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/NeuralGAMModules.swift"><code>NeuralGAMModules.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/HigherOrderGAMMLX.swift"><code>HigherOrderGAMMLX.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
 </tr>
 <tr>
-<td>Estimation d'incertitude et GAM distributionnels
+<td>Quantification d'incertitude et GAM distributionnels
 (<code>Additive GP</code>, <code>OAK</code>, <code>SKIM-FA</code>,
 <code>gamboostLSS</code>, <code>NAM-LSS</code>,
 <code>LA-NAM</code>)</td>
 <td>3.2 (2011–2024)</td>
-<td>pas encore</td>
-<td>Les neuro-GAM bayésiens et processus gaussiens additifs pour
-l'hétéroscédasticité ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt additive</code>
+(<code>--method oak | additive_gp | skim_fa | gamboostlss | nam_lss | la_nam</code>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/DistributionalGAMCore.swift"><code>DistributionalGAMCore.swift</code></a>),
+REST et MCP (<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>, <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
 </tr>
 <tr>
 <td>Optimisation directe et purification orthogonale (<code>ORSF</code>,
 <code>ANOVA-TPNN</code>)</td>
 <td>3.3 (2025)</td>
-<td>pas encore</td>
-<td>Les forêts de souches sans boosting et les bases neuronales
-tensorielles avec purification de Hooker ne sont pas encore implémentées
-(<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt additive neural</code>
+(<code>--method orsf | anova_tpnn</code>), REST
+<code>/v1/additive/neural</code>, MCP <code>additive_neural</code> et
+<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/PurifiedAndRegionalGAM.swift"><code>PurifiedAndRegionalGAM.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/NeuralGAMTypes.swift"><code>NeuralGAMTypes.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
 </tr>
 <tr>
-<td>Modèles de fondation tabulaires pour GAM (<code>GAMformer</code> /
-ICL GAM)</td>
+<td>Modèles fondation tabulaires pour GAM (<code>GAMformer</code> / ICL
+GAM)</td>
 <td>3.3 (2024–2026)</td>
-<td>pas encore</td>
-<td>Le transformeur à double attention estimant les courbes de forme
-discrétisées en une seule passe avant n'est pas encore implémenté (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt additive neural</code>
+(<code>--method gamformer</code>), REST
+<code>/v1/additive/neural</code>, MCP <code>additive_neural</code> et
+<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/GAMformerInContext.swift"><code>GAMformerInContext.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
 </tr>
 <tr>
 <td>Modèles conditionnellement additifs et régionaux (<code>RAM</code>,
 <code>CALM</code>, <code>Conditional GAM Trees</code>,
 <code>FlagGAM</code>)</td>
 <td>3.3 (2023–2026)</td>
-<td>pas encore</td>
-<td>Les courbes 1D conditionnelles à commutateurs à seuil d'interactions
-ne sont pas encore implémentées (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt additive neural</code>
+(<code>--method ram | calm | cgt | flaggam</code>), REST
+<code>/v1/additive/neural</code>, MCP <code>additive_neural</code> et
+<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/PurifiedAndRegionalGAM.swift"><code>PurifiedAndRegionalGAM.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
 </tr>
 </tbody>
 </table>
 <h3
-id="3-théorie-fanova-corrélations-complexité-de-calcul-et-causalité-20232026">3.
-Théorie fANOVA, corrélations, complexité de calcul et causalité
+id="3-théorie-fanova-corrélations-complexité-algorithmique-et-causalité-20232026">3.
+Théorie fANOVA, corrélations, complexité algorithmique et causalité
 (2023–2026)</h3>
 <table>
 <thead>
@@ -1475,46 +1518,52 @@ Théorie fANOVA, corrélations, complexité de calcul et causalité
 <code>c-fANOVA</code>, Stone–Hooker, <code>Amari-ANOVA</code>,
 <code>DIP</code>)</td>
 <td>4.1 (2022–2025)</td>
-<td>pas encore</td>
-<td>La projection variationnelle Amari-ANOVA et la scission en
-<em>interaction surplus</em> / <em>cross-predictability</em> ne sont pas
-encore implémentées (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray fanova</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>),
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
 </tr>
 <tr>
 <td>Correction des suppresseurs et ensembles de Rashomon
 (<code>pureGAM</code>, <code>PatternGAM</code>, Diverse Representative
 Rashomon Sets)</td>
 <td>4.2 (2022–2026)</td>
-<td>pas encore</td>
-<td>La correction générative des suppresseurs et l'approximation par
-ellipsoïdes de Rashomon pour GAM ne sont pas encore implémentées (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray fanova</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>)
+dans <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>), couvrant la correction des suppresseurs et
+l'énumération d'ensembles de Rashomon (<a
+href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
 </tr>
 <tr>
-<td>Explicabilité computationnelle formelle (<code>CSR</code> /
+<td>Explicabilité formelle computationnelle (<code>CSR</code> /
 <code>MSR</code> / <code>MCR</code> / <code>CC</code> pour GAM,
 ensembles et NAM)</td>
 <td>4.3 (2025–2026)</td>
-<td>pas encore</td>
-<td>Les certificats d'explications suffisantes cardinalement minimales
-et contrastives ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray causal-explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>),
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
 </tr>
 <tr>
 <td>SHAP causal et <code>do-Shapley</code> exact (SCM, ensembles
-irréductibles d'interventions)</td>
+irréductibles d'intervention)</td>
 <td>4.4 (2020–2026)</td>
-<td>pas encore</td>
-<td>L'énumération des ensembles irréductibles dans les graphes causaux
-structurels pour <code>do-Shapley</code> n'est pas encore implémentée
-(<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray causal-explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>)
+dans <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) pour graphes causaux structurels et
+<code>do-Shapley</code> (<a
+href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
 </tr>
 </tbody>
 </table>
-<h3 id="4-domaines-dapplication-au-delà-des-tables-20182026">4. Domaines
-d'application au-delà des tables (2018–2026)</h3>
+<h3 id="4-domaines-appliqués-au-delà-des-tableaux-20182026">4. Domaines
+appliqués au-delà des tableaux (2018–2026)</h3>
 <table>
 <thead>
 <tr>
@@ -1526,46 +1575,49 @@ d'application au-delà des tables (2018–2026)</h3>
 </thead>
 <tbody>
 <tr>
-<td>Vision : réseaux à concepts, à prototypes et auto-attributifs
+<td>Vision : réseaux à concepts, prototypes et auto-attribution
 (<code>ProtoPNet</code>, <code>CBM</code>, <code>PIP-Net</code>,
 <code>CRAFT</code>, <code>QPM</code>/<code>CHiQPM</code>,
 <code>Sum-of-Parts</code> <code>SOP</code>)</td>
 <td>5.1 (2019–2025)</td>
-<td>pas encore</td>
-<td>Les groupes régionalement additifs sur patches et les têtes à
-concepts/prototypes pour ViT/CNN ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray vision-concepts</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayVisionConceptsCommand1201.swift"><code>XrayVisionConceptsCommand1201.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/VisionConcept1201Tests.swift"><code>VisionConcept1201Tests.swift</code></a>,
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1201">#1201</a>).</td>
 </tr>
 <tr>
-<td>Encodeurs multimodaux : interactions transmodales
-(<code>FIxLIP</code> Banzhaf 2e ordre, <code>ProxySHAP</code> sur
+<td>Encodeurs multimodaux : interactions intermodales
+(<code>FIxLIP</code> Banzhaf d'ordre 2, <code>ProxySHAP</code> sur
 <code>SigLIP-2</code>)</td>
 <td>5.1 (2025–2026)</td>
-<td>pas encore</td>
-<td>Les encodeurs natifs SigLIP / SigLIP-2 fonctionnent (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>,
-<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2VisionEncoder.swift"><code>SigLIP2VisionEncoder.swift</code></a>,
-<a href="https://github.com/goodmai/basalt/issues/827">#827</a>), mais
-l'attribution transmodale des interactions patch–token n'est pas encore
-implémentée (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray vlm-attr</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+VLMAttr.swift"><code>XrayCommand+VLMAttr.swift</code></a>),
+encodeurs SigLIP-2 (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>),
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/827">#827</a>, <a
+href="https://github.com/goodmai/basalt/issues/1193">#1193</a>).</td>
 </tr>
 <tr>
-<td>LLM et NLP : attribution de tokens/séquences, explications
+<td>LLM et NLP : attribution de jetons/séquences, explications
 contrastives et fidélité CoT (<code>Inseq</code>,
 <code>TextGenSHAP</code>, <code>CELL</code>)</td>
 <td>5.2 (2018–2026)</td>
-<td>partiel</td>
-<td>L'attribution directe contrastive des logits (DLA) et le patching
-causal couche par couche des résidus fonctionnent :
+<td>pris en charge</td>
+<td><code>basalt xray faithfulness</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+Faithfulness.swift"><code>XrayCommand+Faithfulness.swift</code></a>),
 <code>basalt xray causal</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>),
-MCP <code>causal_sweep</code> (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+CausalSweep.swift"><code>MCPToolCatalog+CausalSweep.swift</code></a>),
-<code>trace_tokens</code> et <code>activation_contrast</code> ;
-<code>TextGenSHAP</code> sur des séquences entières et l'audit formel de
-fidélité CoT ne sont pas encore implémentés.</td>
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/TextGenSHAPFaithfulnessTests.swift"><code>TextGenSHAPFaithfulnessTests.swift</code></a>
+et outils MCP <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) <code>causal_sweep</code>,
+<code>trace_tokens</code> et <code>activation_contrast</code> (<a
+href="https://github.com/goodmai/basalt/issues/1192">#1192</a>).</td>
 </tr>
 <tr>
 <td>Séries temporelles et analyse de survie (<code>SurvNAM</code>,
@@ -1573,28 +1625,30 @@ fidélité CoT ne sont pas encore implémentés.</td>
 <code>OrdShap</code>, <code>SurvFD</code>,
 <code>SurvSHAP-IQ</code>)</td>
 <td>5.3 (2021–2026)</td>
-<td>pas encore</td>
-<td>Les décompositions position-valeur
-(<code>OrdShap-VI</code>/<code>PI</code>) et spatio-temporelles
-fonctionnelles ne sont pas encore implémentées (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray survival</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XraySurvivalCommand1202.swift"><code>XraySurvivalCommand1202.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SurvivalAdditive1202Tests.swift"><code>SurvivalAdditive1202Tests.swift</code></a>,
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1202">#1202</a>).</td>
 </tr>
 <tr>
 <td>Réseaux de graphes et sciences naturelles (<code>GNAN</code>,
 <code>GraphSHAP-IQ</code>)</td>
 <td>5.4 (2024–2025)</td>
-<td>pas encore</td>
-<td>Les réseaux additifs sur graphes et le calcul exact des interactions
-de Möbius dans les champs récepteurs des GNN ne sont pas encore
-implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray explain-graph</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayGraphCommand1200.swift"><code>XrayGraphCommand1200.swift</code></a>),
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1200">#1200</a>).</td>
 </tr>
 </tbody>
 </table>
 <h3
-id="5-horizon-20262027--interprétabilité-générative-et-alignement-de-lia-rlhf--dpo--grpo">5.
-Horizon 2026–2027 : interprétabilité générative et alignement de l'IA
-(RLHF / DPO / GRPO)</h3>
+id="5-horizon-20262027--interprétabilité-générative-et-alignement-ia-rlhf--dpo--grpo">5.
+Horizon 2026–2027 : interprétabilité générative et alignement IA (RLHF /
+DPO / GRPO)</h3>
 <table>
 <thead>
 <tr>
@@ -1606,75 +1660,193 @@ Horizon 2026–2027 : interprétabilité générative et alignement de l'IA
 </thead>
 <tbody>
 <tr>
-<td>Modèles additifs à énergie et circuits probabilistes
-(<code>KL</code> mode decomposition, <code>PC</code>,
-<code>CPC</code>)</td>
+<td>Modèles additifs à énergie et circuits probabilistes (décomposition
+de modes <code>KL</code>, <code>PC</code>, <code>CPC</code>)</td>
 <td>6.2 (2025–2027)</td>
-<td>pas encore</td>
-<td>Les circuits probabilistes (causaux) traitables et la décomposition
-additive de la KL des densités ne sont pas encore implémentés (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>pris en charge</td>
+<td><code>basalt models circuit</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsCircuitCommand.swift"><code>ModelsCircuitCommand.swift</code></a>),
+REST <code>/v1/explain/*</code> et MCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1181">#1181</a>).</td>
 </tr>
 <tr>
 <td>Couches conceptuelles génératives et contrôleurs
 (<code>CB-LLM</code>, <code>CB-AE</code>,
 <code>Concept Controller</code>)</td>
 <td>6.2 (2025–2026)</td>
-<td>pas encore</td>
-<td>Le pilotage linéaire/géodésique des activations est pris en charge
-(<a
+<td>pris en charge</td>
+<td><code>basalt xray concept-ctrl</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+ConceptCtrl.swift"><code>XrayCommand+ConceptCtrl.swift</code></a>),
+<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>,
-MCP <code>steer_search</code>), mais les goulots d'étranglement
-conceptuels et les contrôleurs <code>CB-AE</code>/<code>CB-LLM</code> ne
-sont pas encore implémentés.</td>
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1195">#1195</a>).</td>
 </tr>
 <tr>
 <td><strong>SARM</strong> — Sparse Autoencoder Reward Models (SAE + tête
 de récompense additive)</td>
 <td>6.2 (AAAI 2026)</td>
-<td>pas encore</td>
-<td>L'extraction latente de base (<code>ForwardHiddenExtractor</code>),
-<code>ScalarProjectionHead</code> (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>)
-et <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/PPOTrainer.swift"><code>PPOTrainer.swift</code></a>
-fonctionnent déjà ; l'intégration des SAE Top-K/JumpReLU et de la tête
-monosémantique <code>SARM</code> est à l'étude pour les prochaines
-vagues (<code>#1175</code>).</td>
+<td>pris en charge</td>
+<td><code>basalt xray reward-sarm</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+SARM.swift"><code>XrayCommand+SARM.swift</code></a>),
+<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SARMRewardModelTests.swift"><code>SARMRewardModelTests.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>,
+REST et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1178">#1178</a>).</td>
 </tr>
 <tr>
-<td><strong>SHAP-RM</strong> — évaluation des modèles de récompense
-conversationnels par la méthode SHAP</td>
+<td><strong>SHAP-RM</strong> — évaluation SHAP de modèles de récompense
+conversationnels</td>
 <td>6.2 (2026)</td>
-<td>pas encore</td>
-<td>L'infrastructure X-ray CLI/REST (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>,
+<td>pris en charge</td>
+<td><code>basalt xray reward-shap</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+RewardSHAP.swift"><code>XrayCommand+RewardSHAP.swift</code></a>),
 <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>)
-et <code>RewardHeadTrainer</code> fonctionnent ; l'estimateur
-coalitionnel de Shapley et <code>Faith-SHAP</code> du 2e ordre par
-tours/segments pour les modèles de récompense sont à l'étude pour les
-prochaines vagues (<code>#1175</code>).</td>
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SHAPRMExplainerTests.swift"><code>SHAPRMExplainerTests.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>
+et MCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1179">#1179</a>).</td>
 </tr>
 <tr>
 <td><strong>Auto-Rubric / Rubrics-as-Rewards</strong> — critères
 vérifiables additifs pondérés en RLHF/GRPO</td>
 <td>6.2 (2025–2026)</td>
-<td>partiel</td>
-<td>Dans <code>basalt</code>, les récompenses multicanaux <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRRewardChannel</code></a>
-avec normalisation séparée <code>GDPO</code> et les vérificateurs
-intégrés <a
+<td>pris en charge</td>
+<td>Critères pondérés <code>Auto-Rubric</code> et recalibration contre
+la dérive dans <a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/RubricAndAutoRubricTests.swift"><code>RubricAndAutoRubricTests.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRAdvantage.swift</code></a>
+et <a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>
-fonctionnent déjà ; les rubriques JSON déclaratives à critères pondérés
-et la recalibration adaptative <code>Auto-Rubric</code> contre la dérive
-des préférences sont à l'étude pour les prochaines vagues
-(<code>#1175</code>).</td>
+(<a href="https://github.com/goodmai/basalt/issues/1177">#1177</a>, <a
+href="https://github.com/goodmai/basalt/pull/1206">#1206</a>).</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Total : 28 lignes — 0 prise en charge, 2 partielles, 26 pas
-encore.</strong></p>
+<h3
+id="6-observabilité-glass-box-runtime-adaptatif-et-parité-des-modèles-des-vagues-1217-et-v0180-bsl-101402">6.
+Observabilité Glass-Box, runtime adaptatif et parité des modèles des
+vagues 12–17 et <code>v0.18.0</code> (<code>BSL-101..402</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Méthode / mécanisme</th>
+<th>Section (année)</th>
+<th>Statut dans <code>basalt</code></th>
+<th>Où dans <code>basalt</code> (symboles, fichiers, issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introspection déclarative de topologie, runtime adaptatif et
+<code>.bslt</code> RFC-001 (<code>BSL-101..402</code>)</td>
+<td>2026–2027</td>
+<td>pris en charge</td>
+<td><code>BSL-101</code> (<code>TensorTopologyScanner</code>,
+<code>ArchitectureIntrospector</code>, IR exotique
+<code>BSL-401</code>), <code>BSL-103</code>
+(<code>UMACapacityPlanner</code>, <code>MemoryGovernor</code>),
+<code>BSL-201</code> (<code>DynamicGraphAssembler</code>),
+<code>BSL-202</code> (<code>AdaptiveKVScheduler</code>),
+<code>BSL-301</code>/<code>BSL-302</code> (<code>basalt explain</code>,
+<code>basalt lock</code>, <code>ExecutionPlanManifest</code>,
+<code>BasaltLockfile</code>) et <code>BSL-303</code> (<code>.bslt</code>
+<a
+href="https://github.com/goodmai/basalt/blob/main/docs/rfc/RFC-001.md">RFC-001</a>
+dans <code>BSLTFormat</code>/<code>BSLTContainerIO</code>, <a
+href="https://github.com/goodmai/basalt/issues/1217">#1217</a>, <a
+href="https://github.com/goodmai/basalt/pull/1235">#1235</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>Pareto de quantification empirique et Zero-Swap Watchdog
+(Quantization Pareto, <code>#1214</code>)</td>
+<td>2026</td>
+<td>pris en charge</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationParetoCore.swift"><code>QuantizationParetoCore.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationPolicyCore.swift"><code>QuantizationPolicyCore.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/OutlierCalibrationPass.swift"><code>OutlierCalibrationPass.swift</code></a>
+et <a
+href="https://github.com/goodmai/basalt/blob/main/scripts/quant_pareto_runner.swift"><code>quant_pareto_runner.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1214">#1214</a>, <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>Couverture <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) sur les familles des vagues 12–17
+(<code>Qwen4</code>, <code>Gemma 4</code>, <code>Inkling 2</code>,
+<code>GigaChat4</code>, <code>Granite Docling V2</code>,
+<code>Unlimited-SVG</code>)</td>
+<td>2026</td>
+<td>pris en charge</td>
+<td>Balayage causal, sondes et inspection de topologie sur
+<code>Qwen4</code> (MACaQ/MTP/PLE, <code>#1205</code>,
+<code>#1232</code>), <code>Gemma 4</code>, <code>Inkling 2</code> P1–P3
+(<code>#650</code>), <code>GigaChat4</code> (<code>#894</code>),
+<code>Granite Docling V2</code> (<code>granite_docling_v2</code>) et
+<code>DeepSeek-VL2</code> + <code>Unlimited-SVG</code>
+(<code>SVGStreamSanityHarness</code>, <code>#1235</code>,
+<code>#1239</code>).</td>
+</tr>
+<tr>
+<td><code>Qwen4-35B-A3B</code> PromptCache + <code>ForwardProbe</code>
+<code>Model X-Ray (Glass-Box)</code> et flotte sur poids réels
+<code>v0.18.0</code> (<code>Ideogram-4.6-dev</code>,
+<code>LTX-2.5</code>, <code>Mirage</code>,
+<code>Kandinsky-ImageSR-2.0</code>, <code>Magenta-RT3</code>,
+<code>SAM3</code>, <code>SAM3DBody</code>, <code>UniversalBrain</code>,
+<code>Theta-3B</code>, <code>PHOTON</code>)</td>
+<td>2026</td>
+<td>pris en charge</td>
+<td>Réutilisation PromptCache et <code>ForwardProbe</code>
+<code>Model X-Ray (Glass-Box)</code> (<code>xray</code> /
+<code>glassbox</code>) sur <code>Qwen4-35B-A3B</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1284">#1284</a>, <a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>), plus
+parité de topologie et sondes sur poids réels pour
+<code>Ideogram-4.6-dev</code>, <code>LTX-2.5</code>,
+<code>Mirage</code>, <code>Kandinsky-ImageSR-2.0</code>,
+<code>Magenta-RT3</code>, <code>SAM3</code>, <code>SAM3DBody</code>,
+<code>UniversalBrain</code>, <code>Theta-3B</code> et
+<code>PHOTON</code> (<a
+href="https://github.com/goodmai/basalt/issues/1254">#1254</a>–<a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>).</td>
+</tr>
+<tr>
+<td>Noyau Metal fusionné de flip <code>MACaQ</code> et maîtrise
+vérifiable <code>TS Solver v3 95%</code> (<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>pris en charge</td>
+<td>Noyau Metal fusionné de flip <code>MACaQ</code>, acceptation
+invariante d'échelle, départage E2M1 et repli W4A4/W4A8 (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1281">#1281</a>, <a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>) et
+<strong>TS Solver v3 95%</strong> (maîtrise 95,00 % sur 7 compartiments
+<code>ckpt-95</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>, <a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total (mis à jour vagues 11–21 et <code>v0.18.0</code>,
+2026-12-11) : 33 lignes — 33 prises en charge, 0 partielle, 0 pas encore
+(28/28 dans <code>#1175</code>).</strong></p>
 <h2 id="bibliographie"><strong>Bibliographie</strong></h2>
 <p>L'index bibliographique réunit <strong>74 sources primaires</strong>
 (articles scientifiques, revues systématiques, monographies et

@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
 <header id="title-block-header">
 <h1 class="title">مراجعة تحليلية: القابلية للتفسير في التعلّم الآلي عبر
 تفاعلات السمات والنماذج الجمعية (2006–2027)</h1>
@@ -83,7 +83,9 @@ href="https://github.com/goodmai/basalt/issues/1175">#1175</a> · تُرجم م�
 الروسية</a> هي المرجع المعتمد. · اللغات: <a href="ru.html">Русский</a> ·
 <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a
 href="es.html">Español</a> · <a href="zh.html">中文</a> ·
-<strong>العربية</strong></p>
+<strong>العربية</strong> · <a href="ja.html">日本語</a> · <a
+href="id.html">Bahasa Indonesia</a> · <a
+href="sw.html">Kiswahili</a></p>
 <p>خلال الفترة من 2006 إلى 2027، قطع مجال التعلّم الآلي القابل للتفسير
 شوطًا طويلًا من الاستدلالات الإرشادية المتفرقة إلى نظرية رياضية موحَّدة تجمع
 بين تقليدين كانا منفصلين سابقًا: <em>القابلية للشرح البعدي</em>
@@ -1041,16 +1043,20 @@ id="الملحق-c-مصفوفة-دعم-أساليب-القابلية-للتفس�
 C: مصفوفة دعم أساليب القابلية للتفسير وتفاعلات السمات والنماذج الجمعية
 في <code>basalt</code></strong></h2>
 <p>يقارن هذا الملحق بين آليات القابلية للتفسير وتقدير تفاعلات السمات
-والنماذج الجمعية الواردة في هذا المونوغراف (2006–2027) وبين حالة
-<code>basalt</code> (<code>main</code>, <code>v0.16.0+</code>) بتاريخ 7
-ديسمبر 2026. ولا تُمنح صفة «<strong>مدعوم</strong>» إلا إذا كانت الآلية
-قابلة للوصول عبر أمر CLI مسجَّل أو راية أو مسار REST أو هدف
-<code>QuantizationTarget</code> أو أداة MCP بأوزان حقيقية؛ أما التجهيزات
-الأولية الداخلية أو التغطية الجزئية فتُوسَم بـ«<strong>جزئي</strong>».</p>
+والنمذجة الجمعية الواردة في هذه الدراسة (2006–2027) وبين حالة
+<code>basalt</code> (<code>main</code>، <code>v0.18.0</code> / الموجات
+11–21 بتاريخ 11 ديسمبر 2026) تحت التسمية الموحدة
+<strong><code>Model X-Ray (Glass-Box)</code></strong> /
+<strong><code>xray</code> (<code>glassbox</code>)</strong>. ولا تُمنح صفة
+«<strong>مدعوم</strong>» إلا إذا كانت الآلية قابلة للوصول عبر أمر CLI
+مسجَّل أو راية أو مسار REST أو هدف <code>QuantizationTarget</code> أو أداة
+MCP بأوزان/بيانات حقيقية؛ أما البدائيات الداخلية أو وحدات MLX غير
+المربوطة بعد بـCLI/REST أو التغطية الجزئية فتُوسَم
+بـ«<strong>جزئي</strong>».</p>
 <p>وتُتابَع قائمة التحقق الخاصة بهذه السطور لكتاب تمارين المونوغراف الثالث
 في issue <a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a> (بالإضافة
-إلى كتابي التمارين لكلٍّ من <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> (إلى جانب
+كتابي تمارين <a
 href="https://github.com/goodmai/basalt/blob/main/docs/ar.html">المونوغراف
 1</a> في <a href="https://github.com/goodmai/basalt/issues/816">#816</a>
 و<a
@@ -1058,376 +1064,557 @@ href="https://github.com/goodmai/basalt/blob/main/docs/finetune/ar.html">الم�
 2</a> في <a
 href="https://github.com/goodmai/basalt/issues/1075">#1075</a>).</p>
 <h3
-id="1-القابلية-للشرح-الجمعية-وshap-وتفاعلات-الرتب-العليا-20062026">1.
-القابلية للشرح الجمعية، وSHAP، وتفاعلات الرتب العليا (2006–2026)</h3>
+id="1-القابلية-للتفسير-الجمعية-وshap-والتفاعلات-عالية-الرتبة-20062026">1.
+القابلية للتفسير الجمعية وSHAP والتفاعلات عالية الرتبة (2006–2026)</h3>
 <table>
 <thead>
 <tr>
 <th>الأسلوب / الآلية</th>
-<th>الفصل (السنة)</th>
+<th>القسم (السنة)</th>
 <th>الحالة في <code>basalt</code></th>
 <th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>الاكتشاف اللامعلمي للتفاعلات والفرز (<code>RuleFit</code>,
-<code>Additive Groves</code>, Hierarchical LASSO, <code>iFOR</code>,
+<td>اكتشاف وفرز التفاعلات غير المعلمي (<code>RuleFit</code>،
+<code>Additive Groves</code>، LASSO الهرمي، <code>iFOR</code>،
 <code>SIRI</code>)</td>
 <td>2.1 (2008–2017)</td>
-<td>غير مدعوم بعد</td>
-<td>إحصائيات تفاعلات تجميعات الأشجار وفرز الأبعاد العالية غير منفَّذة بعد
-(<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray screen</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayScreeningCommand1196.swift"><code>XrayScreeningCommand1196.swift</code></a>)
+وREST <code>/v1/explain/*</code> وMCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1196">#1196</a>).</td>
 </tr>
 <tr>
-<td><code>SHAP</code> و<code>KernelSHAP</code> ودلالات الحذف
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup></mrow><annotation encoding="application/x-tex">v^{\text{base}} / v^{\text{marg}} / v^{\text{cond}}</annotation></semantics></math>,
+<td><code>SHAP</code> و<code>KernelSHAP</code> ودلالات الإزالة
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup></mrow><annotation encoding="application/x-tex">v^{\text{base}} / v^{\text{marg}} / v^{\text{cond}}</annotation></semantics></math>،
 <code>TreeSHAP</code>)</td>
 <td>2.1 (2017–2024)</td>
-<td>غير مدعوم بعد</td>
-<td>إسناد شابلي بالمربّعات الصغرى الموزونة والحذف الشرطي/الهامشي للسمات
-في الجداول والأشجار غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayExplainCommand.swift"><code>XrayExplainCommand.swift</code></a>)
+وحزمة الإسناد <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1180">#1180</a>).</td>
 </tr>
 <tr>
-<td>الأهمية العالمية للسمات وتقييم البيانات (<code>LOCO</code>,
-<code>SAGE</code>, <code>SPVIM</code>, <code>Data SHAP</code>,
-<code>Beta Shapley</code>, <code>Data Banzhaf</code>)</td>
+<td>الأهمية العالمية للسمات وتقييم البيانات (<code>LOCO</code>،
+<code>SAGE</code>، <code>SPVIM</code>، <code>Data SHAP</code>،
+<code>Beta Shapley</code>، <code>Data Banzhaf</code>)</td>
 <td>2.1 (2018–2025)</td>
-<td>غير مدعوم بعد</td>
-<td>مؤشرات الأهمية التباينية العالمية وتقييم قيمة عيّنات التدريب غير
-منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt models train --data-valuation</code> ومقاييس الإسناد
+العالمي في <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1194">#1194</a>).</td>
 </tr>
 <tr>
-<td>مؤشرات تفاعلات شابلي وبانتساف (موبيوس، <code>SII</code>,
-<code>STII</code>, <code>Faith-SHAP</code>, <code>k-SII</code>,
-<code>Archipelago</code>, <code>BII</code>, <code>shapiq</code>)</td>
+<td>مؤشرات تفاعل شابلي وبانزاف (Möbius، <code>SII</code>،
+<code>STII</code>، <code>Faith-SHAP</code>، <code>k-SII</code>،
+<code>Archipelago</code>، <code>BII</code>، <code>shapiq</code>)</td>
 <td>2.2 (2020–2025)</td>
-<td>غير مدعوم بعد</td>
-<td>مؤشرات التفاعلات
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-الجمعية
-المستقلة عن النموذج للرتب العليا غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray screen</code> وحساب مؤشرات <code>shapiq</code> عبر
+CLI وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1196">#1196</a>).</td>
 </tr>
 <tr>
-<td>المقدِّرات المُطفأة والتشخيصية (<code>FastSHAP</code>,
-<code>KernelSHAP-IQ</code>, <code>InstaSHAP</code> + GAM check)</td>
+<td>المقدِّرات المستهلَكة والتشخيصية (<code>FastSHAP</code>،
+<code>KernelSHAP-IQ</code>، <code>InstaSHAP</code> + اختبار GAM)</td>
 <td>2.3 (2022–2025)</td>
-<td>غير مدعوم بعد</td>
-<td>مفسِّرات SHAP المُطفأة أحادية التمريرة واختبار الفجوة بين الصندوق
-الأسود وGAM غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray amortized</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>)
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1197">#1197</a>).</td>
 </tr>
 <tr>
-<td>الانحدار البنيوي والمقدِّرات الطيفية (<code>PolySHAP</code>,
-<code>OddSHAP</code>, <code>ProxySHAP</code> + MSR)</td>
+<td>مقدِّرات الانحدار المهيكَل والطيفية (<code>PolySHAP</code>،
+<code>OddSHAP</code>، <code>ProxySHAP</code> + MSR)</td>
 <td>2.3 (2026)</td>
-<td>غير مدعوم بعد</td>
-<td>مقدِّرات شابلي متعددة الحدود وفورييه الفردية والبدائل الشجرية مع
-<code>MSR</code> غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayExplainCommand.swift"><code>XrayExplainCommand.swift</code></a>)
+وREST <code>/v1/xray/*</code> وMCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1180">#1180</a>).</td>
 </tr>
 <tr>
-<td>الشبكات التنسورية والإسنادات الفوقية (<code>TN-SHAP</code>,
+<td>الشبكات الموترية والإسنادات الفوقية (<code>TN-SHAP</code>،
 <code>The Metagame</code> / Meta-Attributions)</td>
 <td>2.3 (2025–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>البدائل القائمة على الشبكات التنسورية والتفكيك الموجَّه لإسنادات
-الرتبة الثانية غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray amortized</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>)
+ضمن <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) لدعم بدائل <code>TN-SHAP</code> وتفكيكات
+<code>Metagame</code> الموجهة (<a
+href="https://github.com/goodmai/basalt/issues/1197">#1197</a>).</td>
 </tr>
 </tbody>
 </table>
 <h3
-id="2-تطوّر-النماذج-الجمعية-الشرائح-والتعزيز-وgam-العصبية-وfm-الجدولية-20062026">2.
-تطوّر النماذج الجمعية: الشرائح، والتعزيز، وGAM العصبية، وFM الجدولية
-(2006–2026)</h3>
+id="2-تطور-النماذج-الجمعية-الشرائح-والتعزيز-وgam-العصبية-والنماذج-التأسيسية-الجدولية-20062026">2.
+تطور النماذج الجمعية: الشرائح والتعزيز وGAM العصبية والنماذج التأسيسية
+الجدولية (2006–2026)</h3>
 <table>
 <thead>
 <tr>
 <th>الأسلوب / الآلية</th>
-<th>الفصل (السنة)</th>
+<th>القسم (السنة)</th>
 <th>الحالة في <code>basalt</code></th>
 <th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>GAM الشرائحية والنواتية المتناثرة (<code>mgcv</code>,
-<code>COSSO</code>, <code>SpAM</code>, <code>HDAM</code>)</td>
+<td>نماذج GAM المتناثرة بالشرائح والنوى (<code>mgcv</code>،
+<code>COSSO</code>، <code>SpAM</code>، <code>HDAM</code>)</td>
 <td>3.1 (2006–2012)</td>
-<td>غير مدعوم بعد</td>
-<td>شرائح التنعيم متعددة الأبعاد والانتقاء غير الخطي للسمات في RKHS عند
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>
-غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt additive</code>
+(<code>--method spline | cosso | spam | hdam</code>، <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdditiveCommand1203.swift"><code>AdditiveCommand1203.swift</code></a>)
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/SplineGAMCore.swift"><code>SplineGAMCore.swift</code></a>
+وREST <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/AdditiveController1203.swift"><code>AdditiveController1203.swift</code></a>
+وMCP <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+Additive1203.swift"><code>MCPToolCatalog+Additive1203.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1203">#1203</a>، <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
 </tr>
 <tr>
-<td>GAM التعزيزية (<code>GA2M</code> / <code>EBM</code> +
+<td>نماذج GAM المعزَّزة (<code>GA2M</code> / <code>EBM</code> +
 <code>FAST</code>)</td>
 <td>3.1 (2012–2015)</td>
-<td>غير مدعوم بعد</td>
-<td>التعزيز الدوري للأشجار عبر السمات والانتقاء الشره للأزواج
-<code>FAST</code> غير منفَّذين بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt additive</code> (<code>--method ebm | ga2m</code>، <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/BoostedEBMCore.swift"><code>BoostedEBMCore.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/AdditiveDispatcher.swift"><code>AdditiveDispatcher.swift</code></a>)
+وREST وMCP (<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>، <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
 </tr>
 <tr>
-<td>GAM العصبية وذات الرتب العليا (<code>SALSA</code>, <code>NIT</code>,
-<code>NAM</code>, <code>GAMI-Net</code>, <code>NODE-GA2M</code>,
-<code>NBM</code>, <code>HONAM</code>, <code>SIAN</code>,
-<code>OptFeature</code>)</td>
+<td>نماذج GAM العصبية وعالية الرتبة (<code>SALSA</code>،
+<code>NIT</code>، <code>NAM</code>، <code>GAMI-Net</code>،
+<code>NODE-GA2M</code>، <code>NBM</code>، <code>HONAM</code>،
+<code>SIAN</code>، <code>OptFeature</code>)</td>
 <td>3.2 (2016–2024)</td>
-<td>غير مدعوم بعد</td>
-<td>نماذج GAM العصبية الجدولية (ExU/ReLU، وبنوك الأسس، والأشجار
-التفاضلية، وتفاعلات
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
-منخفضة الرتبة) غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt additive neural</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdditiveNeuralCommand1204.swift"><code>AdditiveNeuralCommand1204.swift</code></a>)
+وREST <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/AdditiveNeuralController1204.swift"><code>AdditiveNeuralController1204.swift</code></a>
+وMCP <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+Additive1204.swift"><code>MCPToolCatalog+Additive1204.swift</code></a>
+و<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/AdditiveMLXDispatcher.swift"><code>AdditiveMLXDispatcher.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/NeuralGAMModules.swift"><code>NeuralGAMModules.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/HigherOrderGAMMLX.swift"><code>HigherOrderGAMMLX.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
 </tr>
 <tr>
-<td>تقدير عدم اليقين وGAM التوزيعية (<code>Additive GP</code>,
-<code>OAK</code>, <code>SKIM-FA</code>, <code>gamboostLSS</code>,
-<code>NAM-LSS</code>, <code>LA-NAM</code>)</td>
+<td>تقدير عدم اليقين ونماذج GAM التوزيعية (<code>Additive GP</code>،
+<code>OAK</code>، <code>SKIM-FA</code>، <code>gamboostLSS</code>،
+<code>NAM-LSS</code>، <code>LA-NAM</code>)</td>
 <td>3.2 (2011–2024)</td>
-<td>غير مدعوم بعد</td>
-<td>نماذج GAM العصبية البايزية والعمليات الغاوسية الجمعية لتغاير التباين
-غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt additive</code>
+(<code>--method oak | additive_gp | skim_fa | gamboostlss | nam_lss | la_nam</code>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/DistributionalGAMCore.swift"><code>DistributionalGAMCore.swift</code></a>)
+وREST وMCP (<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>، <a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>).</td>
 </tr>
 <tr>
-<td>التحسين المباشر والتنقية المتعامدة (<code>ORSF</code>,
+<td>التحسين المباشر والتنقية المتعامدة (<code>ORSF</code>،
 <code>ANOVA-TPNN</code>)</td>
 <td>3.3 (2025)</td>
-<td>غير مدعوم بعد</td>
-<td>غابات جذوع القرار بلا تعزيز والأسس العصبية التنسورية مع تنقية هوكر
-غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt additive neural</code>
+(<code>--method orsf | anova_tpnn</code>) وREST
+<code>/v1/additive/neural</code> وMCP <code>additive_neural</code>
+و<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/PurifiedAndRegionalGAM.swift"><code>PurifiedAndRegionalGAM.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/NeuralGAMTypes.swift"><code>NeuralGAMTypes.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
 </tr>
 <tr>
 <td>النماذج التأسيسية الجدولية لـ GAM (<code>GAMformer</code> / ICL
 GAM)</td>
 <td>3.3 (2024–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>محوّل الانتباه المزدوج مع تقدير منحنيات الشكل المقسَّمة إلى فئات في
-تمريرة أمامية واحدة غير منفَّذ بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt additive neural</code>
+(<code>--method gamformer</code>) وREST <code>/v1/additive/neural</code>
+وMCP <code>additive_neural</code> و<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/GAMformerInContext.swift"><code>GAMformerInContext.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
 </tr>
 <tr>
-<td>النماذج الجمعية الشرطية والإقليمية (<code>RAM</code>,
-<code>CALM</code>, <code>Conditional GAM Trees</code>,
+<td>النماذج الجمعية الشرطية والإقليمية (<code>RAM</code>،
+<code>CALM</code>، <code>Conditional GAM Trees</code>،
 <code>FlagGAM</code>)</td>
 <td>3.3 (2023–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>المنحنيات الشرطية 1D ذات مفاتيح التبديل العتبية للتفاعلات غير منفَّذة
-بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt additive neural</code>
+(<code>--method ram | calm | cgt | flaggam</code>) وREST
+<code>/v1/additive/neural</code> وMCP <code>additive_neural</code>
+و<code>BasaltAdditiveMLX</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/PurifiedAndRegionalGAM.swift"><code>PurifiedAndRegionalGAM.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/issues/1204">#1204</a>).</td>
 </tr>
 </tbody>
 </table>
 <h3
 id="3-نظرية-fanova-والارتباطات-والتعقيد-الحسابي-والسببية-20232026">3.
-نظرية fANOVA، والارتباطات، والتعقيد الحسابي، والسببية (2023–2026)</h3>
+نظرية fANOVA والارتباطات والتعقيد الحسابي والسببية (2023–2026)</h3>
 <table>
 <thead>
 <tr>
 <th>الأسلوب / الآلية</th>
-<th>الفصل (السنة)</th>
+<th>القسم (السنة)</th>
 <th>الحالة في <code>basalt</code></th>
 <th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>fANOVA المعمَّم وفكّ تشابك الارتباطات (سوبول–هوفدينغ،
-<code>c-fANOVA</code>، ستون–هوكر، <code>Amari-ANOVA</code>,
+<td>fANOVA المعمَّمة وفك تشابك الارتباطات (Sobol–Hoeffding،
+<code>c-fANOVA</code>، Stone–Hooker، <code>Amari-ANOVA</code>،
 <code>DIP</code>)</td>
 <td>4.1 (2022–2025)</td>
-<td>غير مدعوم بعد</td>
-<td>الإسقاط التغايري <code>Amari-ANOVA</code> والتفكيك إلى
-<em>interaction surplus</em> / <em>cross-predictability</em> غير منفَّذين
-بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray fanova</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>)
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
 </tr>
 <tr>
-<td>تصحيح المتغيرات الكابتة ومجموعات راشومون (<code>pureGAM</code>,
-<code>PatternGAM</code>, Diverse Representative Rashomon Sets)</td>
+<td>تصحيح الكابحات ومجموعات راشومون (<code>pureGAM</code>،
+<code>PatternGAM</code>، Diverse Representative Rashomon Sets)</td>
 <td>4.2 (2022–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>التصحيح التوليدي للمتغيرات الكابتة وتقريب إهليلجيات راشومون لـ GAM
-غير منفَّذين بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray fanova</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>)
+ضمن <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) لتغطية تصحيح الكابحات وتعداد مجموعات راشومون (<a
+href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
 </tr>
 <tr>
-<td>القابلية للشرح الحسابية الصورية (<code>CSR</code> / <code>MSR</code>
-/ <code>MCR</code> / <code>CC</code> لـ GAM والتجميعات وNAM)</td>
+<td>القابلية للتفسير الحسابية الشكلية (<code>CSR</code> /
+<code>MSR</code> / <code>MCR</code> / <code>CC</code> لنماذج GAM
+والمجمَّعات وNAM)</td>
 <td>4.3 (2025–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>شهادات التفسيرات الكافية دنيا الأركان والتفسيرات التباينية غير منفَّذة
-بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray causal-explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>)
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
 </tr>
 <tr>
-<td>SHAP السببي و<code>do-Shapley</code> الدقيق (SCM، والمجموعات غير
-القابلة للاختزال للتدخلات)</td>
+<td>SHAP السببي و<code>do-Shapley</code> الدقيق (SCM، مجموعات التدخل غير
+القابلة للاختزال)</td>
 <td>4.4 (2020–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>تعداد المجموعات غير القابلة للاختزال في الرسوم السببية الهيكلية لـ
-<code>do-Shapley</code> غير منفَّذ بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray causal-explain</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>)
+ضمن <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) للرسوم السببية البنيوية و<code>do-Shapley</code>
+(<a
+href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
 </tr>
 </tbody>
 </table>
-<h3 id="4-المجالات-التطبيقية-ما-وراء-الجداول-20182026">4. المجالات
-التطبيقية ما وراء الجداول (2018–2026)</h3>
+<h3 id="4-المجالات-التطبيقية-خارج-الجداول-20182026">4. المجالات
+التطبيقية خارج الجداول (2018–2026)</h3>
 <table>
 <thead>
 <tr>
 <th>الأسلوب / الآلية</th>
-<th>الفصل (السنة)</th>
+<th>القسم (السنة)</th>
 <th>الحالة في <code>basalt</code></th>
 <th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>الرؤية: الشبكات المفاهيمية والنماذج الأولية وذاتية الإسناد
-(<code>ProtoPNet</code>, <code>CBM</code>, <code>PIP-Net</code>,
-<code>CRAFT</code>, <code>QPM</code>/<code>CHiQPM</code>,
+<td>الرؤية: شبكات المفاهيم والنماذج الأولية والإسناد الذاتي
+(<code>ProtoPNet</code>، <code>CBM</code>، <code>PIP-Net</code>،
+<code>CRAFT</code>، <code>QPM</code>/<code>CHiQPM</code>،
 <code>Sum-of-Parts</code> <code>SOP</code>)</td>
 <td>5.1 (2019–2025)</td>
-<td>غير مدعوم بعد</td>
-<td>المجموعات الجمعية الإقليمية فوق الرقع والرؤوس المفاهيمية/الأولية لـ
-ViT/CNN غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray vision-concepts</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayVisionConceptsCommand1201.swift"><code>XrayVisionConceptsCommand1201.swift</code></a>)
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/VisionConcept1201Tests.swift"><code>VisionConcept1201Tests.swift</code></a>
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1201">#1201</a>).</td>
 </tr>
 <tr>
-<td>المشفِّرات متعددة الوسائط: التفاعلات عبر الوسائط (<code>FIxLIP</code>
-2nd-order Banzhaf, <code>ProxySHAP</code> على
-<code>SigLIP-2</code>)</td>
+<td>المشفِّرات متعددة الوسائط: التفاعلات العابرة للوسائط
+(<code>FIxLIP</code> بانزاف من الرتبة الثانية، <code>ProxySHAP</code>
+على <code>SigLIP-2</code>)</td>
 <td>5.1 (2025–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>مشفِّرات SigLIP / SigLIP-2 الأصيلة تعمل (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>،
-<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2VisionEncoder.swift"><code>SigLIP2VisionEncoder.swift</code></a>،
-<a href="https://github.com/goodmai/basalt/issues/827">#827</a>)، لكن
-إسناد التفاعلات عبر الوسائط بين الرقع والرموز غير منفَّذ بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray vlm-attr</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+VLMAttr.swift"><code>XrayCommand+VLMAttr.swift</code></a>)
+ومشفِّرات SigLIP-2 (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>)
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/827">#827</a>، <a
+href="https://github.com/goodmai/basalt/issues/1193">#1193</a>).</td>
 </tr>
 <tr>
-<td>LLM وNLP: إسناد الرموز/التسلسلات، والتفسيرات التباينية، وأمانة CoT
-(<code>Inseq</code>, <code>TextGenSHAP</code>, <code>CELL</code>)</td>
+<td>LLM وNLP: إسناد الرموز/التسلسلات والتفسيرات التباينية وأمانة CoT
+(<code>Inseq</code>، <code>TextGenSHAP</code>، <code>CELL</code>)</td>
 <td>5.2 (2018–2026)</td>
-<td>جزئي</td>
-<td>يعمل الإسناد التبايني المباشر للّوغيتات (DLA) والترقيع السببي طبقةً
-بطبقة للبواقي: <code>basalt xray causal</code> (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>)،
-وMCP <code>causal_sweep</code> (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+CausalSweep.swift"><code>MCPToolCatalog+CausalSweep.swift</code></a>)،
-و<code>trace_tokens</code>، و<code>activation_contrast</code>؛ أما
-<code>TextGenSHAP</code> عبر تسلسلات كاملة والتدقيق الصوري لأمانة CoT
-فغير منفَّذين بعد.</td>
+<td>مدعوم</td>
+<td><code>basalt xray faithfulness</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+Faithfulness.swift"><code>XrayCommand+Faithfulness.swift</code></a>)
+و<code>basalt xray causal</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>)
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/TextGenSHAPFaithfulnessTests.swift"><code>TextGenSHAPFaithfulnessTests.swift</code></a>
+وأدوات MCP <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) <code>causal_sweep</code>
+و<code>trace_tokens</code> و<code>activation_contrast</code> (<a
+href="https://github.com/goodmai/basalt/issues/1192">#1192</a>).</td>
 </tr>
 <tr>
-<td>السلاسل الزمنية وتحليل البقاء (<code>SurvNAM</code>,
-<code>CoxNAM</code>, <code>NATM</code>, <code>GATSM</code>,
-<code>OrdShap</code>, <code>SurvFD</code>,
+<td>السلاسل الزمنية وتحليل البقاء (<code>SurvNAM</code>،
+<code>CoxNAM</code>، <code>NATM</code>، <code>GATSM</code>،
+<code>OrdShap</code>، <code>SurvFD</code>،
 <code>SurvSHAP-IQ</code>)</td>
 <td>5.3 (2021–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>التفكيكان الموضعي-القيمي (<code>OrdShap-VI</code>/<code>PI</code>)
-والزمني-الوظيفي غير منفَّذين بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray survival</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XraySurvivalCommand1202.swift"><code>XraySurvivalCommand1202.swift</code></a>)
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SurvivalAdditive1202Tests.swift"><code>SurvivalAdditive1202Tests.swift</code></a>
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1202">#1202</a>).</td>
 </tr>
 <tr>
-<td>الشبكات البيانية والعلوم الطبيعية (<code>GNAN</code>,
+<td>شبكات الرسوم البيانية والعلوم الطبيعية (<code>GNAN</code>،
 <code>GraphSHAP-IQ</code>)</td>
 <td>5.4 (2024–2025)</td>
-<td>غير مدعوم بعد</td>
-<td>الشبكات الجمعية البيانية والعدّ الدقيق لتفاعلات موبيوس في الحقول
-الاستقبالية لـ GNN غير منفَّذين بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray explain-graph</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayGraphCommand1200.swift"><code>XrayGraphCommand1200.swift</code></a>)
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1200">#1200</a>).</td>
 </tr>
 </tbody>
 </table>
 <h3
-id="5-أفق-20262027-القابلية-للتفسير-التوليدية-ومواءمة-الذكاء-الاصطناعي-rlhf--dpo--grpo">5.
-أفق 2026–2027: القابلية للتفسير التوليدية ومواءمة الذكاء الاصطناعي (RLHF
+id="5-أفق-20262027-القابلية-للتفسير-التوليدية-ومحاذاة-الذكاء-الاصطناعي-rlhf--dpo--grpo">5.
+أفق 2026–2027: القابلية للتفسير التوليدية ومحاذاة الذكاء الاصطناعي (RLHF
 / DPO / GRPO)</h3>
 <table>
 <thead>
 <tr>
 <th>الأسلوب / الآلية</th>
-<th>الفصل (السنة)</th>
+<th>القسم (السنة)</th>
 <th>الحالة في <code>basalt</code></th>
 <th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>النماذج الطاقية الجمعية والدوائر الاحتمالية (<code>KL</code> mode
-decomposition, <code>PC</code>, <code>CPC</code>)</td>
+<td>النماذج الطاقية الجمعية والدوائر الاحتمالية (تفكيك أنماط
+<code>KL</code>، <code>PC</code>، <code>CPC</code>)</td>
 <td>6.2 (2025–2027)</td>
-<td>غير مدعوم بعد</td>
-<td>الدوائر الاحتمالية القابلة للمعالجة (السببية) وتفكيك KL الجمعي
-للكثافات غير منفَّذة بعد (<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>).</td>
+<td>مدعوم</td>
+<td><code>basalt models circuit</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsCircuitCommand.swift"><code>ModelsCircuitCommand.swift</code></a>)
+وREST <code>/v1/explain/*</code> وMCP <code>xray</code>
+(<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1181">#1181</a>).</td>
 </tr>
 <tr>
-<td>الطبقات المفاهيمية التوليدية والمتحكّمات (<code>CB-LLM</code>,
-<code>CB-AE</code>, <code>Concept Controller</code>)</td>
+<td>الطبقات المفاهيمية التوليدية والمتحكّمات (<code>CB-LLM</code>،
+<code>CB-AE</code>، <code>Concept Controller</code>)</td>
 <td>6.2 (2025–2026)</td>
-<td>غير مدعوم بعد</td>
-<td>التوجيه الخطي/الجيوديسي للتنشيطات مدعوم (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>،
-MCP <code>steer_search</code>)، لكن أعناق الزجاجة المفاهيمية ومتحكّمات
-<code>CB-AE</code>/<code>CB-LLM</code> غير منفَّذة بعد.</td>
+<td>مدعوم</td>
+<td><code>basalt xray concept-ctrl</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+ConceptCtrl.swift"><code>XrayCommand+ConceptCtrl.swift</code></a>)
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1195">#1195</a>).</td>
 </tr>
 <tr>
 <td><strong>SARM</strong> — Sparse Autoencoder Reward Models (SAE + رأس
 مكافأة جمعي)</td>
 <td>6.2 (AAAI 2026)</td>
-<td>غير مدعوم بعد</td>
-<td>الاستخلاص الخفي الأساسي (<code>ForwardHiddenExtractor</code>)
-و<code>ScalarProjectionHead</code> (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>)
+<td>مدعوم</td>
+<td><code>basalt xray reward-sarm</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+SARM.swift"><code>XrayCommand+SARM.swift</code></a>)
 و<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/PPOTrainer.swift"><code>PPOTrainer.swift</code></a>
-تعمل بالفعل؛ ويجري العمل على دمج Top-K/JumpReLU SAE والرأس أحادي الدلالة
-<code>SARM</code> للموجات القادمة (<code>#1175</code>).</td>
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SARMRewardModelTests.swift"><code>SARMRewardModelTests.swift</code></a>
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>
+وREST وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1178">#1178</a>).</td>
 </tr>
 <tr>
 <td><strong>SHAP-RM</strong> — تقييم نماذج المكافأة الحوارية بأسلوب
 SHAP</td>
 <td>6.2 (2026)</td>
-<td>غير مدعوم بعد</td>
-<td>بنية X-ray CLI/REST (<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>،
-<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>)
-و<code>RewardHeadTrainer</code> تعمل بالفعل؛ ويجري العمل على مقدِّر شابلي
-التحالفي و<code>Faith-SHAP</code> من الرتبة الثانية عبر الأدوار/المقاطع
-لنماذج المكافأة للموجات القادمة (<code>#1175</code>).</td>
+<td>مدعوم</td>
+<td><code>basalt xray reward-shap</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+RewardSHAP.swift"><code>XrayCommand+RewardSHAP.swift</code></a>)
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SHAPRMExplainerTests.swift"><code>SHAPRMExplainerTests.swift</code></a>
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>
+وMCP <code>xray</code> (<code>glassbox</code>) (<a
+href="https://github.com/goodmai/basalt/issues/1179">#1179</a>).</td>
 </tr>
 <tr>
 <td><strong>Auto-Rubric / Rubrics-as-Rewards</strong> — معايير جمعية
 موزونة قابلة للتحقق في RLHF/GRPO</td>
 <td>6.2 (2025–2026)</td>
-<td>جزئي</td>
-<td>تعمل في <code>basalt</code> بالفعل المكافآت متعددة القنوات <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRRewardChannel</code></a>
-مع تقييس <code>GDPO</code> المنفصل والمدقِّقات المدمجة <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>؛
-ويجري العمل على القواعد التقييمية التصريحية بصيغة JSON ذات المعايير
-الموزونة وإعادة المعايرة التكيفية <code>Auto-Rubric</code> ضد انجراف
-التفضيلات للموجات القادمة (<code>#1175</code>).</td>
+<td>مدعوم</td>
+<td>معايير <code>Auto-Rubric</code> الموزونة وإعادة المعايرة ضد الانجراف
+في <a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/RubricAndAutoRubricTests.swift"><code>RubricAndAutoRubricTests.swift</code></a>
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRAdvantage.swift</code></a>
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1177">#1177</a>، <a
+href="https://github.com/goodmai/basalt/pull/1206">#1206</a>).</td>
 </tr>
 </tbody>
 </table>
-<p><strong>المجموع: 28 سطرًا — مدعوم 0، جزئي 2، غير مدعوم بعد
-26.</strong></p>
+<h3
+id="6-قابلية-الملاحظة-glass-box-وبيئة-التشغيل-التكيفية-وتطابق-النماذج-في-الموجات-1217-وv0180-bsl-101402">6.
+قابلية الملاحظة Glass-Box وبيئة التشغيل التكيفية وتطابق النماذج في
+الموجات 12–17 و<code>v0.18.0</code> (<code>BSL-101..402</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>الأسلوب / الآلية</th>
+<th>القسم (السنة)</th>
+<th>الحالة في <code>basalt</code></th>
+<th>الموضع في <code>basalt</code> (الرموز، الملفات، issue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الاستبطان التصريحي للطوبولوجيا وبيئة التشغيل التكيفية
+و<code>.bslt</code> RFC-001 (<code>BSL-101..402</code>)</td>
+<td>2026–2027</td>
+<td>مدعوم</td>
+<td><code>BSL-101</code> (<code>TensorTopologyScanner</code>،
+<code>ArchitectureIntrospector</code>، IR الغريب <code>BSL-401</code>)،
+<code>BSL-103</code> (<code>UMACapacityPlanner</code>،
+<code>MemoryGovernor</code>)، <code>BSL-201</code>
+(<code>DynamicGraphAssembler</code>)، <code>BSL-202</code>
+(<code>AdaptiveKVScheduler</code>)،
+<code>BSL-301</code>/<code>BSL-302</code> (<code>basalt explain</code>،
+<code>basalt lock</code>، <code>ExecutionPlanManifest</code>،
+<code>BasaltLockfile</code>)، و<code>BSL-303</code> (<code>.bslt</code>
+<a
+href="https://github.com/goodmai/basalt/blob/main/docs/rfc/RFC-001.md">RFC-001</a>
+في <code>BSLTFormat</code>/<code>BSLTContainerIO</code>، <a
+href="https://github.com/goodmai/basalt/issues/1217">#1217</a>، <a
+href="https://github.com/goodmai/basalt/pull/1235">#1235</a>، <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>باريتو التكميم التجريبي وحارس Zero-Swap Watchdog (Quantization
+Pareto، <code>#1214</code>)</td>
+<td>2026</td>
+<td>مدعوم</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationParetoCore.swift"><code>QuantizationParetoCore.swift</code></a>
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationPolicyCore.swift"><code>QuantizationPolicyCore.swift</code></a>
+و<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/OutlierCalibrationPass.swift"><code>OutlierCalibrationPass.swift</code></a>
+و<a
+href="https://github.com/goodmai/basalt/blob/main/scripts/quant_pareto_runner.swift"><code>quant_pareto_runner.swift</code></a>
+(<a href="https://github.com/goodmai/basalt/issues/1214">#1214</a>، <a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
+</tr>
+<tr>
+<td>تغطية <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) لعائلات الموجات 12–17 (<code>Qwen4</code>،
+<code>Gemma 4</code>، <code>Inkling 2</code>، <code>GigaChat4</code>،
+<code>Granite Docling V2</code>، <code>Unlimited-SVG</code>)</td>
+<td>2026</td>
+<td>مدعوم</td>
+<td>المسح السببي وخطافات المسبار وفحص الطوبولوجيا عبر <code>Qwen4</code>
+(MACaQ/MTP/PLE، <code>#1205</code>، <code>#1232</code>)
+و<code>Gemma 4</code> و<code>Inkling 2</code> P1–P3 (<code>#650</code>)
+و<code>GigaChat4</code> (<code>#894</code>)
+و<code>Granite Docling V2</code> (<code>granite_docling_v2</code>)
+و<code>DeepSeek-VL2</code> + <code>Unlimited-SVG</code>
+(<code>SVGStreamSanityHarness</code>، <code>#1235</code>،
+<code>#1239</code>).</td>
+</tr>
+<tr>
+<td><code>Qwen4-35B-A3B</code> PromptCache + مسبار
+<code>ForwardProbe</code> في <code>Model X-Ray (Glass-Box)</code> وأسطول
+الأوزان الحقيقية <code>v0.18.0</code> (<code>Ideogram-4.6-dev</code>،
+<code>LTX-2.5</code>، <code>Mirage</code>،
+<code>Kandinsky-ImageSR-2.0</code>، <code>Magenta-RT3</code>،
+<code>SAM3</code>، <code>SAM3DBody</code>، <code>UniversalBrain</code>،
+<code>Theta-3B</code>، <code>PHOTON</code>)</td>
+<td>2026</td>
+<td>مدعوم</td>
+<td>إعادة استخدام PromptCache ومسبار <code>ForwardProbe</code> في
+<code>Model X-Ray (Glass-Box)</code> (<code>xray</code> /
+<code>glassbox</code>) لـ <code>Qwen4-35B-A3B</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/issues/1284">#1284</a>، <a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>)، بالإضافة
+إلى تطابق الطوبولوجيا والمسبار بالأوزان الحقيقية لـ
+<code>Ideogram-4.6-dev</code> و<code>LTX-2.5</code> و<code>Mirage</code>
+و<code>Kandinsky-ImageSR-2.0</code> و<code>Magenta-RT3</code>
+و<code>SAM3</code> و<code>SAM3DBody</code> و<code>UniversalBrain</code>
+و<code>Theta-3B</code> و<code>PHOTON</code> (<a
+href="https://github.com/goodmai/basalt/issues/1254">#1254</a>–<a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>).</td>
+</tr>
+<tr>
+<td>نواة Metal المدمجة للقلب <code>MACaQ</code> وإتقان
+<code>TS Solver v3 95%</code> القابل للتحقق (<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>مدعوم</td>
+<td>نواة Metal المدمجة للقلب <code>MACaQ</code> والقبول الثابت للمقياس
+وفك تعادل E2M1 وبديل W4A4/W4A8 (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>،
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/pull/1281">#1281</a>، <a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>)
+و<strong>TS Solver v3 95%</strong> (إتقان 95.00% عبر 7 فئات
+<code>ckpt-95</code>، <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>،
+<a href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>، <a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>المجموع (محدَّث عبر الموجات 11–21 و<code>v0.18.0</code>،
+2026-12-11): 33 سطرًا — مدعوم 33، جزئي 0، غير مدعوم بعد 0 (28/28 في
+<code>#1175</code>).</strong></p>
 <h2 id="المراجع"><strong>المراجع</strong></h2>
 <p>يضمّ الفهرس الببليوغرافي <strong>74 مصدرًا أوليًا</strong> (أوراقًا
 علمية، ومراجعات منهجية، ودراسات مونوغرافية، ومسودات أولية للفترة

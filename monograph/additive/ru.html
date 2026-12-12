@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
 <header id="title-block-header">
 <h1 class="title">Аналитический обзор: интерпретируемость машинного
 обучения через взаимодействия признаков и аддитивные модели
@@ -86,10 +86,12 @@ href="https://github.com/goodmai/basalt/blob/main/docs/ru.html">Монограф
 1</a> и <a
 href="https://github.com/goodmai/basalt/blob/main/docs/finetune/ru.html">Монографией
 2</a>) · Задачник: issue <a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a> ·
-Переводы: <a href="en.html">English</a> · <a href="fr.html">Français</a>
-· <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a
-href="ar.html">العربية</a></p>
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a> · Языки:
+<strong>Русский</strong> · <a href="en.html">English</a> · <a
+href="fr.html">Français</a> · <a href="es.html">Español</a> · <a
+href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a
+href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a
+href="sw.html">Kiswahili</a></p>
 <p>За период 2006–2027 годов интерпретируемое машинное обучение прошло
 путь от разрозненных эвристик к единой математической теории,
 соединившей две ранее обособленные традиции:
@@ -1242,8 +1244,9 @@ href="https://github.com/goodmai/basalt/issues/1180">#1180</a>).</td>
 <td>поддержано</td>
 <td><code>basalt xray amortized</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>)
-с суррогатами <code>TN-SHAP</code> и направленной декомпозицией
-<code>Metagame</code> (<a
+в <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) с суррогатами <code>TN-SHAP</code> и
+направленной декомпозицией <code>Metagame</code> (<a
 href="https://github.com/goodmai/basalt/issues/1197">#1197</a>).</td>
 </tr>
 </tbody>
@@ -1401,7 +1404,9 @@ href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
 <td>поддержано</td>
 <td><code>basalt xray fanova</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>)
-с коррекцией подавителей и перечислением множеств Расёмона (<a
+в <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) с коррекцией подавителей и перечислением
+множеств Расёмона (<a
 href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
 </tr>
 <tr>
@@ -1422,7 +1427,9 @@ href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
 <td>поддержано</td>
 <td><code>basalt xray causal-explain</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>)
-для структурных каузальных графов и <code>do-Shapley</code> (<a
+в <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) для структурных каузальных графов и
+<code>do-Shapley</code> (<a
 href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
 </tr>
 </tbody>
@@ -1478,9 +1485,10 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+
 <code>basalt xray causal</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>),
 <a
-href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/TextGenSHAPFaithfulnessTests.swift"><code>TextGenSHAPFaithfulnessTests.swift</code></a>,
-MCP <code>causal_sweep</code>, <code>trace_tokens</code> и
-<code>activation_contrast</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/TextGenSHAPFaithfulnessTests.swift"><code>TextGenSHAPFaithfulnessTests.swift</code></a>
+и MCP-инструменты <code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code> (<code>glassbox</code>) <code>causal_sweep</code>,
+<code>trace_tokens</code> и <code>activation_contrast</code> (<a
 href="https://github.com/goodmai/basalt/issues/1192">#1192</a>).</td>
 </tr>
 <tr>
@@ -1593,9 +1601,9 @@ href="https://github.com/goodmai/basalt/pull/1206">#1206</a>).</td>
 </tbody>
 </table>
 <h3
-id="6-наблюдаемость-glass-box-адаптивный-рантайм-и-паритет-моделей-волн-1217-bsl-101402">6.
+id="6-наблюдаемость-glass-box-адаптивный-рантайм-и-паритет-моделей-волн-1217-и-v0180-bsl-101402">6.
 Наблюдаемость Glass-Box, адаптивный рантайм и паритет моделей волн 12–17
-(<code>BSL-101..402</code>)</h3>
+и <code>v0.18.0</code> (<code>BSL-101..402</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -1659,10 +1667,55 @@ href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
 (<code>SVGStreamSanityHarness</code>, <code>#1235</code>,
 <code>#1239</code>).</td>
 </tr>
+<tr>
+<td><code>Qwen4-35B-A3B</code> PromptCache + <code>ForwardProbe</code>
+<code>Model X-Ray (Glass-Box)</code> и флот <code>v0.18.0</code> на
+реальных весах (<code>Ideogram-4.6-dev</code>, <code>LTX-2.5</code>,
+<code>Mirage</code>, <code>Kandinsky-ImageSR-2.0</code>,
+<code>Magenta-RT3</code>, <code>SAM3</code>, <code>SAM3DBody</code>,
+<code>UniversalBrain</code>, <code>Theta-3B</code>,
+<code>PHOTON</code>)</td>
+<td>2026</td>
+<td>поддержано</td>
+<td>Повторное использование PromptCache и <code>ForwardProbe</code>
+<code>Model X-Ray (Glass-Box)</code> (<code>xray</code> /
+<code>glassbox</code>) для <code>Qwen4-35B-A3B</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1284">#1284</a>, <a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>), а также
+паритет топологии и зондов на реальных весах для
+<code>Ideogram-4.6-dev</code>, <code>LTX-2.5</code>,
+<code>Mirage</code>, <code>Kandinsky-ImageSR-2.0</code>,
+<code>Magenta-RT3</code>, <code>SAM3</code>, <code>SAM3DBody</code>,
+<code>UniversalBrain</code>, <code>Theta-3B</code> и <code>PHOTON</code>
+(<a href="https://github.com/goodmai/basalt/issues/1254">#1254</a>–<a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>).</td>
+</tr>
+<tr>
+<td>Слитное Metal-ядро флипов <code>MACaQ</code> и верифицируемое
+мастерство <code>TS Solver v3 95%</code> (<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>поддержано</td>
+<td>Слитное Metal-ядро флипов <code>MACaQ</code>, масштабно-инвариантное
+принятие, разрешение ничьих E2M1 и fallback W4A4/W4A8 (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1281">#1281</a>, <a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>) и
+<strong>TS Solver v3 95%</strong> (95.00% мастерство на 7 бакетах
+<code>ckpt-95</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>, <a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>).</td>
+</tr>
 </tbody>
 </table>
-<p><strong>Итого (обновлено по волнам 11–21, 2026-12-09): 31 строка —
-поддержано 31, частично 0, пока нет 0 (28/28 в
+<p><strong>Итого (обновлено по волнам 11–21 и <code>v0.18.0</code>,
+2026-12-11): 33 строки — поддержано 33, частично 0, пока нет 0 (28/28 в
 <code>#1175</code>).</strong></p>
 <h2 id="библиография"><strong>Библиография</strong></h2>
 <p>В библиографический указатель включены <strong>74

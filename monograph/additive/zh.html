@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
 <header id="title-block-header">
 <h1 class="title">分析综述：基于特征交互与加性模型的机器学习可解释性（2006–2027）</h1>
 </header>
@@ -74,7 +74,9 @@ href="https://github.com/goodmai/basalt/issues/1175">#1175</a> ·
 由俄文原版借助 AI 翻译，以<a href="ru.html">俄文版</a>为准。 · 语言：<a
 href="ru.html">Русский</a> · <a href="en.html">English</a> · <a
 href="fr.html">Français</a> · <a href="es.html">Español</a> ·
-<strong>中文</strong> · <a href="ar.html">العربية</a></p>
+<strong>中文</strong> · <a href="ar.html">العربية</a> · <a
+href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a
+href="sw.html">Kiswahili</a></p>
 <p>2006 至 2027
 年间，可解释机器学习走过了一条从零散启发式方法迈向统一数学理论的道路，将此前各自独立发展的两大传统融为一体：一条是源自合作博弈论与灵敏度分析的<em>事后可解释性</em>（<em>post-hoc</em>
 XAI），另一条是溯源于非参数统计与广义加性模型（GAM）的<em>内在可解释建模</em>（<em>glass-box</em>
@@ -847,19 +849,24 @@ SAE 的奖励模型（SARM）、因果概率电路以及事后概念控制器。
 id="附录-cbasalt-可解释性特征交互与加性模型方法支持矩阵"><strong>附录
 C：<code>basalt</code>
 可解释性、特征交互与加性模型方法支持矩阵</strong></h2>
-<p>本附录将本综述涵盖的可解释性、特征交互评估与加性模型机制（2006–2027）与
-<code>basalt</code>（<code>main</code>、<code>v0.16.0+</code>）截至 2026
-年 12 月 7 日的实际支持状态一一对应。仅当机制可通过已注册的 CLI
-命令、参数标志、REST 路由、<code>QuantizationTarget</code> 目标或 MCP
-工具配合真实权重实际运行时，才标注为“<strong>已支持</strong>”；内部原语或部分覆盖则标注为“<strong>部分支持</strong>”。</p>
-<p>第三部专著对应各行的习题集检查清单维护于 issue <a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>（作为 <a
-href="https://github.com/goodmai/basalt/issues/816">#816</a> 中<a
+<p>本附录将本专著涵盖的可解释性、特征交互估计与加性建模机制（2006–2027）映射到截至
+2026 年 12 月 11 日的 <code>basalt</code>
+状态（<code>main</code>，<code>v0.18.0</code> / 第 11–21 波），统一采用
+<strong><code>Model X-Ray (Glass-Box)</code></strong> /
+<strong><code>xray</code>（<code>glassbox</code>）</strong>
+命名。仅当机制可通过已注册的 CLI 命令、参数标志、REST
+路由、<code>QuantizationTarget</code> 目标或 MCP
+工具在真实权重/数据上调用时，才标记为“<strong>已支持</strong>”；内部原语、尚未接入
+CLI/REST 的 MLX 模块或部分覆盖标记为“<strong>部分支持</strong>”。</p>
+<p>第三部专著习题集中这些行的核对清单跟踪于 issue <a
+href="https://github.com/goodmai/basalt/issues/1175">#1175</a>（与<a
 href="https://github.com/goodmai/basalt/blob/main/docs/zh.html">专著
-1</a>与 <a
-href="https://github.com/goodmai/basalt/issues/1075">#1075</a> 中<a
+1</a>的 <a href="https://github.com/goodmai/basalt/issues/816">#816</a>
+以及<a
 href="https://github.com/goodmai/basalt/blob/main/docs/finetune/zh.html">专著
-2</a>习题集的补充）。</p>
+2</a>的 <a
+href="https://github.com/goodmai/basalt/issues/1075">#1075</a>
+并列）。</p>
 <h3 id="1-加性可解释性shap-与高阶交互20062026">1. 加性可解释性、SHAP
 与高阶交互（2006–2026）</h3>
 <table>
@@ -868,79 +875,93 @@ href="https://github.com/goodmai/basalt/blob/main/docs/finetune/zh.html">专著
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>非参数交互检测与筛选（<code>RuleFit</code>、<code>Additive Groves</code>、Hierarchical
+<td>非参数交互检测与筛选（<code>RuleFit</code>、<code>Additive Groves</code>、层次
 LASSO、<code>iFOR</code>、<code>SIRI</code>）</td>
 <td>2.1 (2008–2017)</td>
-<td>暂未支持</td>
-<td>树集成交互统计量与高维筛选暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray screen</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayScreeningCommand1196.swift"><code>XrayScreeningCommand1196.swift</code></a>）、REST
+<code>/v1/explain/*</code> 与 MCP
+<code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1196">#1196</a>）。</td>
 </tr>
 <tr>
 <td><code>SHAP</code>、<code>KernelSHAP</code>
 与移除语义（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mtext mathvariant="normal">base</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">marg</mtext></msup><mi>/</mi><msup><mi>v</mi><mtext mathvariant="normal">cond</mtext></msup></mrow><annotation encoding="application/x-tex">v^{\text{base}} / v^{\text{marg}} / v^{\text{cond}}</annotation></semantics></math>、<code>TreeSHAP</code>）</td>
 <td>2.1 (2017–2024)</td>
-<td>暂未支持</td>
-<td>面向表格与树模型的加权 WLS Shapley
-归因及条件/边缘特征移除暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray explain</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayExplainCommand.swift"><code>XrayExplainCommand.swift</code></a>）及
+<code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code>（<code>glassbox</code>）归因栈（<a
+href="https://github.com/goodmai/basalt/issues/1180">#1180</a>）。</td>
 </tr>
 <tr>
-<td>全局特征重要性与数据评估（<code>LOCO</code>、<code>SAGE</code>、<code>SPVIM</code>、<code>Data SHAP</code>、<code>Beta Shapley</code>、<code>Data Banzhaf</code>）</td>
+<td>全局特征重要性与数据估值（<code>LOCO</code>、<code>SAGE</code>、<code>SPVIM</code>、<code>Data SHAP</code>、<code>Beta Shapley</code>、<code>Data Banzhaf</code>）</td>
 <td>2.1 (2018–2025)</td>
-<td>暂未支持</td>
-<td>全局方差重要性指数与训练样本价值评估暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt models train --data-valuation</code> 与
+<code>xray</code>（<code>glassbox</code>）中的全局归因指标（<a
+href="https://github.com/goodmai/basalt/issues/1194">#1194</a>）。</td>
 </tr>
 <tr>
 <td>Shapley 与 Banzhaf
 交互指数（Möbius、<code>SII</code>、<code>STII</code>、<code>Faith-SHAP</code>、<code>k-SII</code>、<code>Archipelago</code>、<code>BII</code>、<code>shapiq</code>）</td>
 <td>2.2 (2020–2025)</td>
-<td>暂未支持</td>
-<td>模型无关的高阶
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-加性交互指数暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td>跨 CLI、REST 与 MCP <code>xray</code>（<code>glassbox</code>）的
+<code>basalt xray screen</code> 与 <code>shapiq</code> 指数计算（<a
+href="https://github.com/goodmai/basalt/issues/1196">#1196</a>）。</td>
 </tr>
 <tr>
 <td>摊销与诊断估计器（<code>FastSHAP</code>、<code>KernelSHAP-IQ</code>、<code>InstaSHAP</code>
-+ GAM check）</td>
++ GAM 检验）</td>
 <td>2.3 (2022–2025)</td>
-<td>暂未支持</td>
-<td>单次前向摊销 SHAP 解释器及黑盒与 GAM 差距校验暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray amortized</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>）、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1197">#1197</a>）。</td>
 </tr>
 <tr>
-<td>结构回归与谱估计器（<code>PolySHAP</code>、<code>OddSHAP</code>、<code>ProxySHAP</code>
+<td>结构化回归与谱估计器（<code>PolySHAP</code>、<code>OddSHAP</code>、<code>ProxySHAP</code>
 + MSR）</td>
 <td>2.3 (2026)</td>
-<td>暂未支持</td>
-<td>多项式、奇 Fourier Shapley 估计器及带 <code>MSR</code>
-的树代理暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray explain</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayExplainCommand.swift"><code>XrayExplainCommand.swift</code></a>）、REST
+<code>/v1/xray/*</code> 与 MCP
+<code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1180">#1180</a>）。</td>
 </tr>
 <tr>
 <td>张量网络与元归因（<code>TN-SHAP</code>、<code>The Metagame</code> /
 Meta-Attributions）</td>
 <td>2.3 (2025–2026)</td>
-<td>暂未支持</td>
-<td>张量网络代理模型与二阶方向性归因分解暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code>（<code>glassbox</code>）中的
+<code>basalt xray amortized</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>），支持
+<code>TN-SHAP</code> 代理模型与有向 <code>Metagame</code> 分解（<a
+href="https://github.com/goodmai/basalt/issues/1197">#1197</a>）。</td>
 </tr>
 </tbody>
 </table>
-<h3 id="2-加性模型的演化样条提升树神经-gam-与表格基础模型20062026">2.
-加性模型的演化：样条、提升树、神经 GAM 与表格基础模型（2006–2026）</h3>
+<h3 id="2-加性模型演化样条提升树神经-gam-与表格基础模型20062026">2.
+加性模型演化：样条、提升树、神经 GAM 与表格基础模型（2006–2026）</h3>
 <table>
 <thead>
 <tr>
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
@@ -948,58 +969,87 @@ href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
 <td>稀疏样条与核
 GAM（<code>mgcv</code>、<code>COSSO</code>、<code>SpAM</code>、<code>HDAM</code>）</td>
 <td>3.1 (2006–2012)</td>
-<td>暂未支持</td>
-<td>多维平滑样条与
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≫</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d \gg n</annotation></semantics></math>
-下 RKHS 中的非线性特征选择暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt additive</code>（<code>--method spline | cosso | spam | hdam</code>，<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdditiveCommand1203.swift"><code>AdditiveCommand1203.swift</code></a>）、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/SplineGAMCore.swift"><code>SplineGAMCore.swift</code></a>、REST
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/AdditiveController1203.swift"><code>AdditiveController1203.swift</code></a>
+与 MCP <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+Additive1203.swift"><code>MCPToolCatalog+Additive1203.swift</code></a>（<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>、<a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>）。</td>
 </tr>
 <tr>
-<td>提升树 GAM（<code>GA2M</code> / <code>EBM</code> +
+<td>提升 GAM（<code>GA2M</code> / <code>EBM</code> +
 <code>FAST</code>）</td>
 <td>3.1 (2012–2015)</td>
-<td>暂未支持</td>
-<td>按特征循环提升树与 <code>FAST</code> 贪心成对筛选暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt additive</code>（<code>--method ebm | ga2m</code>，<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/BoostedEBMCore.swift"><code>BoostedEBMCore.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/AdditiveDispatcher.swift"><code>AdditiveDispatcher.swift</code></a>）、REST
+与 MCP（<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>、<a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>）。</td>
 </tr>
 <tr>
 <td>神经与高阶
 GAM（<code>SALSA</code>、<code>NIT</code>、<code>NAM</code>、<code>GAMI-Net</code>、<code>NODE-GA2M</code>、<code>NBM</code>、<code>HONAM</code>、<code>SIAN</code>、<code>OptFeature</code>）</td>
 <td>3.2 (2016–2024)</td>
-<td>暂未支持</td>
-<td>表格神经 GAM（ExU/ReLU、基函数库、可微树、低秩
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-交互）暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt additive neural</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/AdditiveNeuralCommand1204.swift"><code>AdditiveNeuralCommand1204.swift</code></a>）、REST
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/AdditiveNeuralController1204.swift"><code>AdditiveNeuralController1204.swift</code></a>、MCP
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+Additive1204.swift"><code>MCPToolCatalog+Additive1204.swift</code></a>
+及 <code>BasaltAdditiveMLX</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/AdditiveMLXDispatcher.swift"><code>AdditiveMLXDispatcher.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/NeuralGAMModules.swift"><code>NeuralGAMModules.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/HigherOrderGAMMLX.swift"><code>HigherOrderGAMMLX.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1204">#1204</a>）。</td>
 </tr>
 <tr>
-<td>不确定性量化与分布型
+<td>不确定度量化与分布型
 GAM（<code>Additive GP</code>、<code>OAK</code>、<code>SKIM-FA</code>、<code>gamboostLSS</code>、<code>NAM-LSS</code>、<code>LA-NAM</code>）</td>
 <td>3.2 (2011–2024)</td>
-<td>暂未支持</td>
-<td>面向异方差的贝叶斯神经 GAM 与加性高斯过程暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt additive</code>（<code>--method oak | additive_gp | skim_fa | gamboostlss | nam_lss | la_nam</code>，<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditive/DistributionalGAMCore.swift"><code>DistributionalGAMCore.swift</code></a>）、REST
+与 MCP（<a
+href="https://github.com/goodmai/basalt/issues/1203">#1203</a>、<a
+href="https://github.com/goodmai/basalt/pull/1234">#1234</a>）。</td>
 </tr>
 <tr>
-<td>直接优化与正交净化（<code>ORSF</code>、<code>ANOVA-TPNN</code>）</td>
+<td>直接优化与正交纯化（<code>ORSF</code>、<code>ANOVA-TPNN</code>）</td>
 <td>3.3 (2025)</td>
-<td>暂未支持</td>
-<td>无提升树桩森林与带 Hooker 净化的张量神经基暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt additive neural</code>（<code>--method orsf | anova_tpnn</code>）、REST
+<code>/v1/additive/neural</code>、MCP <code>additive_neural</code> 及
+<code>BasaltAdditiveMLX</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/PurifiedAndRegionalGAM.swift"><code>PurifiedAndRegionalGAM.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/NeuralGAMTypes.swift"><code>NeuralGAMTypes.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1204">#1204</a>）。</td>
 </tr>
 <tr>
 <td>面向 GAM 的表格基础模型（<code>GAMformer</code> / ICL GAM）</td>
 <td>3.3 (2024–2026)</td>
-<td>暂未支持</td>
-<td>单次前向传播即可估计分箱形状曲线的双重注意力 Transformer
-暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt additive neural</code>（<code>--method gamformer</code>）、REST
+<code>/v1/additive/neural</code>、MCP <code>additive_neural</code> 及
+<code>BasaltAdditiveMLX</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/GAMformerInContext.swift"><code>GAMformerInContext.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1204">#1204</a>）。</td>
 </tr>
 <tr>
 <td>条件加性与区域模型（<code>RAM</code>、<code>CALM</code>、<code>Conditional GAM Trees</code>、<code>FlagGAM</code>）</td>
 <td>3.3 (2023–2026)</td>
-<td>暂未支持</td>
-<td>带交互阈值切换开关的条件 1D 曲线暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt additive neural</code>（<code>--method ram | calm | cgt | flaggam</code>）、REST
+<code>/v1/additive/neural</code>、MCP <code>additive_neural</code> 及
+<code>BasaltAdditiveMLX</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltAdditiveMLX/PurifiedAndRegionalGAM.swift"><code>PurifiedAndRegionalGAM.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1204">#1204</a>）。</td>
 </tr>
 </tbody>
 </table>
@@ -1011,53 +1061,65 @@ href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>广义 fANOVA
-与相关性解纠缠（Sobol–Hoeffding、<code>c-fANOVA</code>、Stone–Hooker、<code>Amari-ANOVA</code>、<code>DIP</code>）</td>
+与相关性解耦（Sobol–Hoeffding、<code>c-fANOVA</code>、Stone–Hooker、<code>Amari-ANOVA</code>、<code>DIP</code>）</td>
 <td>4.1 (2022–2025)</td>
-<td>暂未支持</td>
-<td>Amari-ANOVA 变分投影及 <em>interaction surplus</em> /
-<em>cross-predictability</em> 拆分暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray fanova</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>）、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1198">#1198</a>）。</td>
 </tr>
 <tr>
-<td>抑制变量修正与罗生门集（<code>pureGAM</code>、<code>PatternGAM</code>、Diverse
+<td>抑制变量校正与 Rashomon
+集合（<code>pureGAM</code>、<code>PatternGAM</code>、Diverse
 Representative Rashomon Sets）</td>
 <td>4.2 (2022–2026)</td>
-<td>暂未支持</td>
-<td>抑制变量的生成式修正及 GAM 罗生门椭球近似暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code>（<code>glassbox</code>）中的
+<code>basalt xray fanova</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>），覆盖抑制变量校正与
+Rashomon 集合枚举（<a
+href="https://github.com/goodmai/basalt/issues/1198">#1198</a>）。</td>
 </tr>
 <tr>
-<td>形式化计算可解释性（面向 GAM、集成与 NAM 的 <code>CSR</code> /
+<td>形式化计算可解释性（面向 GAM、集成模型与 NAM 的 <code>CSR</code> /
 <code>MSR</code> / <code>MCR</code> / <code>CC</code>）</td>
 <td>4.3 (2025–2026)</td>
-<td>暂未支持</td>
-<td>基数最小充分解释与对比解释的形式化证明暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray causal-explain</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>）、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1199">#1199</a>）。</td>
 </tr>
 <tr>
-<td>因果 SHAP 与精确 <code>do-Shapley</code>（SCM、不可约干预集合）</td>
+<td>因果 SHAP 与精确 <code>do-Shapley</code>（SCM、不可约干预集）</td>
 <td>4.4 (2020–2026)</td>
-<td>暂未支持</td>
-<td>面向 <code>do-Shapley</code> 的结构因果图不可约集合枚举暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code>（<code>glassbox</code>）中的
+<code>basalt xray causal-explain</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>），支持结构因果图与
+<code>do-Shapley</code>（<a
+href="https://github.com/goodmai/basalt/issues/1199">#1199</a>）。</td>
 </tr>
 </tbody>
 </table>
-<h3 id="4-超越表格数据的应用领域20182026">4.
-超越表格数据的应用领域（2018–2026）</h3>
+<h3 id="4-超越表格的应用领域20182026">4.
+超越表格的应用领域（2018–2026）</h3>
 <table>
 <thead>
 <tr>
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
@@ -1065,59 +1127,71 @@ href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
 <td>视觉：概念、原型与自归因网络（<code>ProtoPNet</code>、<code>CBM</code>、<code>PIP-Net</code>、<code>CRAFT</code>、<code>QPM</code>/<code>CHiQPM</code>、<code>Sum-of-Parts</code>
 <code>SOP</code>）</td>
 <td>5.1 (2019–2025)</td>
-<td>暂未支持</td>
-<td>图像块上的区域加性分组及 ViT/CNN 概念/原型头暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray vision-concepts</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayVisionConceptsCommand1201.swift"><code>XrayVisionConceptsCommand1201.swift</code></a>）、<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/VisionConcept1201Tests.swift"><code>VisionConcept1201Tests.swift</code></a>、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1201">#1201</a>）。</td>
 </tr>
 <tr>
 <td>多模态编码器：跨模态交互（<code>FIxLIP</code> 二阶
 Banzhaf、<code>SigLIP-2</code> 上的 <code>ProxySHAP</code>）</td>
 <td>5.1 (2025–2026)</td>
-<td>暂未支持</td>
-<td>原生 SigLIP / SigLIP-2 编码器已可用（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2VisionEncoder.swift"><code>SigLIP2VisionEncoder.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/issues/827">#827</a>），但图像块–词元跨模态交互归因暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray vlm-attr</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+VLMAttr.swift"><code>XrayCommand+VLMAttr.swift</code></a>）、SigLIP-2
+编码器（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/VisionEmbeddings/SigLIP2Model.swift"><code>SigLIP2Model.swift</code></a>）、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/827">#827</a>、<a
+href="https://github.com/goodmai/basalt/issues/1193">#1193</a>）。</td>
 </tr>
 <tr>
 <td>LLM 与 NLP：词元/序列归因、对比解释与 CoT
 忠实度（<code>Inseq</code>、<code>TextGenSHAP</code>、<code>CELL</code>）</td>
 <td>5.2 (2018–2026)</td>
-<td>部分支持</td>
-<td>对比直接 logit
-归因（DLA）与逐层残差因果修补已可用：<code>basalt xray causal</code>（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>）、MCP
-<code>causal_sweep</code>（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/MCP/MCPToolCatalog+CausalSweep.swift"><code>MCPToolCatalog+CausalSweep.swift</code></a>）、<code>trace_tokens</code>
-与 <code>activation_contrast</code>；面向整段序列的
-<code>TextGenSHAP</code> 与形式化 CoT 忠实度审计暂未实现。</td>
+<td>已支持</td>
+<td><code>basalt xray faithfulness</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+Faithfulness.swift"><code>XrayCommand+Faithfulness.swift</code></a>）、<code>basalt xray causal</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>）、<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/TextGenSHAPFaithfulnessTests.swift"><code>TextGenSHAPFaithfulnessTests.swift</code></a>
+及 <code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code>（<code>glassbox</code>）MCP 工具
+<code>causal_sweep</code>、<code>trace_tokens</code> 与
+<code>activation_contrast</code>（<a
+href="https://github.com/goodmai/basalt/issues/1192">#1192</a>）。</td>
 </tr>
 <tr>
 <td>时间序列与生存分析（<code>SurvNAM</code>、<code>CoxNAM</code>、<code>NATM</code>、<code>GATSM</code>、<code>OrdShap</code>、<code>SurvFD</code>、<code>SurvSHAP-IQ</code>）</td>
 <td>5.3 (2021–2026)</td>
-<td>暂未支持</td>
-<td>位置–取值分解（<code>OrdShap-VI</code>/<code>PI</code>）与时间–函数分解暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray survival</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XraySurvivalCommand1202.swift"><code>XraySurvivalCommand1202.swift</code></a>）、<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SurvivalAdditive1202Tests.swift"><code>SurvivalAdditive1202Tests.swift</code></a>、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1202">#1202</a>）。</td>
 </tr>
 <tr>
 <td>图神经网络与自然科学（<code>GNAN</code>、<code>GraphSHAP-IQ</code>）</td>
 <td>5.4 (2024–2025)</td>
-<td>暂未支持</td>
-<td>图加性网络及 GNN 感受野内的莫比乌斯交互精确计数暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt xray explain-graph</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayGraphCommand1200.swift"><code>XrayGraphCommand1200.swift</code></a>）、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1200">#1200</a>）。</td>
 </tr>
 </tbody>
 </table>
-<h3 id="5-20262027-年展望生成式可解释性与-ai-对齐rlhf--dpo--grpo">5.
-2026–2027 年展望：生成式可解释性与 AI 对齐（RLHF / DPO / GRPO）</h3>
+<h3 id="5-20262027-前沿视野生成式可解释性与-ai-对齐rlhf--dpo--grpo">5.
+2026–2027 前沿视野：生成式可解释性与 AI 对齐（RLHF / DPO / GRPO）</h3>
 <table>
 <thead>
 <tr>
 <th>方法 / 机制</th>
 <th>章节（年份）</th>
 <th><code>basalt</code> 中的状态</th>
-<th><code>basalt</code> 中的位置（符号、文件、issue）</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
 </tr>
 </thead>
 <tbody>
@@ -1125,59 +1199,158 @@ href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
 <td>加性能量模型与概率电路（<code>KL</code>
 模态分解、<code>PC</code>、<code>CPC</code>）</td>
 <td>6.2 (2025–2027)</td>
-<td>暂未支持</td>
-<td>可易处理推理的（因果）概率电路与概率密度的加性 KL 分解暂未实现（<a
-href="https://github.com/goodmai/basalt/issues/1175">#1175</a>）。</td>
+<td>已支持</td>
+<td><code>basalt models circuit</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/ModelsCircuitCommand.swift"><code>ModelsCircuitCommand.swift</code></a>）、REST
+<code>/v1/explain/*</code> 与 MCP
+<code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1181">#1181</a>）。</td>
 </tr>
 <tr>
 <td>生成式概念层与控制器（<code>CB-LLM</code>、<code>CB-AE</code>、<code>Concept Controller</code>）</td>
 <td>6.2 (2025–2026)</td>
-<td>暂未支持</td>
-<td>激活的线性/测地线引导已支持（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>、MCP
-<code>steer_search</code>），但概念瓶颈与
-<code>CB-AE</code>/<code>CB-LLM</code> 控制器暂未实现。</td>
+<td>已支持</td>
+<td><code>basalt xray concept-ctrl</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+ConceptCtrl.swift"><code>XrayCommand+ConceptCtrl.swift</code></a>）、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/GeodesicSteer.swift"><code>GeodesicSteer.swift</code></a>、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1195">#1195</a>）。</td>
 </tr>
 <tr>
 <td><strong>SARM</strong> — 稀疏自编码器奖励模型（SAE +
 加性奖励头）</td>
 <td>6.2 (AAAI 2026)</td>
-<td>暂未支持</td>
-<td>基础隐藏状态提取（<code>ForwardHiddenExtractor</code>）、<code>ScalarProjectionHead</code>（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>）与
-<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/PPOTrainer.swift"><code>PPOTrainer.swift</code></a>
-已可用；Top-K/JumpReLU SAE 与 <code>SARM</code>
-单义头的集成正在推进分波次落地（<code>#1175</code>）。</td>
+<td>已支持</td>
+<td><code>basalt xray reward-sarm</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+SARM.swift"><code>XrayCommand+SARM.swift</code></a>）、<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SARMRewardModelTests.swift"><code>SARMRewardModelTests.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Training/RewardHeadTrainer.swift"><code>RewardHeadTrainer.swift</code></a>、REST
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1178">#1178</a>）。</td>
 </tr>
 <tr>
-<td><strong>SHAP-RM</strong> — 基于 SHAP 方法评估对话奖励模型</td>
+<td><strong>SHAP-RM</strong> — 对话奖励模型的 SHAP 评估</td>
 <td>6.2 (2026)</td>
-<td>暂未支持</td>
-<td>X-ray CLI/REST 基础设施（<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>、<a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>）与
-<code>RewardHeadTrainer</code> 已可用；面向奖励模型的轮次/片段级联盟
-Shapley 估计器与二阶 <code>Faith-SHAP</code>
-正在推进分波次落地（<code>#1175</code>）。</td>
+<td>已支持</td>
+<td><code>basalt xray reward-shap</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+RewardSHAP.swift"><code>XrayCommand+RewardSHAP.swift</code></a>）、<a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/SHAPRMExplainerTests.swift"><code>SHAPRMExplainerTests.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltServer/REST/XrayController.swift"><code>XrayController.swift</code></a>
+与 MCP <code>xray</code>（<code>glassbox</code>）（<a
+href="https://github.com/goodmai/basalt/issues/1179">#1179</a>）。</td>
 </tr>
 <tr>
 <td><strong>Auto-Rubric / Rubrics-as-Rewards</strong> — RLHF/GRPO
 中的加权加性可验证准则</td>
 <td>6.2 (2025–2026)</td>
-<td>部分支持</td>
-<td><code>basalt</code> 已支持带独立 <code>GDPO</code>
-归一化的多通道奖励 <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRRewardChannel</code></a>
-及内置验证器 <a
-href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>；带加权准则的声明式
-JSON 评分准则及对抗偏好漂移的 <code>Auto-Rubric</code>
-自适应重校准正在推进分波次落地（<code>#1175</code>）。</td>
+<td>已支持</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/RubricAndAutoRubricTests.swift"><code>RubricAndAutoRubricTests.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRAdvantage.swift"><code>RLVRAdvantage.swift</code></a>
+与 <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/RLVRVerifiers.swift"><code>RLVRVerifiers.swift</code></a>
+中的 <code>Auto-Rubric</code> 加权准则与漂移重校准（<a
+href="https://github.com/goodmai/basalt/issues/1177">#1177</a>、<a
+href="https://github.com/goodmai/basalt/pull/1206">#1206</a>）。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>总计：28 行 — 已支持 0，部分支持 2，暂未支持
-26。</strong></p>
+<h3
+id="6-第-1217-波与-v0180-glass-box-可观测性自适应运行时与模型对齐bsl-101402">6.
+第 12–17 波与 <code>v0.18.0</code> Glass-Box
+可观测性、自适应运行时与模型对齐（<code>BSL-101..402</code>）</h3>
+<table>
+<thead>
+<tr>
+<th>方法 / 机制</th>
+<th>章节（年份）</th>
+<th><code>basalt</code> 中的状态</th>
+<th>在 <code>basalt</code> 中的位置（符号、文件、issue）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>声明式拓扑内省、自适应运行时与 <code>.bslt</code>
+RFC-001（<code>BSL-101..402</code>）</td>
+<td>2026–2027</td>
+<td>已支持</td>
+<td><code>BSL-101</code>（<code>TensorTopologyScanner</code>、<code>ArchitectureIntrospector</code>、<code>BSL-401</code>
+异构
+IR）、<code>BSL-103</code>（<code>UMACapacityPlanner</code>、<code>MemoryGovernor</code>）、<code>BSL-201</code>（<code>DynamicGraphAssembler</code>）、<code>BSL-202</code>（<code>AdaptiveKVScheduler</code>）、<code>BSL-301</code>/<code>BSL-302</code>（<code>basalt explain</code>、<code>basalt lock</code>、<code>ExecutionPlanManifest</code>、<code>BasaltLockfile</code>）与
+<code>BSL-303</code>（<code>BSLTFormat</code>/<code>BSLTContainerIO</code>
+中的 <code>.bslt</code> <a
+href="https://github.com/goodmai/basalt/blob/main/docs/rfc/RFC-001.md">RFC-001</a>，<a
+href="https://github.com/goodmai/basalt/issues/1217">#1217</a>、<a
+href="https://github.com/goodmai/basalt/pull/1235">#1235</a>、<a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>）。</td>
+</tr>
+<tr>
+<td>经验量化帕累托与 Zero-Swap Watchdog（Quantization
+Pareto，<code>#1214</code>）</td>
+<td>2026</td>
+<td>已支持</td>
+<td><a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationParetoCore.swift"><code>QuantizationParetoCore.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCore/Quantization/QuantizationPolicyCore.swift"><code>QuantizationPolicyCore.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Quantization/OutlierCalibrationPass.swift"><code>OutlierCalibrationPass.swift</code></a>
+与 <a
+href="https://github.com/goodmai/basalt/blob/main/scripts/quant_pareto_runner.swift"><code>quant_pareto_runner.swift</code></a>（<a
+href="https://github.com/goodmai/basalt/issues/1214">#1214</a>、<a
+href="https://github.com/goodmai/basalt/pull/1239">#1239</a>）。</td>
+</tr>
+<tr>
+<td>第 12–17 波模型系列的 <code>Model X-Ray (Glass-Box)</code> /
+<code>xray</code>（<code>glassbox</code>）覆盖（<code>Qwen4</code>、<code>Gemma 4</code>、<code>Inkling 2</code>、<code>GigaChat4</code>、<code>Granite Docling V2</code>、<code>Unlimited-SVG</code>）</td>
+<td>2026</td>
+<td>已支持</td>
+<td>覆盖
+<code>Qwen4</code>（MACaQ/MTP/PLE，<code>#1205</code>、<code>#1232</code>）、<code>Gemma 4</code>、<code>Inkling 2</code>
+P1–P3（<code>#650</code>）、<code>GigaChat4</code>（<code>#894</code>）、<code>Granite Docling V2</code>（<code>granite_docling_v2</code>）与
+<code>DeepSeek-VL2</code> +
+<code>Unlimited-SVG</code>（<code>SVGStreamSanityHarness</code>，<code>#1235</code>、<code>#1239</code>）的因果扫描、探针钩子与拓扑检查。</td>
+</tr>
+<tr>
+<td><code>Qwen4-35B-A3B</code> PromptCache +
+<code>Model X-Ray (Glass-Box)</code> <code>ForwardProbe</code> 与
+<code>v0.18.0</code>
+真实权重集群（<code>Ideogram-4.6-dev</code>、<code>LTX-2.5</code>、<code>Mirage</code>、<code>Kandinsky-ImageSR-2.0</code>、<code>Magenta-RT3</code>、<code>SAM3</code>、<code>SAM3DBody</code>、<code>UniversalBrain</code>、<code>Theta-3B</code>、<code>PHOTON</code>）</td>
+<td>2026</td>
+<td>已支持</td>
+<td><code>Qwen4-35B-A3B</code> 的 PromptCache 复用与
+<code>Model X-Ray (Glass-Box)</code>（<code>xray</code> /
+<code>glassbox</code>）<code>ForwardProbe</code>（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1284">#1284</a>、<a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>），以及
+<code>Ideogram-4.6-dev</code>、<code>LTX-2.5</code>、<code>Mirage</code>、<code>Kandinsky-ImageSR-2.0</code>、<code>Magenta-RT3</code>、<code>SAM3</code>、<code>SAM3DBody</code>、<code>UniversalBrain</code>、<code>Theta-3B</code>
+与 <code>PHOTON</code> 的真实权重拓扑与探针对齐（<a
+href="https://github.com/goodmai/basalt/issues/1254">#1254</a>–<a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>）。</td>
+</tr>
+<tr>
+<td><code>MACaQ</code> 融合 Metal 翻转内核与
+<code>TS Solver v3 95%</code> 可验证掌握率（<code>v0.18.0</code>）</td>
+<td>2026</td>
+<td>已支持</td>
+<td><code>MACaQ</code> 融合 Metal 翻转内核、尺度不变接收、E2M1
+平局处理与 W4A4/W4A8 回退（<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>、<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/pull/1281">#1281</a>、<a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>）及
+<strong>TS Solver v3 95%</strong>（7 分桶 95.00% 掌握率
+<code>ckpt-95</code>，<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>，<a
+href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>、<a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>总计（更新至第 11–21 波与
+<code>v0.18.0</code>，2026-12-11）：33 行 — 已支持 33，部分支持
+0，暂未支持 0（<code>#1175</code> 中 28/28）。</strong></p>
 <h2 id="参考文献"><strong>参考文献</strong></h2>
 <p>参考文献索引收录了本综述正文所依据的 <strong>74
 篇一手文献</strong>（2006–2027

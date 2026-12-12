@@ -91,7 +91,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="./">Monograph II</a> · <a href="../additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="./">Monograph II</a> · <a href="../additive/">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
 <header id="title-block-header">
 <h1 class="title">Chronological Evolution of Large Neural Network
 Fine-Tuning Methods (2018–2027): Taxonomy, Mathematical Mechanisms,
@@ -171,7 +171,9 @@ Translated from the Russian original with AI assistance; the <a
 href="ru.html">Russian version</a> is authoritative. · Languages: <a
 href="ru.html">Русский</a> · <strong>English</strong> · <a
 href="fr.html">Français</a> · <a href="es.html">Español</a> · <a
-href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a
+href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a
+href="sw.html">Kiswahili</a></p>
 <h2 id="introduction"><strong>Introduction</strong></h2>
 <p>The evolution of large neural network fine-tuning between 2018 and
 2027 represents a continuous transition from resource-intensive updates
@@ -3315,9 +3317,9 @@ implemented.</td>
 </tbody>
 </table>
 <h3
-id="5-wave-1217-quantization-pareto-artifact-provenance-and-runtime-integration-20262027">5.
-Wave 12–17 Quantization Pareto, Artifact Provenance, and Runtime
-Integration (2026–2027)</h3>
+id="5-wave-1217--v0180-quantization-pareto-macaq-upcycling-artifact-provenance-and-real-weight-parity-20262027">5.
+Wave 12–17 &amp; <code>v0.18.0</code> Quantization Pareto, MACaQ,
+Upcycling, Artifact Provenance, and Real-Weight Parity (2026–2027)</h3>
 <table>
 <thead>
 <tr>
@@ -3404,10 +3406,69 @@ href="https://github.com/goodmai/basalt/issues/1217">#1217</a>, <a
 href="https://github.com/goodmai/basalt/pull/1235">#1235</a>, <a
 href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
 </tr>
+<tr>
+<td><code>MACaQ</code> fused Metal flip kernel &amp; 3D MoE / W4A4–W4A8
+real-weight quantization (<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>supported</td>
+<td>Fused Metal flip kernel, scale-invariant acceptance, E2M1
+tie-breaking, 3D MoE MACaQ GGUF untransform, <code>screenMXFP4</code>,
+DiT BF16 <code>preScale</code>, and W4A4/W4A8 fallback (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1281">#1281</a>, <a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>).</td>
+</tr>
+<tr>
+<td><code>PHOTON</code> Qwen3 QK-Norm upcycling &amp;
+<code>TS Solver v3 95%</code> verifiable mastery
+(<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>supported</td>
+<td>Optional QK-Norm upcycling from Qwen3 into <code>PHOTON</code> with
+<code>L=1</code> <code>recGen</code>, sparse cache round-trip, U-Net
+layer order, and bridge init (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/PHOTON/PHOTONModel.swift"><code>PHOTONModel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/PHOTON/PHOTONLevelCache.swift"><code>PHOTONLevelCache.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1273">#1273</a>, <a
+href="https://github.com/goodmai/basalt/pull/1280">#1280</a>), plus
+<strong>TS Solver v3 95%</strong> (95.00% 7-bucket mastery
+<code>ckpt-95</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>, <a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>).</td>
+</tr>
+<tr>
+<td><code>v0.18.0</code> real-weight multimodal closures &amp;
+<code>Qwen4-35B-A3B</code> PromptCache +
+<code>Model X-Ray (Glass-Box)</code></td>
+<td>2026</td>
+<td>supported</td>
+<td>Real-weight closures for <code>Ideogram-4.6-dev</code>,
+<code>LTX-2.5</code> (48L DiT + 3D VAE), <code>Mirage</code>,
+<code>Kandinsky-ImageSR-2.0</code>, <code>Magenta-RT3</code>,
+<code>SAM3</code>, <code>SAM3DBody</code>, <code>UniversalBrain</code>,
+and <code>Theta-3B</code>, plus <code>Qwen4-35B-A3B</code> PromptCache
+reuse and <code>Model X-Ray (Glass-Box)</code> (<code>xray</code> /
+<code>glassbox</code>) <code>ForwardProbe</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1254">#1254</a>, <a
+href="https://github.com/goodmai/basalt/issues/1258">#1258</a>, <a
+href="https://github.com/goodmai/basalt/issues/1260">#1260</a>, <a
+href="https://github.com/goodmai/basalt/issues/1284">#1284</a>, <a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>, <a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>).</td>
+</tr>
 </tbody>
 </table>
-<p><strong>Total (updated through Waves 12–17, 2026-12-09): 37 rows — 25
-supported, 5 partial, 7 not yet.</strong></p>
+<p><strong>Total (updated through Waves 12–17 &amp;
+<code>v0.18.0</code>, 2026-12-11): 40 rows — 28 supported, 5 partial, 7
+not yet.</strong></p>
 <h2 id="bibliography"><strong>Bibliography</strong></h2>
 <p>The bibliographic index includes <strong>141 primary sources</strong>
 (scientific papers, systematic surveys, technical reports, and open

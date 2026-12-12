@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../monograph.css" />
 </head>
 <body>
-<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+<p class="monograph-langs"><a href="../../">← basalt</a> · <a href="../">Monograph I</a> · <a href="../finetune/">Monograph II</a> · <a href="./">Monograph III</a> · <a href="ru.html">Русский</a> · <a href="en.html">English</a> · <a href="fr.html">Français</a> · <a href="es.html">Español</a> · <a href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a href="sw.html">Kiswahili</a></p>
 <header id="title-block-header">
 <h1 class="title">Analytical Survey: Machine Learning Interpretability
 via Feature Interactions and Additive Models (2006–2027)</h1>
@@ -89,7 +89,9 @@ Translated from the Russian original with AI assistance; the <a
 href="ru.html">Russian version</a> is authoritative. · Languages: <a
 href="ru.html">Русский</a> · <strong>English</strong> · <a
 href="fr.html">Français</a> · <a href="es.html">Español</a> · <a
-href="zh.html">中文</a> · <a href="ar.html">العربية</a></p>
+href="zh.html">中文</a> · <a href="ar.html">العربية</a> · <a
+href="ja.html">日本語</a> · <a href="id.html">Bahasa Indonesia</a> · <a
+href="sw.html">Kiswahili</a></p>
 <p>Over the period 2006–2027, interpretable machine learning progressed
 from scattered heuristics to a unified mathematical theory connecting
 two previously separate traditions: <em>post-hoc explainability</em>
@@ -1253,8 +1255,9 @@ href="https://github.com/goodmai/basalt/issues/1180">#1180</a>).</td>
 <td>supported</td>
 <td><code>basalt xray amortized</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayAmortizedCommand1197.swift"><code>XrayAmortizedCommand1197.swift</code></a>)
-supporting <code>TN-SHAP</code> surrogates and directed
-<code>Metagame</code> decompositions (<a
+in <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>), supporting <code>TN-SHAP</code> surrogates and
+directed <code>Metagame</code> decompositions (<a
 href="https://github.com/goodmai/basalt/issues/1197">#1197</a>).</td>
 </tr>
 </tbody>
@@ -1412,7 +1415,9 @@ href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
 <td>supported</td>
 <td><code>basalt xray fanova</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayFANOVACommand1198.swift"><code>XrayFANOVACommand1198.swift</code></a>)
-covering suppressor correction and Rashomon set enumeration (<a
+in <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>), covering suppressor correction and Rashomon set
+enumeration (<a
 href="https://github.com/goodmai/basalt/issues/1198">#1198</a>).</td>
 </tr>
 <tr>
@@ -1433,7 +1438,9 @@ intervention sets)</td>
 <td>supported</td>
 <td><code>basalt xray causal-explain</code> (<a
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCausalCommand1199.swift"><code>XrayCausalCommand1199.swift</code></a>)
-for structural causal graphs and <code>do-Shapley</code> (<a
+in <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) for structural causal graphs and
+<code>do-Shapley</code> (<a
 href="https://github.com/goodmai/basalt/issues/1199">#1199</a>).</td>
 </tr>
 </tbody>
@@ -1489,8 +1496,9 @@ href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand+
 href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/XrayCommand.swift"><code>XrayCommand.swift</code></a>),
 <a
 href="https://github.com/goodmai/basalt/blob/main/Tests/BasaltTests/TextGenSHAPFaithfulnessTests.swift"><code>TextGenSHAPFaithfulnessTests.swift</code></a>,
-MCP <code>causal_sweep</code>, <code>trace_tokens</code>, and
-<code>activation_contrast</code> (<a
+and <code>Model X-Ray (Glass-Box)</code> / <code>xray</code>
+(<code>glassbox</code>) MCP tools <code>causal_sweep</code>,
+<code>trace_tokens</code>, and <code>activation_contrast</code> (<a
 href="https://github.com/goodmai/basalt/issues/1192">#1192</a>).</td>
 </tr>
 <tr>
@@ -1603,9 +1611,9 @@ href="https://github.com/goodmai/basalt/pull/1206">#1206</a>).</td>
 </tbody>
 </table>
 <h3
-id="6-wave-1217-glass-box-observability-adaptive-runtime-and-model-parity-bsl-101402">6.
-Wave 12–17 Glass-Box Observability, Adaptive Runtime, and Model Parity
-(<code>BSL-101..402</code>)</h3>
+id="6-wave-1217--v0180-glass-box-observability-adaptive-runtime-and-model-parity-bsl-101402">6.
+Wave 12–17 &amp; <code>v0.18.0</code> Glass-Box Observability, Adaptive
+Runtime, and Model Parity (<code>BSL-101..402</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -1670,11 +1678,58 @@ href="https://github.com/goodmai/basalt/pull/1239">#1239</a>).</td>
 (<code>SVGStreamSanityHarness</code>, <code>#1235</code>,
 <code>#1239</code>).</td>
 </tr>
+<tr>
+<td><code>Qwen4-35B-A3B</code> PromptCache +
+<code>Model X-Ray (Glass-Box)</code> <code>ForwardProbe</code> &amp;
+<code>v0.18.0</code> real-weight fleet (<code>Ideogram-4.6-dev</code>,
+<code>LTX-2.5</code>, <code>Mirage</code>,
+<code>Kandinsky-ImageSR-2.0</code>, <code>Magenta-RT3</code>,
+<code>SAM3</code>, <code>SAM3DBody</code>, <code>UniversalBrain</code>,
+<code>Theta-3B</code>, <code>PHOTON</code>)</td>
+<td>2026</td>
+<td>supported</td>
+<td>PromptCache reuse and <code>Model X-Ray (Glass-Box)</code>
+(<code>xray</code> / <code>glassbox</code>) <code>ForwardProbe</code> on
+<code>Qwen4-35B-A3B</code> (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/Models/Qwen4/Qwen4ForwardProbe.swift"><code>Qwen4ForwardProbe.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/HybridPrefixSnapshot.swift"><code>HybridPrefixSnapshot.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1284">#1284</a>, <a
+href="https://github.com/goodmai/basalt/pull/1287">#1287</a>), plus
+real-weight topology and probe parity across
+<code>Ideogram-4.6-dev</code>, <code>LTX-2.5</code>,
+<code>Mirage</code>, <code>Kandinsky-ImageSR-2.0</code>,
+<code>Magenta-RT3</code>, <code>SAM3</code>, <code>SAM3DBody</code>,
+<code>UniversalBrain</code>, <code>Theta-3B</code>, and
+<code>PHOTON</code> (<a
+href="https://github.com/goodmai/basalt/issues/1254">#1254</a>–<a
+href="https://github.com/goodmai/basalt/pull/1289">#1289</a>).</td>
+</tr>
+<tr>
+<td><code>MACaQ</code> fused Metal flip kernel &amp;
+<code>TS Solver v3 95%</code> verifiable mastery
+(<code>v0.18.0</code>)</td>
+<td>2026</td>
+<td>supported</td>
+<td><code>MACaQ</code> fused Metal flip kernel, scale-invariant
+acceptance, E2M1 tie-breaking, and W4A4/W4A8 fallback (<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQFlipKernel.swift"><code>MACaQFlipKernel.swift</code></a>,
+<a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltInference/MACaQ/MACaQMath.swift"><code>MACaQMath.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/pull/1281">#1281</a>, <a
+href="https://github.com/goodmai/basalt/pull/1282">#1282</a>) and
+<strong>TS Solver v3 95%</strong> (95.00% 7-bucket mastery
+<code>ckpt-95</code>, <a
+href="https://github.com/goodmai/basalt/blob/main/Sources/BasaltCLI/SolverCommand.swift"><code>SolverCommand.swift</code></a>,
+<a href="https://github.com/goodmai/basalt/issues/1063">#1063</a>–<a
+href="https://github.com/goodmai/basalt/issues/1067">#1067</a>, <a
+href="https://github.com/goodmai/basalt/pull/1278">#1278</a>).</td>
+</tr>
 </tbody>
 </table>
-<p><strong>Total (updated through Waves 11–21, 2026-12-09): 31 rows — 31
-supported, 0 partial, 0 not yet (28/28 in
-<code>#1175</code>).</strong></p>
+<p><strong>Total (updated through Waves 11–21 &amp;
+<code>v0.18.0</code>, 2026-12-11): 33 rows — 33 supported, 0 partial, 0
+not yet (28/28 in <code>#1175</code>).</strong></p>
 <h2 id="bibliography"><strong>Bibliography</strong></h2>
 <p>The bibliographic index includes <strong>74 primary sources</strong>
 (scientific papers, systematic surveys, monographs, and preprints from
