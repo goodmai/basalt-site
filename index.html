@@ -11,8 +11,8 @@
         localStorage.getItem('color-scheme') ?? 'light dark';
     } catch {}
   </script>
-  <title>Basalt v0.21.0 — Your Mac Is the AI Lab Now · Apple Silicon MLX &amp; ANE</title>
-  <meta name="description" content="Basalt v0.21.0: native Swift 6.4 inference server (OpenAI, Anthropic, MCP 90 tools), LookAtMyQuant native kernels (Turbo4 83.30 tok/s, Gemma-4 E2B 124.09 tok/s), Gemma-4 PHOTON-16x (141.75 tok/s SLO on 4-bit), BasaltMac 3D Weight Observatory (Monograph 7), Step-JEPA, GigaChat4 DFlash2 + SIEVE/PSR, .bslt RFC-001, 117 Compose profiles, ZONOS3-Mini 44.1 kHz, Video Studio, and macOS 27 Liquid Glass app.">
+  <title>Basalt v0.23.0 — Your Mac Is the AI Lab Now · Apple Silicon MLX &amp; ANE</title>
+  <meta name="description" content="Basalt v0.23.0: a local Swift AI server for Apple Silicon, with offline report-only audits, workspace modes and upstream FP8 checkpoint support.">
   <link rel="canonical" href="https://bas-alt.vercel.app/">
   <meta property="og:url" content="https://bas-alt.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
@@ -35,7 +35,7 @@
       <a class="brand-link" href="#">
         <img src="assets/logo.svg" width="34" height="34" alt="" fetchpriority="high">
         <span>Basalt</span>
-        <span class="version-pill">v0.21.0</span>
+        <span class="version-pill">v0.23.0</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary" data-i18n-aria="nav_label">
@@ -143,9 +143,9 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow-row">
-            <a class="eyebrow-badge" href="https://github.com/goodmai/basalt/releases/tag/v0.21.0" target="_blank" rel="noopener">
+            <a class="eyebrow-badge" href="https://github.com/goodmai/basalt/releases/tag/v0.23.0" target="_blank" rel="noopener">
               <span aria-hidden="true">🚀</span>
-              <span data-i18n="badge_release">Release v0.21.0 · Swift 6.4 · macOS 27+</span>
+              <span data-i18n="badge_release">Release v0.23.0 · Swift 6.4 · macOS 27+</span>
             </a>
             <a class="eyebrow-badge" href="https://huggingface.co/goodmai" target="_blank" rel="noopener">
               <span aria-hidden="true">🤗</span>
@@ -162,10 +162,12 @@
             Serve, train, quantize, compose and dissect 219 supported model_types—from Qwen4-35B-A3B MACaQ 3-bit with fast --expert-streaming and NGramRowStore to Inkling 2 Mini, 24 GB Video Studio (LTX-2.5, Kandinsky 6.0, Wan 2.2), 44.1 kHz duplex speech, OCR and Glass-Box additive XAI—via one Swift 6.4 binary (Adaptive Runtime, .bslt RFC-001, OpenAI/Anthropic APIs, MCP) and a native macOS 27 Liquid Glass app. Zero Python at runtime.
           </p>
 
+          <p class="hero-release" data-i18n="release_023">New in v0.23.0: 86 offline audit methods produce reports, not safety certification; four workspace modes include a Labs preview; upstream FP8 checkpoints are supported.</p>
+
           <div class="cta-group">
             <button type="button" class="btn btn-primary" commandfor="quickstart-dialog" command="show-modal">
               <span aria-hidden="true">⚡</span>
-              <span data-i18n="cta_quickstart">60-Second Quickstart</span>
+              <span data-i18n="cta_quickstart">Quickstart</span>
             </button>
             <a class="btn btn-hf" href="https://goodmai-run-with-basalt.static.hf.space/" target="_blank" rel="noopener">
               <span aria-hidden="true">▶</span>
@@ -179,16 +181,18 @@
 
           <div class="code-box copyable">
             <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="hero-cmd" aria-label="Copy install and Claude Code launch commands" data-i18n-aria="copy_hero_aria">
+              <button type="button" class="copy-button" command="--copy" commandfor="hero-cmd" aria-label="Copy source build and launch commands" data-i18n-aria="copy_hero_aria">
                 <span class="icon-copy" aria-hidden="true">⧉</span>
                 <span class="icon-check" aria-hidden="true">✓</span>
                 <span>Copy</span>
               </button>
               <span class="tip" role="status"></span>
             </span>
-            <pre><code id="hero-cmd">curl -fsSL https://github.com/goodmai/basalt/releases/latest/download/basalt-macos-arm64.tar.gz | tar -xz
-./basalt-macos-arm64/basalt serve --model goodmai/Qwen3.8-27B-PV-MACaQ-3bit-Affine-MLX --speculative-lookup --rest
-ANTHROPIC_BASE_URL=http://localhost:8080 ANTHROPIC_AUTH_TOKEN=local claude</code></pre>
+            <pre><code id="hero-cmd">git clone --branch v0.23.0 https://github.com/goodmai/basalt.git &amp;&amp; cd basalt
+xcodebuild -downloadComponent MetalToolchain
+swift build -c release
+./scripts/build_metal.swift
+&quot;$(swift build -c release --show-bin-path)/Basalt&quot; serve --model goodmai/gemma-4-12B-it-qat-4bit --rest</code></pre>
           </div>
         </div>
 
@@ -887,7 +891,7 @@ basalt compose up 256gb-coding-agent</code></pre>
         <div class="docs-grid" style="margin-block-end: 2.75rem;">
           <a class="doc-card reveal-card" href="https://github.com/goodmai/basalt/blob/main/docs/install.md" data-doc="install.md" target="_blank" rel="noopener">
             <strong data-i18n="d1_title">Install &amp; Requirements</strong>
-            <span data-i18n="d1_desc">Homebrew tap, building with Xcode 27 / Swift 6.4, MetalToolchain &amp; ./basalt-claude</span>
+            <span data-i18n="d1_desc">Source builds with Xcode 27 / Swift 6.4, MetalToolchain &amp; ./basalt-claude</span>
           </a>
           <a class="doc-card reveal-card" href="https://github.com/goodmai/basalt/blob/main/docs/compose.md" data-doc="compose.md" target="_blank" rel="noopener">
             <strong data-i18n="d2_title">basalt compose Reference</strong>
@@ -950,8 +954,8 @@ basalt compose up 256gb-coding-agent</code></pre>
 
         <div class="accordion" id="faq-accordion" aria-labelledby="faq-heading">
           <details>
-            <summary data-i18n="q1">What Mac hardware and OS are required for Basalt v0.21.0?</summary>
-            <div class="details-body" data-i18n="a1">Any Apple Silicon Mac (M1–M4, 16 GB to 256+ GB unified memory) running macOS 27+. Run the prebuilt binary in two lines without Xcode, or build from source with Xcode 27.0+ (Swift 6.4 + MetalToolchain). Zero Python, Conda or Docker at runtime.</div>
+            <summary data-i18n="q1">What Mac hardware and OS are required for Basalt v0.23.0?</summary>
+            <div class="details-body" data-i18n="a1">Apple Silicon Mac with macOS 27+. Source builds require Xcode 27+, Swift 6.4 and the Metal toolchain; disk and memory requirements depend on the model.</div>
           </details>
           <details>
             <summary data-i18n="q2">Do my documents, audio recordings, or prompts ever leave my Mac?</summary>
@@ -971,37 +975,31 @@ basalt compose up 256gb-coding-agent</code></pre>
        ===================================================================== -->
   <dialog id="quickstart-dialog" closedby="any" aria-labelledby="qs-title">
     <div class="dialog-head">
-      <h2 id="qs-title" data-i18n="qs_title">⚡ Basalt v0.21.0 Quickstart</h2>
+      <h2 id="qs-title" data-i18n="qs_title">⚡ Basalt v0.23.0 Quickstart</h2>
       <button type="button" class="icon-control" commandfor="quickstart-dialog" command="close" aria-label="Close dialog" data-i18n-aria="qs_close">✕</button>
     </div>
-    <p style="margin-top: 0; color: var(--text-muted); font-size: 0.93rem;" data-i18n="qs_lead">Install the CLI via Homebrew or build the native Basalt.app bundle from source:</p>
+    <p style="margin-top: 0; color: var(--text-muted); font-size: 0.93rem;" data-i18n="qs_lead">Build the CLI or the native Basalt.app from source. Xcode 27 and the Metal toolchain are required:</p>
+    <p><a href="https://github.com/goodmai/basalt/blob/v0.23.0/docs/install.md" target="_blank" rel="noopener" data-i18n="install_guide">Source installation guide</a></p>
 
     <div class="code-box copyable" style="margin-block-end: 0.9rem;">
       <span class="copy">
-        <button type="button" class="copy-button" command="--copy" commandfor="qs-bin" aria-label="Copy prebuilt binary commands"><span class="icon-copy" aria-hidden="true">⧉</span><span class="icon-check" aria-hidden="true">✓</span><span>Copy</span></button>
+        <button type="button" class="copy-button" command="--copy" commandfor="qs-bin" aria-label="Copy source build and launch commands"><span class="icon-copy" aria-hidden="true">⧉</span><span class="icon-check" aria-hidden="true">✓</span><span>Copy</span></button>
         <span class="tip" role="status"></span>
       </span>
-      <pre><code id="qs-bin">curl -fsSL https://github.com/goodmai/basalt/releases/latest/download/basalt-macos-arm64.tar.gz | tar -xz
-./basalt-macos-arm64/basalt serve --model goodmai/Qwen3.8-27B-PV-MACaQ-3bit-Affine-MLX --speculative-lookup --rest</code></pre>
+      <pre><code id="qs-bin">git clone --branch v0.23.0 https://github.com/goodmai/basalt.git &amp;&amp; cd basalt
+xcodebuild -downloadComponent MetalToolchain
+swift build -c release
+./scripts/build_metal.swift
+&quot;$(swift build -c release --show-bin-path)/Basalt&quot; serve --model goodmai/gemma-4-12B-it-qat-4bit --rest</code></pre>
     </div>
 
-    <div class="code-box copyable" style="margin-block-end: 0.9rem;">
-      <span class="copy">
-        <button type="button" class="copy-button" command="--copy" commandfor="qs-brew" aria-label="Copy Homebrew commands"><span class="icon-copy" aria-hidden="true">⧉</span><span class="icon-check" aria-hidden="true">✓</span><span>Copy</span></button>
-        <span class="tip" role="status"></span>
-      </span>
-      <pre><code id="qs-brew">brew tap goodmai/basalt https://github.com/goodmai/basalt
-brew trust goodmai/basalt
-brew install goodmai/basalt/basalt
-basalt onboard</code></pre>
-    </div>
 
     <div class="code-box copyable" style="margin-block-end: 1.2rem;">
       <span class="copy">
         <button type="button" class="copy-button" command="--copy" commandfor="qs-app" aria-label="Copy Basalt.app build commands"><span class="icon-copy" aria-hidden="true">⧉</span><span class="icon-check" aria-hidden="true">✓</span><span>Copy</span></button>
         <span class="tip" role="status"></span>
       </span>
-      <pre><code id="qs-app">git clone https://github.com/goodmai/basalt.git &amp;&amp; cd basalt
+      <pre><code id="qs-app">git clone --branch v0.23.0 https://github.com/goodmai/basalt.git &amp;&amp; cd basalt
 ./scripts/bundle_app.swift
 open .build/Basalt.app</code></pre>
     </div>
@@ -1015,7 +1013,7 @@ open .build/Basalt.app</code></pre>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Basalt v0.21.0</strong> · MIT © 2026 <a href="https://github.com/goodmai" target="_blank" rel="noopener">goodmai</a>
+        <strong>Basalt v0.23.0</strong> · MIT © 2026 <a href="https://github.com/goodmai" target="_blank" rel="noopener">goodmai</a>
         <span style="opacity: 0.78; margin-inline-start: 0.5rem;" data-i18n="footer_counts">· 117 Compose Profiles · 65+ Verified Models (goodmai HF)</span>
       </div>
       <div class="footer-links">
@@ -1023,7 +1021,7 @@ open .build/Basalt.app</code></pre>
         <a href="https://huggingface.co/collections/goodmai/basalt-inference-and-quantization-stack-6af94bed95c64cce97e188fc" target="_blank" rel="noopener" data-i18n="footer_models">HF Models (65+)</a>
         <a href="https://github.com/goodmai/basalt/blob/main/README.md" data-readme="1" target="_blank" rel="noopener" data-i18n="footer_readme">Docs (README)</a>
         <a href="https://github.com/goodmai/basalt" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/goodmai/basalt/releases/tag/v0.21.0" target="_blank" rel="noopener">Release v0.21.0</a>
+        <a href="https://github.com/goodmai/basalt/releases/tag/v0.23.0" target="_blank" rel="noopener">Release v0.23.0</a>
         <a href="https://goodmai-run-with-basalt.static.hf.space/" target="_blank" rel="noopener">Run with Basalt (HF Space)</a>
         <a href="https://huggingface.co/goodmai" target="_blank" rel="noopener">huggingface.co/goodmai</a>
       </div>
