@@ -2,11 +2,11 @@
 
 # Basalt Landing Page (`goodmai/basalt-site`)
 
-Official multilingual (8 languages, English default) animated landing page for **[Basalt v0.23.0](https://github.com/goodmai/basalt/releases/tag/v0.23.0)** — a native Swift AI server for Apple Silicon with offline report-only audit methods, four workspace modes (including the Labs preview), and upstream FP8 checkpoint loading.
+Official multilingual (8 languages, English default) animated landing page for **[Basalt v0.24.0](https://github.com/goodmai/basalt/releases/tag/v0.24.0)** — a native Swift AI server for Apple Silicon with offline report-only audit methods, four workspace modes (including the Labs preview), and upstream FP8 checkpoint loading.
 
 - **Official Website (Vercel)**: [https://bas-alt.vercel.app](https://bas-alt.vercel.app)
 - **GitHub Pages Mirror**: [https://goodmai.github.io/basalt-site/](https://goodmai.github.io/basalt-site/)
-- **Basalt Codebase & Releases**: [https://github.com/goodmai/basalt](https://github.com/goodmai/basalt) ([v0.23.0](https://github.com/goodmai/basalt/releases/tag/v0.23.0))
+- **Basalt Codebase & Releases**: [https://github.com/goodmai/basalt](https://github.com/goodmai/basalt) ([v0.24.0](https://github.com/goodmai/basalt/releases/tag/v0.24.0))
 - **1-Click Hugging Face Launcher**: [https://goodmai-run-with-basalt.static.hf.space/](https://goodmai-run-with-basalt.static.hf.space/)
 - **Verified Models Collection (`65+`)**: [huggingface.co/collections/goodmai/basalt-v0130-inference-speech-and-quantization-stack](https://huggingface.co/collections/goodmai/basalt-v0130-inference-speech-and-quantization-stack-6af94bed95c64cce97e188fc)
 

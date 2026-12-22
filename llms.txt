@@ -2,14 +2,14 @@
 
 > Native Swift 6.4 local AI inference, training, quantization, and Glass-Box interpretability server for Apple Silicon (macOS 27, arm64, MLX/Metal). Exposes OpenAI-compatible (`/v1/*`), Anthropic-compatible (`/v1/messages`), and Model Context Protocol (`MCP`) APIs with a native macOS 27 Liquid Glass app. Zero Python at runtime.
 
-Release: **v0.23.0** (`bbae170820bc`, MIT License). Current `main` branch includes additional work beyond tag `v0.23.0` (e.g., Sculta `#1621` and subsequent hardening).
+Release: **v0.24.0** (`ca755dd6be1e`, MIT License). Includes Wave 21 (`#1695`), FWEM (`#1629`), Sculta (`#1621`), Corpus Specialization (`#1658`), Nemotron Compose v3 (`#1693`, `#1694`), Test Speedup Phase 1 (`#1696`), 3,128 Swift files / 9,336 tests / 0 crash traps / 0 concurrency hatches.
 
 **Disambiguation:** `goodmai/basalt` (Swift/MLX for Apple Silicon, in development since April 2026) is unrelated to `jesdga95/basalt` (a C++/CUDA engine for NVIDIA GPUs).
 
 ## Quick Install & Run
 
 - [Install & Requirements](https://github.com/goodmai/basalt/blob/main/docs/install.md): macOS 27+, Apple Silicon (M1–M4), 2–38 GB disk; prebuilt `basalt-macos-arm64.tar.gz` or Homebrew (`brew tap goodmai/basalt https://github.com/goodmai/basalt && brew trust goodmai/basalt && brew install goodmai/basalt/basalt`).
-- [Prebuilt Release v0.23.0](https://github.com/goodmai/basalt/releases/tag/v0.23.0): Official signed release tag `v0.23.0` (`bbae170820bc`) with `basalt-macos-arm64.tar.gz`.
+- [Prebuilt Release v0.24.0](https://github.com/goodmai/basalt/releases/tag/v0.24.0): Official signed release tag `v0.24.0` (`ca755dd6be1e`) with `basalt-macos-arm64.tar.gz`.
 - [Full Single-File Documentation (`llms-full.txt`)](https://bas-alt.vercel.app/llms-full.txt): Self-contained Markdown reference for coding agents and RAG pipelines.
 
 ## APIs, CLI & Agent Integrations

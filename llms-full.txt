@@ -1,10 +1,10 @@
 # Basalt — Full Agent Reference (`llms-full.txt`)
 
-> Canonical machine-readable documentation summary for **`goodmai/basalt`** (latest release tag: **`v0.23.0`**, commit **`bbae170820bc`**, MIT License). Swift 6.4 native inference, training, quantization, Compose orchestration, and Glass-Box interpretability server for **macOS 27 on Apple Silicon (`arm64`, MLX/Metal)**. Zero Python at runtime.
+> Canonical machine-readable documentation summary for **`goodmai/basalt`** (latest release tag: **`v0.24.0`**, commit **`ca755dd6be1e`**, MIT License). Swift 6.4 native inference, training, quantization, Compose orchestration, and Glass-Box interpretability server for **macOS 27 on Apple Silicon (`arm64`, MLX/Metal)**. Zero Python at runtime.
 
 **Important disambiguation:** `goodmai/basalt` (Swift + MLX for Apple Silicon, active since April 2026) is completely unrelated to `jesdga95/basalt` (C++/CUDA inference engine for NVIDIA GPUs).
 
-**Release vs `main` note:** Release tag `v0.23.0` (`bbae170820bc`) ships offline report-only audits, workspace modes (including Labs preview), and upstream FP8 checkpoint support. Work merged after `v0.23.0` on `main` (for example Sculta `#1621` and subsequent adapter/training hardening) is `main`-only until the next release tag.
+**Release vs `main` note:** Release tag `v0.24.0` (`ca755dd6be1e`) ships Wave 21 (`#1695`, including closed `#1690` Global Corpus & EU AI Act provenance gate and `#1676` offline Pro Audit Center), FWEM (`#1629`), Sculta (`#1621`), Corpus Specialization (`#1658`), Nemotron Compose v3 (`#1693`, `#1694`), Test Speedup Phase 1 (`#1696`), 3,128 Swift files (747,763 LOC), 9,336 Swift Testing cases in 1,871 suites, 0 crash traps, 0 concurrency hatches, and 1,462/1,462 EN/RU parity.
 
 ---
 
@@ -17,7 +17,7 @@
 | LLMs Index | https://bas-alt.vercel.app/llms.txt |
 | MCP Discovery Descriptor | https://bas-alt.vercel.app/.well-known/mcp.json |
 | GitHub Repository | https://github.com/goodmai/basalt |
-| Latest Release (`v0.23.0`) | https://github.com/goodmai/basalt/releases/tag/v0.23.0 |
+| Latest Release (`v0.24.0`) | https://github.com/goodmai/basalt/releases/tag/v0.24.0 |
 | Hugging Face Organization | https://huggingface.co/goodmai |
 | ModelScope Project Index | https://www.modelscope.ai/models/goodmai/Basalt |
 | 1-Click HF Launcher | https://goodmai-run-with-basalt.static.hf.space/ |
