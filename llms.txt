@@ -1,0 +1,48 @@
+# Basalt
+
+> Native Swift 6.4 local AI inference, training, quantization, and Glass-Box interpretability server for Apple Silicon (macOS 27, arm64, MLX/Metal). Exposes OpenAI-compatible (`/v1/*`), Anthropic-compatible (`/v1/messages`), and Model Context Protocol (`MCP`) APIs with a native macOS 27 Liquid Glass app. Zero Python at runtime.
+
+Release: **v0.23.0** (`bbae170820bc`, MIT License). Current `main` branch includes additional work beyond tag `v0.23.0` (e.g., Sculta `#1621` and subsequent hardening).
+
+**Disambiguation:** `goodmai/basalt` (Swift/MLX for Apple Silicon, in development since April 2026) is unrelated to `jesdga95/basalt` (a C++/CUDA engine for NVIDIA GPUs).
+
+## Quick Install & Run
+
+- [Install & Requirements](https://github.com/goodmai/basalt/blob/main/docs/install.md): macOS 27+, Apple Silicon (M1–M4), 2–38 GB disk; prebuilt `basalt-macos-arm64.tar.gz` or Homebrew (`brew tap goodmai/basalt https://github.com/goodmai/basalt && brew trust goodmai/basalt && brew install goodmai/basalt/basalt`).
+- [Prebuilt Release v0.23.0](https://github.com/goodmai/basalt/releases/tag/v0.23.0): Official signed release tag `v0.23.0` (`bbae170820bc`) with `basalt-macos-arm64.tar.gz`.
+- [Full Single-File Documentation (`llms-full.txt`)](https://bas-alt.vercel.app/llms-full.txt): Self-contained Markdown reference for coding agents and RAG pipelines.
+
+## APIs, CLI & Agent Integrations
+
+- [REST API Reference](https://github.com/goodmai/basalt/blob/main/docs/rest-api.md): Local OpenAI (`/v1/chat/completions`, `/v1/embeddings`, `/v1/audio/*`, `/v1/images/*`), Anthropic (`/v1/messages`), Converter, and Model X-Ray endpoints.
+- [CLI Commands](https://github.com/goodmai/basalt/blob/main/docs/commands.md): `basalt onboard`, `basalt serve`, `basalt compose`, `basalt models`, `basalt xray` (`glassbox`).
+- [Claude Code, Cursor & MCP Integrations](https://github.com/goodmai/basalt/blob/main/docs/integrations.md): Point Claude Code at local Basalt via `ANTHROPIC_BASE_URL=http://localhost:8080 ANTHROPIC_AUTH_TOKEN=local claude`, or attach MCP (`basalt serve --mcp`).
+- [MCP Discovery Descriptor](https://bas-alt.vercel.app/.well-known/mcp.json): Machine-readable summary of Basalt's local MCP server transports and tool categories.
+- [Compose & Multi-Model Orchestration](https://github.com/goodmai/basalt/blob/main/docs/compose.md): Declarative `basalt.yaml` profiles across 16–256 GB Apple Silicon unified memory.
+
+## Models & Verified Mirrors
+
+- [Hugging Face Organization (`goodmai`)](https://huggingface.co/goodmai): Primary source for MLX, MACaQ, PV-MACaQ, GGUF, draft heads, and PHOTON-16x checkpoints (each repository carries its own license).
+- [ModelScope Index (`goodmai/Basalt`)](https://www.modelscope.ai/models/goodmai/Basalt): Mirror index covering the verified 98-entry ModelScope mirror batch (updated 21 Dec 2026). Note: 98 is the verified mirror batch count, not the number of supported architectures.
+- [Models Catalog (`docs/models.md`)](https://github.com/goodmai/basalt/blob/main/docs/models.md): Downloading, sizing, and choosing quantization formats (`MACaQ`, `PV-MACaQ`, `MXFP4`, `NVFP4`, `Turbo4`).
+- [1-Click Hugging Face Space Launcher](https://goodmai-run-with-basalt.static.hf.space/): Quick launcher for `basalt://run?model=...` deep links.
+
+## Measured Benchmarks (Contextual)
+
+- [Benchmarks Documentation](https://github.com/goodmai/basalt/blob/main/docs/benchmarks.md): Always compare with exact release tag, checkpoint, quantization, and hardware.
+- Reported on Apple M4 Pro (24 GB UMA), `v0.21.0` README records: `gemma-4-e2b-it-4bit` plain REST `124.09 tok/s` (donor-omlx `121.44 tok/s`); `Gemma-4 PHOTON-16x MACaQ 4-bit` (`8.40 GB`, `v0.20.0` README) `131.4 tok/s`; `3-bit` (`6.91 GB`) `139.4 tok/s`.
+
+## Research & Monographs
+
+- [Monograph I — Evolution of Neural Network Architectures (1958–2027)](https://bas-alt.vercel.app/monograph/en.html): English edition (also `ru`, `zh`, `es`, `fr`, `ja`, `id`, `sw`, `ar`).
+- [Monograph II — Neural Network Fine-Tuning Methods (2018–2027)](https://bas-alt.vercel.app/monograph/finetune/en.html): English edition (multilingual editions linked from index).
+- [Monograph III — Feature Interactions & Additive Models (2006–2027)](https://bas-alt.vercel.app/monograph/additive/en.html): English edition (multilingual editions linked from index).
+- [All Monographs in Repository](https://github.com/goodmai/basalt/blob/main/docs/monograph/README.md): Includes Monographs I–VII (MoE experts, weight-space surgery, December 2026 frontier digest, 3D weight visualization).
+- [Model X-Ray / Glass-Box (`docs/research-tools.md`)](https://github.com/goodmai/basalt/blob/main/docs/research-tools.md): Reversible in-memory overlays, tensor inspection, attribution, and quality-gated self-training.
+
+## Project Metadata
+
+- [GitHub Repository](https://github.com/goodmai/basalt): Source code (`MIT`), issues, and releases.
+- [Official Website](https://bas-alt.vercel.app): Multilingual landing page (`goodmai/basalt-site`).
+- [GitHub Pages Mirror](https://goodmai.github.io/basalt-site/): Static mirror of the landing page.
+- [Changelog](https://github.com/goodmai/basalt/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/goodmai/basalt/blob/main/docs/ROADMAP.md) · [Privacy Policy](https://github.com/goodmai/basalt/blob/main/docs/PRIVACY_POLICY.md)

@@ -1,0 +1,42 @@
+{
+  "name": "basalt",
+  "version": "0.23.0",
+  "description": "Local Swift 6.4 MLX/Metal inference, training, quantization, and Glass-Box interpretability MCP server for Apple Silicon (macOS 27). Runs locally; not a hosted endpoint.",
+  "homepage": "https://bas-alt.vercel.app",
+  "repository": "https://github.com/goodmai/basalt",
+  "release_tag": "v0.23.0",
+  "release_commit": "bbae170820bc",
+  "license": "MIT",
+  "documentation": {
+    "llms_txt": "https://bas-alt.vercel.app/llms.txt",
+    "llms_full_txt": "https://bas-alt.vercel.app/llms-full.txt",
+    "integrations": "https://github.com/goodmai/basalt/blob/main/docs/integrations.md",
+    "rest_api": "https://github.com/goodmai/basalt/blob/main/docs/rest-api.md",
+    "commands": "https://github.com/goodmai/basalt/blob/main/docs/commands.md",
+    "research_tools": "https://github.com/goodmai/basalt/blob/main/docs/research-tools.md"
+  },
+  "model_hubs": {
+    "huggingface": "https://huggingface.co/goodmai",
+    "modelscope": "https://www.modelscope.ai/models/goodmai/Basalt"
+  },
+  "local_transports": [
+    {
+      "type": "stdio",
+      "command": "basalt",
+      "args": ["serve", "--mcp"]
+    }
+  ],
+  "compatible_apis": [
+    "openai-v1",
+    "anthropic-messages-v1",
+    "mcp"
+  ],
+  "tool_categories": [
+    "inference",
+    "model-management",
+    "xray-introspection",
+    "reversible-overlays-opt-in",
+    "training-and-quantization",
+    "media-synthesis"
+  ]
+}

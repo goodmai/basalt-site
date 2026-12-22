@@ -12,9 +12,111 @@
     } catch {}
   </script>
   <title>Basalt v0.23.0 — Your Mac Is the AI Lab Now · Apple Silicon MLX &amp; ANE</title>
-  <meta name="description" content="Basalt v0.23.0: a local Swift AI server for Apple Silicon, with offline report-only audits, workspace modes and upstream FP8 checkpoint support.">
+  <meta name="description" content="Basalt v0.23.0: a local Swift 6.4 AI server for Apple Silicon (macOS 27, MLX/Metal) with OpenAI, Anthropic, and MCP APIs, offline report-only audits, workspace modes, and upstream FP8 checkpoint support.">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
   <link rel="canonical" href="https://bas-alt.vercel.app/">
+  <link rel="alternate" type="text/markdown" title="LLMs Index" href="https://bas-alt.vercel.app/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLMs Full Documentation" href="https://bas-alt.vercel.app/llms-full.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Basalt">
+  <meta property="og:title" content="Basalt v0.23.0 — Local Swift AI Lab for Apple Silicon">
+  <meta property="og:description" content="Native Swift 6.4 MLX/Metal inference, training, quantization, and Glass-Box interpretability server with OpenAI, Anthropic, and MCP APIs on macOS 27.">
   <meta property="og:url" content="https://bas-alt.vercel.app/">
+  <meta property="og:image" content="https://bas-alt.vercel.app/assets/chat-dark.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Basalt v0.23.0 — Local Swift AI Lab for Apple Silicon">
+  <meta name="twitter:description" content="Serve, train, quantize, compose, and inspect open models locally on Apple Silicon. OpenAI, Anthropic, and MCP compatible. Zero Python at runtime.">
+  <meta name="twitter:image" content="https://bas-alt.vercel.app/assets/chat-dark.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        "name": "Basalt",
+        "alternateName": "goodmai/basalt",
+        "description": "Native Swift 6.4 local AI inference, training, quantization, and Glass-Box interpretability server for Apple Silicon (macOS 27, MLX/Metal), speaking OpenAI, Anthropic, and MCP APIs.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS 27 (Apple Silicon arm64)",
+        "programmingLanguage": "Swift 6.4",
+        "softwareVersion": "0.23.0",
+        "license": "https://github.com/goodmai/basalt/blob/main/LICENSE",
+        "url": "https://bas-alt.vercel.app/",
+        "codeRepository": "https://github.com/goodmai/basalt",
+        "downloadUrl": "https://github.com/goodmai/basalt/releases/tag/v0.23.0",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "sameAs": [
+          "https://github.com/goodmai/basalt",
+          "https://huggingface.co/goodmai",
+          "https://www.modelscope.ai/models/goodmai/Basalt",
+          "https://goodmai.github.io/basalt-site/"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Aleksei Boklag"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Basalt (goodmai/basalt)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Basalt is a native Swift 6.4 binary for Apple Silicon (macOS 27, MLX/Metal) that serves, trains, quantizes, composes, and inspects open AI models locally with zero Python at runtime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is goodmai/basalt affiliated with jesdga95/basalt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. goodmai/basalt is a Swift/MLX engine for Apple Silicon developed since April 2026 and is unrelated to the C++/CUDA NVIDIA GPU engine jesdga95/basalt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I connect Claude Code, Cursor, or OpenAI SDKs to Basalt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run `basalt serve --model goodmai/gemma-4-12B-it-qat-4bit --rest` for OpenAI and Anthropic compatible local endpoints (e.g., `ANTHROPIC_BASE_URL=http://localhost:8080 ANTHROPIC_AUTH_TOKEN=local claude`), or run `basalt serve --mcp` for local MCP stdio integration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What hardware does Basalt require?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "macOS 27+ on Apple Silicon (M1–M4) with 2–38 GB disk depending on model weights. Sparse MoE models exceeding unified memory can use `--expert-streaming`."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I download quantized models for Basalt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Primary checkpoints (MLX, MACaQ, PV-MACaQ, GGUF, draft heads, and PHOTON-16x) are published on Hugging Face at https://huggingface.co/goodmai and indexed on ModelScope at https://www.modelscope.ai/models/goodmai/Basalt (verified 98-entry mirror batch)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can AI agents read a compact machine-readable documentation index?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fetch https://bas-alt.vercel.app/llms.txt for the curated index, https://bas-alt.vercel.app/llms-full.txt for the full single-file Markdown reference, or https://bas-alt.vercel.app/.well-known/mcp.json for MCP discovery metadata."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="styles.css">
 </head>

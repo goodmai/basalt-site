@@ -1,0 +1,136 @@
+# Basalt — Full Agent Reference (`llms-full.txt`)
+
+> Canonical machine-readable documentation summary for **`goodmai/basalt`** (latest release tag: **`v0.23.0`**, commit **`bbae170820bc`**, MIT License). Swift 6.4 native inference, training, quantization, Compose orchestration, and Glass-Box interpretability server for **macOS 27 on Apple Silicon (`arm64`, MLX/Metal)**. Zero Python at runtime.
+
+**Important disambiguation:** `goodmai/basalt` (Swift + MLX for Apple Silicon, active since April 2026) is completely unrelated to `jesdga95/basalt` (C++/CUDA inference engine for NVIDIA GPUs).
+
+**Release vs `main` note:** Release tag `v0.23.0` (`bbae170820bc`) ships offline report-only audits, workspace modes (including Labs preview), and upstream FP8 checkpoint support. Work merged after `v0.23.0` on `main` (for example Sculta `#1621` and subsequent adapter/training hardening) is `main`-only until the next release tag.
+
+---
+
+## 1. Canonical Links
+
+| Surface | URL |
+|---|---|
+| Official Website | https://bas-alt.vercel.app |
+| GitHub Pages Mirror | https://goodmai.github.io/basalt-site/ |
+| LLMs Index | https://bas-alt.vercel.app/llms.txt |
+| MCP Discovery Descriptor | https://bas-alt.vercel.app/.well-known/mcp.json |
+| GitHub Repository | https://github.com/goodmai/basalt |
+| Latest Release (`v0.23.0`) | https://github.com/goodmai/basalt/releases/tag/v0.23.0 |
+| Hugging Face Organization | https://huggingface.co/goodmai |
+| ModelScope Project Index | https://www.modelscope.ai/models/goodmai/Basalt |
+| 1-Click HF Launcher | https://goodmai-run-with-basalt.static.hf.space/ |
+| Monographs Index | https://github.com/goodmai/basalt/blob/main/docs/monograph/README.md |
+
+---
+
+## 2. Requirements & Installation
+
+- **OS & Hardware:** macOS 27+, Apple Silicon (`arm64`, M1–M4), 2–38 GB disk depending on model weights.
+- **Source build only:** Xcode 27 / Swift 6.4 + `xcodebuild -downloadComponent MetalToolchain`.
+
+### Prebuilt Binary (No Xcode Needed)
+
+```bash
+curl -fsSL https://github.com/goodmai/basalt/releases/latest/download/basalt-macos-arm64.tar.gz | tar -xz
+./basalt-macos-arm64/basalt serve --model goodmai/Qwen4-35B-A3B-PV-MACaQ-3bit-Affine-MLX --rest
+```
+
+### Homebrew
+
+```bash
+brew tap goodmai/basalt https://github.com/goodmai/basalt
+brew trust goodmai/basalt
+brew install goodmai/basalt/basalt
+
+basalt onboard
+basalt serve --model goodmai/gemma-4-12B-it-qat-4bit --rest
+```
+
+### Connect Claude Code (Local Anthropic-Compatible Endpoint)
+
+```bash
+ANTHROPIC_BASE_URL=http://localhost:8080 ANTHROPIC_AUTH_TOKEN=local claude
+```
+
+### MoE Expert Streaming, Compose & Model X-Ray
+
+```bash
+basalt serve --model goodmai/Qwen3.6-35B-A3B-8bit --expert-streaming --rest
+basalt compose up 24gb-voice-zonos
+basalt xray inspect goodmai/gemma-4-12B-it-qat-4bit
+```
+
+---
+
+## 3. Core Capabilities
+
+- **Protocols & APIs:** Local OpenAI-compatible REST (`/v1/chat/completions`, `/v1/embeddings`, `/v1/audio/*`, `/v1/images/*`), Anthropic-compatible Messages API (`/v1/messages`), streaming SSE, converter endpoints, and Model Context Protocol (`MCP`) via `basalt serve --mcp`.
+- **Native macOS 27 App (`BasaltMac`):** Liquid Glass SwiftUI desktop client (EN/RU) over REST, with model library, Hugging Face Xet downloader, Compose profiles, local voice, quick ask (`⌥Space`), and `basalt://run?model=...` deep links.
+- **Offline Web Admin (`/admin`):** Self-contained offline dashboard for monitoring, memory/wired limits, benchmarks, and Compose inspection.
+- **Quantization & Universal Converter:** Native `MACaQ`, `PV-MACaQ`, `MXFP4`, `NVFP4`, `Turbo4`, and upstream FP8 checkpoint support (check each model card for exact packing and loader requirements).
+- **MoE Expert Streaming:** Two-tier GPU + RAM `pread64` expert slab offloading so sparse MoE models exceeding unified memory can run from fast NVMe SSD on consumer Macs.
+- **Training & Upcycling:** Local LoRA/DoRA/PHM/OFT, DPO/KTO/GRPO/PPO, LongLoRA, LeJEPA, and `PHOTONForCausalLM` hierarchical upcycling support.
+- **Model X-Ray (Glass-Box):** Read-only introspection (`model_describe`, `model_tensors`, `model_tensor`, `kv_inspect`, `trace_run`, attribution/SHAP tools) and opt-in reversible in-memory surgery (`--research-tools`).
+
+---
+
+## 4. Model Hubs & Mirror Scope
+
+- **Hugging Face (`https://huggingface.co/goodmai`):** Primary distribution for MLX, MACaQ, PV-MACaQ, GGUF, draft heads, and `PHOTON-16x` checkpoints. Model weights are governed by each model's own license, not Basalt's MIT code license.
+- **ModelScope (`https://www.modelscope.ai/models/goodmai/Basalt`):** Project index and verified mirror batch (**98** verified entries as of 21 Dec 2026). Note: 98 is the verified mirror batch count, not the total number of supported model architectures.
+
+---
+
+## 5. Reported Benchmarks (Version, Model & Hardware Scoped)
+
+All figures below are historical measurements cited verbatim in `goodmai/basalt` `README.md` on an **Apple M4 Pro (24 GB UMA)**. They are scoped strictly to the named version, checkpoint, quantization, and hardware — not universal throughput guarantees.
+
+- **`v0.21.0` README (`gemma-4-e2b-it-4bit`, plain REST, M4 Pro 24 GB):** `124.09 tok/s` (baseline `donor-omlx`: `121.44 tok/s`).
+- **`v0.21.0` README (`Turbo4-3.6GB`, plain REST, M4 Pro 24 GB):** `83.30 tok/s`.
+- **`v0.20.0` README (`Gemma-4 PHOTON-16x MACaQ 4-bit`, `8.40 GB`, M4 Pro 24 GB):** `131.4 tok/s` (`10.06 GB` @ `35K` context).
+- **`v0.20.0` README (`Gemma-4 PHOTON-16x MACaQ 3-bit`, `6.91 GB`, M4 Pro 24 GB):** `139.4 tok/s` (`8.49 GB` @ `35K` context).
+- **`v0.20.0` README (Gemma-4 PHOTON-16x macro-chunked vectorized encoder prefill, M4 Pro 24 GB):** `2,704–2,807 tok/s`.
+
+See [docs/benchmarks.md](https://github.com/goodmai/basalt/blob/main/docs/benchmarks.md) for full methodology, baselines, and reproducible commands.
+
+---
+
+## 6. Documentation Map
+
+- [docs/install.md](https://github.com/goodmai/basalt/blob/main/docs/install.md) — Install, prerequisites, source build
+- [docs/commands.md](https://github.com/goodmai/basalt/blob/main/docs/commands.md) — CLI flags & subcommands
+- [docs/rest-api.md](https://github.com/goodmai/basalt/blob/main/docs/rest-api.md) — OpenAI, Anthropic, Converter, X-Ray APIs
+- [docs/integrations.md](https://github.com/goodmai/basalt/blob/main/docs/integrations.md) — Claude Code, Cursor, MCP, SDKs
+- [docs/models.md](https://github.com/goodmai/basalt/blob/main/docs/models.md) — Verified model families & downloading
+- [docs/benchmarks.md](https://github.com/goodmai/basalt/blob/main/docs/benchmarks.md) — Methodology & recorded results
+- [docs/compose.md](https://github.com/goodmai/basalt/blob/main/docs/compose.md) — `basalt.yaml` multi-model stacks
+- [docs/mac-app.md](https://github.com/goodmai/basalt/blob/main/docs/mac-app.md) — Native macOS 27 app & `basalt://` URLs
+- [docs/research-tools.md](https://github.com/goodmai/basalt/blob/main/docs/research-tools.md) — Model X-Ray & reversible overlays
+- [docs/monograph/README.md](https://github.com/goodmai/basalt/blob/main/docs/monograph/README.md) — Monographs I–VII
+
+---
+
+## 7. Frequently Asked Questions
+
+**Q: Is `goodmai/basalt` the same project as `jesdga95/basalt`?**
+A: No. `goodmai/basalt` is a pure Swift 6.4 / MLX engine for Apple Silicon (macOS 27, MIT License), developed since April 2026. `jesdga95/basalt` is an unrelated C++/CUDA engine for NVIDIA GPUs.
+
+**Q: Does Basalt require Python at runtime?**
+A: No. Inference, REST/MCP serving, and the macOS app run from a single native Swift 6.4 binary on MLX/Metal.
+
+**Q: Which agent/IDE protocols are supported?**
+A: Local OpenAI-compatible (`/v1/*`), Anthropic-compatible (`/v1/messages`, usable directly with Claude Code), and MCP (`basalt serve --mcp`).
+
+**Q: Where do I download compatible quantized models?**
+A: From Hugging Face (`https://huggingface.co/goodmai`) or the verified ModelScope mirror index (`https://www.modelscope.ai/models/goodmai/Basalt`). Always check the model card for exact packing format and license terms.
+
+**Q: Can Basalt run models larger than Mac unified memory?**
+A: Yes, sparse MoE models can use `--expert-streaming` to offload inactive experts to fast local NVMe SSD via two-tier GPU+RAM `pread64` caching.
+
+---
+
+## 8. License
+
+Source code: [MIT License](https://github.com/goodmai/basalt/blob/main/LICENSE) © 2026 goodmai. Model weights carry their own respective licenses on Hugging Face and ModelScope.
