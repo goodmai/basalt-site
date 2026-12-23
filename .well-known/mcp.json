@@ -1,10 +1,10 @@
 {
   "name": "basalt",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "description": "Local Swift 6.4 MLX/Metal inference, training, quantization, and Glass-Box interpretability MCP server for Apple Silicon (macOS 27). Runs locally; not a hosted endpoint.",
   "homepage": "https://bas-alt.vercel.app",
   "repository": "https://github.com/goodmai/basalt",
-  "release_tag": "v0.23.0",
+  "release_tag": "v0.24.0",
   "release_commit": "bbae170820bc",
   "license": "MIT",
   "documentation": {
